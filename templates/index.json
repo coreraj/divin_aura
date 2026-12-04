@@ -29,9 +29,9 @@
           "settings": {
             "desktop_image": "shopify://shop_images/Frame_2147233430.webp",
             "image_alt": "",
-            "banner_url": "",
+            "banner_url": "#",
             "show_cta": true,
-            "cta_label": "",
+            "cta_label": "Shop Now",
             "cta_url": "",
             "heading": "",
             "description": "",
