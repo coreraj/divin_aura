@@ -144,10 +144,50 @@
         "mobile_padding_top": 12,
         "mobile_padding_bottom": 48
       }
+    },
+    "customer_reviews_VeDXgd": {
+      "type": "customer-reviews",
+      "blocks": {
+        "review_FEac4X": {
+          "type": "review",
+          "settings": {
+            "name": "hello",
+            "rating": "none",
+            "text": "demo demo demo",
+            "verified": false,
+            "product": ""
+          }
+        }
+      },
+      "block_order": [
+        "review_FEac4X"
+      ],
+      "name": "Customer Reviews",
+      "settings": {
+        "eyebrow": "Real customers, real photos",
+        "heading": "What customers say",
+        "average_rating": "",
+        "reviews_url": "",
+        "button_label": "Read all reviews",
+        "background_color": "#FFFAF5",
+        "card_color": "#FFFFFF",
+        "border_color": "#EFE6D6",
+        "heading_color": "#721620",
+        "eyebrow_color": "#8A6A1A",
+        "star_color": "#C0972E",
+        "text_color": "#3B3127",
+        "verified_color": "#1F7A45",
+        "shadow_color": "#3B3127",
+        "mobile_padding_top": 32,
+        "mobile_padding_bottom": 32,
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
     }
   },
   "order": [
     "rich_text",
-    "divin_aura_hero_slider_Xj8X3U"
+    "divin_aura_hero_slider_Xj8X3U",
+    "customer_reviews_VeDXgd"
   ]
 }
