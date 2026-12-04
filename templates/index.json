@@ -67,6 +67,7 @@
       ],
       "name": "Divin Aura Hero Slider",
       "settings": {
+        "reference_style": true,
         "accessible_label": "Featured banners",
         "desktop_width": 68,
         "max_width": 1600,
@@ -85,7 +86,7 @@
         "mobile_gradient": "linear-gradient(180deg, rgba(122, 43, 37, 1), rgba(144, 43, 32, 1) 56%, rgba(152, 42, 41, 1) 100%)",
         "mobile_background_position": "center",
         "slide_backgrounds": false,
-        "show_pattern": true,
+        "show_pattern": false,
         "pattern_size": 72,
         "mobile_pattern_size": 56,
         "pattern_opacity": 13,
