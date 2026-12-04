@@ -5,6 +5,7 @@
 
 {%- liquid
   assign s = section.settings
+  assign reference_style = s.reference_style | default: true, allow_false: true
   assign mobile_bg = s.mobile_background
   assign mobile_pattern = s.mobile_pattern | default: s.pattern
   assign desktop_ratio = s.desktop_ratio | divided_by: 100.0
@@ -14,12 +15,19 @@
     assign cut = 'transparent'
   endif
   assign cut_stroke = s.cut_outline | default: '#f5c85f' | replace: '#', '%23' | replace: ' ', '%20'
+  assign cut_thickness = s.cut_thickness
+  assign desktop_width = s.desktop_width
+  if reference_style
+    assign cut_stroke = '%23f5c85f'
+    assign cut_thickness = 2
+    assign desktop_width = 67.8
+  endif
   assign widths = '360,540,750,960,1200,1440,1800,2160,2560'
   capture image_sizes
     echo '(max-width: 767px) calc(100vw - '
     echo s.mobile_margin | times: 2
     echo 'px), min('
-    echo s.desktop_width
+    echo desktop_width
     echo 'vw, '
     echo s.max_width
     echo 'px)'
@@ -32,7 +40,7 @@
     {{ s.cta_font | font_face: font_display: 'swap' }}
   {%- endif -%}
   #DAHero-{{ section.id }} {
-    --da-desktop-width: {{ s.desktop_width }}%;
+    --da-desktop-width: {{ desktop_width }}%;
     --da-max: {{ s.max_width }}px;
     --da-ratio: {{ desktop_ratio }};
     --da-mobile-ratio: {{ mobile_ratio }};
@@ -79,12 +87,12 @@
     --da-cta-radius: {{ s.cta_radius }}px;
     --da-cta-width: {{ s.cta_width }}px;
     --da-cta-offset: {{ s.cta_offset }}px;
-    --da-cta-align: {{ s.cta_alignment }};
+    --da-cta-align: {{ s.cta_alignment }}%;
     --da-scallop-width: {{ s.cut_width }}px;
     --da-scallop-height: {{ s.cut_height }}px;
     --da-mobile-scallop-width: {{ s.mobile_cut_width }}px;
     --da-mobile-scallop-height: {{ s.mobile_cut_height }}px;
-    --da-trim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 20' preserveAspectRatio='none'%3E%3Cpath d='M0 2 C12 20 23 23 36 9 C49 23 60 20 72 2' fill='none' stroke='{{ cut_stroke }}' stroke-width='{{ s.cut_thickness }}' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+    --da-trim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 20' preserveAspectRatio='none'%3E%3Cpath d='M0 2 C12 20 23 23 36 9 C49 23 60 20 72 2' fill='none' stroke='{{ cut_stroke }}' stroke-width='{{ cut_thickness }}' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
     --da-cut-color: {{ cut }};
     --da-heading-size: {{ s.heading_size }}px;
     --da-mobile-heading-size: {{ s.mobile_heading_size }}px;
@@ -105,7 +113,7 @@
 {%- if section.blocks.size > 0 or request.design_mode -%}
   <divin-aura-hero
     id="DAHero-{{ section.id }}"
-    class="da-hero{% if s.mobile_background_enabled %} da-hero--mobile-bg{% endif %}{% if s.cut_enabled %} da-hero--cut{% endif %}"
+    class="da-hero{% if reference_style %} da-hero--reference{% endif %}{% if s.mobile_background_enabled %} da-hero--mobile-bg{% endif %}{% if s.cut_enabled or reference_style %} da-hero--cut{% endif %}"
     data-da-hero
     {% if request.design_mode %}data-da-script="{{ 'divin-aura-hero-slider.js' | asset_url }}"{% endif %}
     data-autoplay="{{ s.autoplay }}"
@@ -120,9 +128,9 @@
     {% endif %}
   >
     <div class="da-hero__background" aria-hidden="true">
-      {% if s.show_pattern %}<div class="da-hero__pattern"></div>{% endif %}
+      {% if s.show_pattern or reference_style %}<div class="da-hero__pattern"></div>{% endif %}
     </div>
-    {% if s.cut_enabled %}
+    {% if s.cut_enabled or reference_style %}
       <div class="da-hero__trim" aria-hidden="true"></div>
     {% endif %}
 
@@ -210,7 +218,7 @@
             {{ 'lifestyle-1' | placeholder_svg_tag: 'da-hero__placeholder' }}
           {%- endfor -%}
         </div>
-        {% if section.blocks.size > 1 and s.show_arrows %}
+        {% if section.blocks.size > 1 and s.show_arrows and reference_style == false %}
           <button type="button" class="da-hero__arrow da-hero__arrow--previous" data-da-step="-1" aria-label="Previous slide">‹</button>
           <button type="button" class="da-hero__arrow da-hero__arrow--next" data-da-step="1" aria-label="Next slide">›</button>
         {% endif %}
@@ -226,7 +234,7 @@
       {%- endif -%}
     </div>
 
-    {% if section.blocks.size > 1 and s.show_dots %}
+    {% if section.blocks.size > 1 and s.show_dots and reference_style == false %}
       <div class="da-hero__dots" role="group" aria-label="Choose slide">
         {% for block in section.blocks %}
           <button type="button" data-da-dot="{{ forloop.index0 }}" aria-label="Go to slide {{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}></button>
@@ -258,6 +266,7 @@
   "max_blocks": 15,
   "settings": [
     {"type": "header", "content": "General layout"},
+    {"type": "checkbox", "id": "reference_style", "label": "Use reference hero styling", "info": "Applies the floral background, framed desktop layout, centered gold button, and scalloped trim. Turn off to use your custom appearance and navigation settings.", "default": true},
     {"type": "text", "id": "accessible_label", "label": "Accessible carousel label", "default": "Featured banners"},
     {"type": "header", "content": "Desktop layout"},
     {"type": "range", "id": "desktop_width", "label": "Banner width", "min": 40, "max": 100, "step": 1, "default": 68, "unit": "%"},
