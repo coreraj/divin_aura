@@ -1,0 +1,445 @@
+{%- liquid
+  assign average = section.settings.average_rating | plus: 0
+  assign review_count = section.settings.review_count
+  assign reviews_url = section.settings.reviews_url
+  assign review_blocks = section.blocks | where: 'type', 'review'
+  assign app_blocks = section.blocks | where: 'type', '@app'
+
+  assign show_average = false
+  if average >= 1 and average <= 5
+    assign show_average = true
+  endif
+
+  assign show_count = false
+  if review_count != blank and review_count > 0
+    assign show_count = true
+  endif
+
+  assign show_button = false
+  if reviews_url != blank and section.settings.button_label != blank
+    assign show_button = true
+  endif
+-%}
+
+{%- capture summary -%}
+  {%- if show_average -%}
+    <span class="reviews-stars" role="img" aria-label="Average rating {{ average }} out of 5 stars">
+      <span aria-hidden="true">★★★★★</span>
+      <span class="reviews-stars-fill" style="--rating-fill: {{ average | times: 20 }}%" aria-hidden="true">★★★★★</span>
+    </span>
+    <strong aria-hidden="true">{{ average }}</strong>
+  {%- endif -%}
+  {%- if show_count -%}
+    <span class="reviews-count">{{ review_count }} {% if review_count == 1 %}review{% else %}reviews{% endif %}</span>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- capture cards -%}
+  {%- for block in review_blocks -%}
+    {%- liquid
+      assign review = block.settings
+      assign rating = review.rating | plus: 0
+      assign show_rating = false
+      if rating >= 1 and rating <= 5
+        assign show_rating = true
+      endif
+    -%}
+    {%- if review.photo != blank or review.name != blank or review.text != blank or review.verified or show_rating or review.product != blank -%}
+      <li class="reviews-card" {{ block.shopify_attributes }}>
+        {%- if review.photo != blank or review.name != blank or review.verified or show_rating -%}
+          <div class="reviews-card-header">
+            {%- if review.photo != blank -%}
+              {%- liquid
+                assign photo_alt = review.photo.alt
+                if photo_alt == blank
+                  assign photo_alt = 'Customer review photo'
+                  if review.name != blank
+                    assign photo_alt = 'Review photo from ' | append: review.name
+                  endif
+                endif
+              -%}
+              {{
+                review.photo
+                | image_url: width: 228, height: 228, crop: 'center'
+                | image_tag: class: 'reviews-photo', width: 76, height: 76, widths: '64, 76, 128, 152, 228', sizes: '(min-width: 768px) 76px, 64px', loading: 'lazy', alt: photo_alt
+              }}
+            {%- endif -%}
+            {%- if review.name != blank or review.verified or show_rating -%}
+              <div class="reviews-customer">
+                {%- if review.name != blank -%}
+                  <strong class="reviews-name">{{ review.name | escape }}</strong>
+                {%- endif -%}
+                {%- if review.verified -%}
+                  <span class="reviews-verified"><span aria-hidden="true">✓</span> Verified buyer</span>
+                {%- endif -%}
+                {%- if show_rating -%}
+                  <span class="reviews-stars" role="img" aria-label="{{ rating }} out of 5 stars">
+                    <span aria-hidden="true">★★★★★</span>
+                    <span class="reviews-stars-fill" style="--rating-fill: {{ rating | times: 20 }}%" aria-hidden="true">★★★★★</span>
+                  </span>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        {%- if review.text != blank -%}
+          <p class="reviews-text">{{ review.text | escape | newline_to_br }}</p>
+        {%- endif -%}
+
+        {%- if review.product != blank -%}
+          <div class="reviews-purchase">
+            Bought: <a href="{{ review.product.url | escape }}">{{ review.product.title | escape }} <span aria-hidden="true">→</span></a>
+          </div>
+        {%- endif -%}
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if section.settings.eyebrow != blank or section.settings.heading != blank or summary != blank or cards != blank or show_button or app_blocks.size > 0 -%}
+  {% style %}
+    #CustomerReviews-{{ section.id }} {
+      --reviews-heading: {{ section.settings.heading_color }};
+      --reviews-border: {{ section.settings.border_color }};
+      --reviews-stars: {{ section.settings.star_color }};
+      --reviews-gutter: 20px;
+      background: {{ section.settings.background_color }};
+      color: {{ section.settings.text_color }};
+      font-family: var(--font-body-family);
+      padding-block: {{ section.settings.mobile_padding_top }}px {{ section.settings.mobile_padding_bottom }}px;
+      overflow-wrap: anywhere;
+    }
+
+    #CustomerReviews-{{ section.id }} .reviews-inner {
+      width: min(1280px, calc(100% - 2 * var(--reviews-gutter)));
+      margin-inline: auto;
+      display: grid;
+      gap: 28px;
+      min-width: 0;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    #CustomerReviews-{{ section.id }} .reviews-header,
+    #CustomerReviews-{{ section.id }} .reviews-footer {
+      text-align: center;
+    }
+
+    #CustomerReviews-{{ section.id }} .reviews-eyebrow {
+      margin: 0;
+      color: {{ section.settings.eyebrow_color }};
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    #CustomerReviews-{{ section.id }} .reviews-heading {
+      margin: 0;
+      color: var(--reviews-heading);
+      font-family: var(--font-heading-family);
+      font-size: clamp(2.8rem, 4vw, 4.2rem);
+      line-height: 1.15;
+    }
+
+    #CustomerReviews-{{ section.id }} .reviews-header > * + * {
+      margin-top: 12px;
+    }
+
+    #CustomerReviews-{{ section.id }} .reviews-summary {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.7rem;
+      color: inherit;
+      font-size: 1.4rem;
+      line-height: 1.4;
+      text-decoration: none;
+    }
+
+    #CustomerReviews-{{ section.id }} a.reviews-summary .reviews-count,
+    #CustomerReviews-{{ section.id }} a.reviews-summary:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.16em;
+    }
+
+    #CustomerReviews-{{ section.id }} .reviews-stars {
+      position: relative;
+      display: inline-block;
+      width: max-content;
+      color: var(--reviews-stars);
+      letter-spacing: 0.1em;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    #CustomerReviews-{{ section.id }} .reviews-stars > span:first-child {
+      opacity: 0.35;
+    }
+
+    #CustomerReviews-{{ section.id }} .reviews-stars-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: var(--rating-fill);
+      overflow: hidden;
+    }
+
+    #CustomerReviews-{{ section.id }} .reviews-list {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: min(82%, 330px);
+      gap: 14px;
+      margin: -4px calc(-1 * var(--reviews-gutter)) -16px;
+      padding: 4px var(--reviews-gutter) 16px;
+      list-style: none;
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      scroll-padding-inline: var(--reviews-gutter);
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    #CustomerReviews-{{ section.id }} .reviews-list::-webkit-scrollbar {
+      display: none;
+    }
+
+    #CustomerReviews-{{ section.id }} .reviews-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+      padding: 18px;
+      border: 1px solid var(--reviews-border);
+      border-radius: 18px;
+      background: {{ section.settings.card_color }};
+      box-shadow: 0 6px 18px {{ section.settings.shadow_color | color_modify: 'alpha', 0.06 }};
+      scroll-snap-align: start;
+      font-size: 1.4rem;
+      line-height: 1.55;
+    }
+
+    #CustomerReviews-{{ section.id }} .reviews-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    #CustomerReviews-{{ section.id }} .reviews-photo {
+      flex: none;
+      display: block;
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    #CustomerReviews-{{ section.id }} .reviews-customer {
+      display: grid;
+      gap: 4px;
+      min-width: 0;
+      line-height: 1.3;
+    }
+
+    #CustomerReviews-{{ section.id }} .reviews-verified {
+      color: {{ section.settings.verified_color }};
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    #CustomerReviews-{{ section.id }} .reviews-text {
+      display: -webkit-box;
+      margin: 0;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 4;
+    }
+
+    #CustomerReviews-{{ section.id }} .reviews-purchase {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--reviews-border);
+      font-size: 1.2rem;
+    }
+
+    #CustomerReviews-{{ section.id }} .reviews-card > .reviews-purchase:only-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    #CustomerReviews-{{ section.id }} .reviews-purchase a,
+    #CustomerReviews-{{ section.id }} .reviews-button {
+      color: var(--reviews-heading);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    #CustomerReviews-{{ section.id }} .reviews-purchase a:hover {
+      text-decoration: underline;
+    }
+
+    #CustomerReviews-{{ section.id }} .reviews-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      min-height: 44px;
+      max-width: 100%;
+      padding: 8px 24px;
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      font-size: 1.2rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    #CustomerReviews-{{ section.id }} .reviews-button:hover {
+      background: var(--reviews-heading);
+      border-color: var(--reviews-heading);
+      color: {{ section.settings.background_color }};
+    }
+
+    #CustomerReviews-{{ section.id }} :is(.reviews-summary, .reviews-button, .reviews-purchase a, .reviews-list):focus-visible {
+      outline: 2px solid var(--reviews-heading);
+      outline-offset: 3px;
+    }
+
+    #CustomerReviews-{{ section.id }} .reviews-list:focus-visible {
+      outline-offset: -3px;
+    }
+
+    @media (min-width: 768px) {
+      #CustomerReviews-{{ section.id }} {
+        --reviews-gutter: 32px;
+        padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px;
+      }
+
+      #CustomerReviews-{{ section.id }} .reviews-list {
+        grid-auto-flow: row;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+      }
+
+      #CustomerReviews-{{ section.id }} .reviews-photo {
+        width: 76px;
+        height: 76px;
+      }
+
+      #CustomerReviews-{{ section.id }} .reviews-text {
+        -webkit-line-clamp: 5;
+      }
+    }
+
+    @media (min-width: 1100px) {
+      #CustomerReviews-{{ section.id }} .reviews-list {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+  {% endstyle %}
+
+  <section id="CustomerReviews-{{ section.id }}"
+    {% if section.settings.heading != blank %}aria-labelledby="CustomerReviewsHeading-{{ section.id }}"{% else %}aria-label="Customer reviews"{% endif %}
+  >
+    <div class="reviews-inner">
+      {%- if section.settings.eyebrow != blank or section.settings.heading != blank or summary != blank -%}
+        <header class="reviews-header">
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="reviews-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          {%- endif -%}
+          {%- if section.settings.heading != blank -%}
+            <h2 class="reviews-heading" id="CustomerReviewsHeading-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+          {%- endif -%}
+          {%- if summary != blank -%}
+            {%- if reviews_url != blank -%}
+              <a class="reviews-summary" href="{{ reviews_url | escape }}">{{ summary }}</a>
+            {%- else -%}
+              <div class="reviews-summary">{{ summary }}</div>
+            {%- endif -%}
+          {%- endif -%}
+        </header>
+      {%- endif -%}
+
+      {%- if cards != blank -%}
+        <ul class="reviews-list" role="list" aria-label="Customer reviews" tabindex="0">
+          {{ cards }}
+        </ul>
+      {%- endif -%}
+
+      {%- if show_button -%}
+        <div class="reviews-footer">
+          <a class="reviews-button" href="{{ reviews_url | escape }}">
+            {{ section.settings.button_label | escape }} <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      {%- endif -%}
+
+      {%- for block in app_blocks -%}
+        {% render block %}
+      {%- endfor -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Customer Reviews",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Real customers, real photos" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What customers say" },
+    { "type": "text", "id": "average_rating", "label": "Average rating", "info": "Enter the current average from Judge.me as a number from 1 to 5, using a decimal point if needed." },
+    { "type": "number", "id": "review_count", "label": "Review count" },
+    { "type": "url", "id": "reviews_url", "label": "All-reviews page" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Read all reviews" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "background_color", "label": "Section background", "default": "#FFFAF5" },
+    { "type": "color", "id": "card_color", "label": "Card background", "default": "#FFFFFF" },
+    { "type": "color", "id": "border_color", "label": "Card border and divider", "default": "#EFE6D6" },
+    { "type": "color", "id": "heading_color", "label": "Heading, button and links", "default": "#721620" },
+    { "type": "color", "id": "eyebrow_color", "label": "Eyebrow", "default": "#8A6A1A" },
+    { "type": "color", "id": "star_color", "label": "Stars", "default": "#C0972E" },
+    { "type": "color", "id": "text_color", "label": "Body text", "default": "#3B3127" },
+    { "type": "color", "id": "verified_color", "label": "Verified buyer label", "default": "#1F7A45" },
+    { "type": "color", "id": "shadow_color", "label": "Card shadow", "default": "#3B3127" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "mobile_padding_top", "label": "Mobile top padding", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 32 },
+    { "type": "range", "id": "mobile_padding_bottom", "label": "Mobile bottom padding", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 32 },
+    { "type": "range", "id": "padding_top", "label": "Desktop top padding", "min": 0, "max": 160, "step": 2, "unit": "px", "default": 72 },
+    { "type": "range", "id": "padding_bottom", "label": "Desktop bottom padding", "min": 0, "max": 160, "step": 2, "unit": "px", "default": 72 }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "limit": 8,
+      "settings": [
+        { "type": "image_picker", "id": "photo", "label": "Customer photo" },
+        { "type": "text", "id": "name", "label": "Customer name" },
+        {
+          "type": "select",
+          "id": "rating",
+          "label": "Star rating",
+          "default": "none",
+          "options": [
+            { "value": "none", "label": "No rating" },
+            { "value": "1", "label": "1 star" },
+            { "value": "2", "label": "2 stars" },
+            { "value": "3", "label": "3 stars" },
+            { "value": "4", "label": "4 stars" },
+            { "value": "5", "label": "5 stars" }
+          ]
+        },
+        { "type": "textarea", "id": "text", "label": "Review text" },
+        { "type": "checkbox", "id": "verified", "label": "Verified buyer", "default": false },
+        { "type": "product", "id": "product", "label": "Product bought" }
+      ]
+    },
+    { "type": "@app" }
+  ],
+  "presets": [
+    { "name": "Customer Reviews" }
+  ]
+}
+{% endschema %}
