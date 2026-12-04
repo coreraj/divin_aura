@@ -1,0 +1,22 @@
+<nav class="header__inline-menu rh-menu" aria-label="{{ 'sections.header.menu' | t }}" data-hover="{{ section.settings.hover_menu }}">
+<ul class="list-menu list-menu--inline" role="list">
+{% for link in section.settings.menu.links %}
+  {% assign matched = nil %}{% assign key = link.title | handleize %}
+  {% for block in section.blocks %}{% if block.type == 'reference_mega' %}{% assign trigger = block.settings.trigger | handleize %}{% if key == trigger %}{% assign matched = block %}{% break %}{% endif %}{% endif %}{% endfor %}
+  {% assign sale_key = section.settings.sale_label | handleize %}
+  <li{% if key == sale_key %} class="rh-sale"{% endif %}>
+  {% if link.links != blank or matched != nil %}
+    <header-menu><details class="mega-menu" id="ReferenceMenu-{{ section.id }}-{{ forloop.index }}">
+      <summary class="header__menu-item list-menu__item link focus-inset"><span{% if link.child_active or link.current %} class="header__active-menu-item"{% endif %}>{{ link.title | escape }}</span></summary>
+      <div class="mega-menu__content color-{{ section.settings.menu_color_scheme | default: section.settings.color_scheme }} gradient motion-reduce global-settings-popup rh-panel" tabindex="-1">
+      {% if matched != nil %}
+        {% render 'reference-mega-panel', menu_link: link, block: matched, section: section %}
+      {% else %}
+        <div class="rh-panel-inner rh-basic-panel"><a class="rh-all" href="{{ link.url }}">{{ link.title | escape }} →</a><ul class="rh-basic-grid" role="list">{% for child in link.links %}<li><a class="rh-basic-title" href="{{ child.url }}">{{ child.title | escape }}</a>{% for grandchild in child.links %}<a href="{{ grandchild.url }}">{{ grandchild.title | escape }}</a>{% endfor %}</li>{% endfor %}</ul></div>
+      {% endif %}
+      </div>
+    </details></header-menu>
+  {% else %}<a href="{{ link.url }}" class="header__menu-item list-menu__item link focus-inset" {% if link.current %}aria-current="page"{% endif %}>{{ link.title | escape }}</a>{% endif %}
+  </li>
+{% endfor %}
+</ul></nav>

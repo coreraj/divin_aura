@@ -1,0 +1,73 @@
+{% liquid
+  assign style_menu = nil
+  assign price_menu = nil
+  assign current_trigger = block.settings.trigger | handleize
+  for menu_block in section.blocks
+    assign block_trigger = menu_block.settings.trigger | handleize
+    if block_trigger == current_trigger
+      if menu_block.type == 'style_links'
+        assign style_menu = menu_block.settings.menu
+      elsif menu_block.type == 'price_links'
+        assign price_menu = menu_block.settings.menu
+      endif
+    endif
+  endfor
+%}
+{% liquid
+  assign b = block.settings
+  assign gems = b.gem_menu.links | default: menu_link.links
+  assign has_feature = false
+  if b.feature_enabled or b.feature_image != blank
+    assign has_feature = true
+  endif
+%}
+<div class="rh-panel-inner rh-mega-grid" {{ block.shopify_attributes }}>
+  <section class="rh-mega-col rh-gems">
+    <h3>{{ b.gem_title | escape }}</h3>
+    <div class="rh-gem-layout{% if has_feature %} rh-has-feature{% endif %}">
+      <div class="rh-gem-grid" style="--rh-cols:{{ b.columns }}">
+      {% for gem in gems %}
+        {% liquid
+          assign parts = gem.title | split: '|'
+          assign title = parts.first | strip
+          assign subtitle = ''
+          if parts.size > 1
+            assign subtitle = parts.last | strip
+          endif
+          assign picture = nil
+          if gem.type == 'collection_link'
+            assign picture = gem.object.image | default: gem.object.products.first.featured_image
+          elsif gem.type == 'product_link'
+            assign picture = gem.object.featured_image
+          endif
+          assign gem_key = title | handleize
+          assign parent_key = block.settings.trigger | handleize
+          for image_block in section.blocks
+            if image_block.type == 'gem_image'
+              assign image_key = image_block.settings.title | handleize
+              assign image_parent = image_block.settings.parent | handleize
+              if image_key == gem_key and image_parent == parent_key
+                assign picture = image_block.settings.image | default: picture
+                assign subtitle = image_block.settings.subtitle | default: subtitle
+                break
+              endif
+            endif
+          endfor
+        %}
+        <a class="rh-gem" href="{{ gem.url }}"><span class="rh-gem-img">{% if picture != blank %}{{ picture | image_url: width: 112 | image_tag: loading: 'lazy', widths: '56, 112', alt: title }}{% else %}<svg viewBox="0 0 40 40" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 8h22l7 10-18 17L2 18Z M2 18h36 M15 8l-3 10 8 17 8-17-3-10"/></svg>{% endif %}</span><span><strong>{{ title | escape }}</strong>{% if subtitle != blank %}<small>{{ subtitle | escape }}</small>{% endif %}</span></a>
+      {% else %}{% if section.settings.reference_demo %}{% assign sample_rows = b.sample_gems | newline_to_br | split: '<br />' %}{% for row in sample_rows %}{% assign parts = row | strip | split: '|' %}{% if parts.size > 2 %}<a class="rh-gem" href="{{ parts[2] | escape }}"><span class="rh-gem-img">{% if parts[3] != blank %}<img src="{% if parts[3] contains 'reference-silver-' %}{{ parts[3] | asset_url }}{% else %}{{ parts[3] | escape }}{% endif %}" width="54" height="54" loading="lazy" alt="">{% else %}<svg width="42" height="42" viewBox="0 0 48 48" fill="none"><ellipse cx="24" cy="29" rx="13" ry="16" stroke="#9c9c9c" stroke-width="5"/><path d="M16 5h16l5 9-13 10L11 14Z" fill="#a7afbd" stroke="#888"/></svg>{% endif %}</span><span><strong>{{ parts[0] | escape }}</strong><small>{{ parts[1] | escape }}</small></span></a>{% endif %}{% endfor %}{% endif %}{% endfor %}
+      </div>
+      {% if has_feature %}<a class="rh-feature" href="{{ b.feature_url }}"><div class="rh-feature-media">{% if b.feature_image != blank %}{{ b.feature_image | image_url: width: 500 | image_tag: loading: 'lazy' }}{% elsif b.sample_feature != blank and section.settings.reference_demo %}<img src="{{ b.sample_feature | escape }}" alt="" loading="lazy">{% endif %}{% if b.feature_badge != blank %}<span>{{ b.feature_badge | escape }}</span>{% endif %}</div><div class="rh-feature-copy"><small>{{ b.feature_tag | escape }}</small><h4>{{ b.feature_title | escape }}</h4><p>{{ b.feature_desc | escape }}</p><strong>{{ b.feature_cta | escape }}</strong></div></a>{% endif %}
+    </div>
+    {% if gems == blank and section.settings.reference_demo == false %}<a href="{{ menu_link.url }}">{{ menu_link.title | escape }} →</a>{% endif %}
+  </section>
+  <section class="rh-mega-col rh-style">
+    <h3>{{ b.style_title | escape }}</h3>
+    <div class="rh-style-list">{% for item in style_menu.links %}<a href="{{ item.url }}"><span aria-hidden="true">◇</span>{{ item.title | escape }}<small aria-hidden="true">→</small></a>{% else %}{% if section.settings.reference_demo %}{% assign rows = b.sample_styles | newline_to_br | split: '<br />' %}{% for row in rows %}{% assign parts = row | strip | split: '|' %}{% if parts.size > 1 %}<a href="{{ parts[1] | escape }}"><span aria-hidden="true">◇</span>{{ parts[0] | escape }}<small>→</small></a>{% endif %}{% endfor %}{% else %}<a href="{{ menu_link.url }}">{{ menu_link.title | escape }}</a>{% endif %}{% endfor %}</div>
+    {% if price_menu != blank or section.settings.reference_demo %}<div class="rh-budget"><small>{{ b.budget_tag | escape }}</small><h3>{{ b.price_title | escape }}</h3><div class="rh-price-grid">{% for item in price_menu.links %}<a href="{{ item.url }}">{{ item.title | escape }}</a>{% else %}{% if section.settings.reference_demo %}{% render 'reference-text-links', rows: b.sample_prices %}{% endif %}{% endfor %}</div></div>{% endif %}
+  </section>
+  {% if b.show_promo or b.show_trust %}<aside class="rh-mega-col rh-promos">
+    {% if b.show_promo and b.promo_url != blank %}<a class="rh-promo" href="{{ b.promo_url }}">{% if b.promo_image != blank %}{{ b.promo_image | image_url: width: 700 | image_tag: loading: 'lazy', class: 'rh-promo-bg' }}{% elsif b.sample_promo != blank and section.settings.reference_demo %}<img class="rh-promo-bg" src="{{ b.sample_promo | escape }}" alt="" loading="lazy">{% endif %}<div class="rh-promo-copy"><span class="rh-live"><i></i>{{ b.promo_badge | escape }}</span><h4>{{ b.promo_title | escape }}</h4><p>{{ b.promo_desc | escape }}</p><strong>▣ {{ b.promo_cta | escape }} →</strong></div></a>{% endif %}
+    {% if b.show_trust %}<div class="rh-trust"><small>{{ b.trust_tag | escape }}</small><h4>{{ b.trust_title | escape }}</h4><ul role="list">{% assign trust_lines = b.trust_items | newline_to_br | split: '<br />' %}{% for line in trust_lines %}{% assign clean = line | strip %}{% if clean != blank %}<li><span aria-hidden="true">✓</span>{{ clean | escape }}</li>{% endif %}{% endfor %}</ul></div>{% endif %}
+  </aside>{% endif %}
+</div>

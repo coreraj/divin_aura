@@ -1,0 +1,40 @@
+{% liquid
+  assign utility_menu = nil
+  assign service_menu = nil
+  for menu_block in section.blocks
+    if menu_block.type == 'utility_links'
+      assign utility_menu = menu_block.settings.menu
+    elsif menu_block.type == 'service_links'
+      assign service_menu = menu_block.settings.menu
+    endif
+  endfor
+%}
+{{ 'reference-header.css' | asset_url | stylesheet_tag }}
+<div class="rh" data-reference-header style="--rh-width: {{ section.settings.reference_width }}px; --rh-mega-width: {{ section.settings.mega_width }}px; --rh-accent: {{ section.settings.reference_accent }}; --rh-gold: {{ section.settings.reference_gold }}; --rh-top-text: {{ section.settings.top_text_color }}; --rh-logo-width: {% if section.settings.use_global_logo_width %}{{ settings.logo_width }}{% else %}{{ section.settings.reference_logo_width }}{% endif %}px; --rh-nav-size: {{ section.settings.nav_size }}px; --rh-row-height: {{ section.settings.row_height }}px; --rh-top-height: {{ section.settings.top_height }}px; --rh-nav-height: {{ section.settings.nav_height }}px; --rh-pad-top: {{ section.settings.padding_top }}px; --rh-pad-bottom: {{ section.settings.padding_bottom }}px;">
+  {% if section.settings.show_utility %}
+  <div class="rh-top"><div class="rh-wrap rh-top-inner">
+    <div class="rh-top-links">
+      {% for link in utility_menu.links %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% else %}{% if section.settings.reference_demo %}{% render 'reference-text-links', rows: section.settings.reference_utility %}{% else %}<span>{{ section.settings.utility_fallback | escape }}</span>{% endif %}{% endfor %}
+    </div>
+    <div class="rh-top-tools">{% for link in service_menu.links %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% else %}{% if section.settings.reference_demo %}{% render 'reference-text-links', rows: section.settings.reference_service %}{% endif %}{% endfor %}{% if section.settings.phone != blank %}<a class="rh-top-phone" href="tel:{{ section.settings.phone | remove: ' ' | escape }}">☎ {{ section.settings.phone | escape }}</a>{% endif %}</div>
+  </div></div>
+  {% endif %}
+  <header class="header rh-header rh-position-{{ section.settings.logo_position }} rh-mobile-{{ section.settings.mobile_logo_position }}{% if section.settings.menu_type_desktop == 'drawer' %} rh-drawer-desktop drawer-menu{% endif %}{% if section.settings.menu != blank %} header--has-menu{% endif %}">
+    <div class="rh-wrap rh-row">
+      <div class="rh-left">
+        {% if section.settings.menu != blank %}{% render 'header-drawer', show_country_selector: country_selector, show_language_selector: language_selector, show_social_links: social_links %}{% endif %}
+        {% if section.settings.phone != blank %}<a class="rh-phone" href="tel:{{ section.settings.phone | remove: ' ' | escape }}"><span class="rh-phone-icon">☎</span><span><strong>{{ section.settings.phone | escape }}</strong><small>{{ section.settings.phone_caption | escape }}</small></span></a>{% endif %}
+        {% if section.settings.consultation_label != blank  %}<a class="rh-consult" href="{{ section.settings.consultation_url | default: routes.root_url }}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11a8 8 0 0 1-8 8 9 9 0 0 1-4-.8L3 21l2-6a8 8 0 1 1 16-4Z"/></svg> {{ section.settings.consultation_label | escape }}</a>{% endif %}
+      </div>
+      <div class="rh-brand">{% if request.page_type == 'index' %}<h1 class="header__heading">{% endif %}<a href="{{ routes.root_url }}" class="header__heading-link focus-inset">
+        {% assign rh_logo = section.settings.reference_logo | default: settings.logo %}
+        {% if rh_logo != blank %}{% assign rh_logo_alt = rh_logo.alt | default: shop.name %}<div class="header__heading-logo-wrapper">{{ rh_logo | image_url: width: 800 | image_tag: class: 'header__heading-logo', widths: '100, 200, 300, 400, 600, 800', alt: rh_logo_alt }}</div>{% else %}<span class="rh-brand-lockup">{% if section.settings.reference_demo %}{% render 'reference-logo-mark' %}{% endif %}<span class="rh-brand-name">{% if section.settings.reference_demo %}{% if section.settings.reference_brand == 'GEMSMANTRA' %}GEMS<span class="rh-brand-gold">MANTRA</span>{% else %}{{ section.settings.reference_brand | escape }}{% endif %}{% else %}{{ shop.name | escape }}{% endif %}</span></span>{% if section.settings.brand_tagline != blank %}<small>{{ section.settings.brand_tagline | escape }}</small>{% endif %}{% endif %}
+      </a>{% if request.page_type == 'index' %}</h1>{% endif %}</div>
+      <div class="rh-search">{% render 'reference-header-search' %}</div>
+      <div class="rh-actions">{% render 'reference-header-icons', section: section, reference_apps: reference_apps %}</div>
+    </div>
+    {% if section.settings.reference_demo %}<div class="rh-nav">{% render 'reference-demo-nav', section: section %}</div>{% elsif section.settings.menu != blank and section.settings.menu_type_desktop != 'drawer' %}<div class="rh-nav">{% if section.settings.menu_type_desktop == 'dropdown' %}{% render 'header-dropdown-menu' %}{% else %}{% render 'reference-mega-menu', section: section %}{% endif %}</div>{% endif %}
+  {% if section.settings.menu == blank and section.settings.reference_demo == false %}<nav class="rh-nav rh-fallback-nav" aria-label="Main navigation"><a href="{{ routes.root_url }}">Home</a><a href="{{ routes.all_products_collection_url }}">Shop all</a></nav>{% endif %}
+  {% if request.design_mode and section.settings.menu == blank %}<div style="padding:12px;text-align:center">Select a navigation menu in the header settings.</div>{% endif %}
+  </header>
+</div>

@@ -1,0 +1,23 @@
+{% liquid
+  assign style_menu = nil
+  assign price_menu = nil
+  assign current_trigger = menu_link.title | handleize
+  for menu_block in section.blocks
+    assign block_trigger = menu_block.settings.trigger | handleize
+    if block_trigger == current_trigger
+      if menu_block.type == 'style_links'
+        assign style_menu = menu_block.settings.menu
+      elsif menu_block.type == 'price_links'
+        assign price_menu = menu_block.settings.menu
+      endif
+    endif
+  endfor
+%}
+{% assign b = block.settings %}
+{% assign gems = b.gem_menu.links | default: menu_link.links %}
+<li><a class="menu-drawer__menu-item link link--text list-menu__item focus-inset" href="{{ menu_link.url }}">{{ menu_link.title | escape }} →</a></li>
+{% if gems != blank %}<li class="rh-mobile-extra-heading">{{ b.gem_title | escape }}</li>{% for item in gems %}<li><a class="menu-drawer__menu-item link link--text list-menu__item focus-inset" href="{{ item.url }}">{{ item.title | replace: '|', ' · ' | escape }}</a>{% for sub in item.links %}<a class="menu-drawer__menu-item link link--text list-menu__item focus-inset" href="{{ sub.url }}">{{ sub.title | escape }}</a>{% endfor %}</li>{% endfor %}{% endif %}
+{% if style_menu != blank %}<li class="rh-mobile-extra-heading">{{ b.style_title | escape }}</li>{% for item in style_menu.links %}<li><a class="menu-drawer__menu-item link link--text list-menu__item focus-inset" href="{{ item.url }}">{{ item.title | escape }}</a></li>{% endfor %}{% endif %}
+{% if price_menu != blank %}<li class="rh-mobile-extra-heading">{{ b.price_title | escape }}</li>{% for item in price_menu.links %}<li><a class="menu-drawer__menu-item link link--text list-menu__item focus-inset" href="{{ item.url }}">{{ item.title | escape }}</a></li>{% endfor %}{% endif %}
+{% if b.feature_url != blank and b.feature_image != blank %}<li><a class="menu-drawer__menu-item link link--text list-menu__item focus-inset" href="{{ b.feature_url }}">{{ b.feature_cta | escape }}</a></li>{% endif %}
+{% if b.show_promo and b.promo_url != blank %}<li><a class="menu-drawer__menu-item link link--text list-menu__item focus-inset" href="{{ b.promo_url }}">{{ b.promo_cta | escape }}</a></li>{% endif %}
