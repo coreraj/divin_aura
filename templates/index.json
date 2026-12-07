@@ -184,11 +184,127 @@
         "padding_top": 72,
         "padding_bottom": 72
       }
+    },
+    "shop_by_shape_77f6Ca": {
+      "type": "shop-by-shape",
+      "blocks": {
+        "shape_WUD7za": {
+          "type": "shape",
+          "settings": {
+            "collection": "",
+            "title": "Oval",
+            "link": ""
+          }
+        },
+        "shape_XMVjUc": {
+          "type": "shape",
+          "settings": {
+            "collection": "",
+            "title": "Round",
+            "link": ""
+          }
+        },
+        "shape_g3dg98": {
+          "type": "shape",
+          "settings": {
+            "collection": "",
+            "title": "Emerald",
+            "link": ""
+          }
+        },
+        "shape_Vc34hU": {
+          "type": "shape",
+          "settings": {
+            "collection": "",
+            "title": "Marquise",
+            "link": ""
+          }
+        },
+        "shape_8AFL4b": {
+          "type": "shape",
+          "settings": {
+            "collection": "",
+            "title": "Radiant",
+            "link": ""
+          }
+        },
+        "shape_qVGDmK": {
+          "type": "shape",
+          "settings": {
+            "collection": "",
+            "title": "Pear",
+            "link": ""
+          }
+        },
+        "shape_DHKPkm": {
+          "type": "shape",
+          "settings": {
+            "collection": "",
+            "title": "Elongated Cushion",
+            "link": ""
+          }
+        },
+        "shape_majjpg": {
+          "type": "shape",
+          "settings": {
+            "collection": "",
+            "title": "Cushion",
+            "link": ""
+          }
+        },
+        "shape_RkxrzE": {
+          "type": "shape",
+          "settings": {
+            "collection": "",
+            "title": "Princess",
+            "link": ""
+          }
+        },
+        "shape_YYbeJi": {
+          "type": "shape",
+          "settings": {
+            "collection": "",
+            "title": "Asscher",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "shape_WUD7za",
+        "shape_XMVjUc",
+        "shape_g3dg98",
+        "shape_Vc34hU",
+        "shape_8AFL4b",
+        "shape_qVGDmK",
+        "shape_DHKPkm",
+        "shape_majjpg",
+        "shape_RkxrzE",
+        "shape_YYbeJi"
+      ],
+      "name": "Shop by shape",
+      "settings": {
+        "heading": "Shop Diamonds by Shape",
+        "background": "#F7F7F7",
+        "text_color": "#2C2C2C",
+        "max_width": 1344,
+        "left_width": 385,
+        "icon_size": 100,
+        "preview_height": 226,
+        "heading_size": 34,
+        "label_size": 16,
+        "columns": 5,
+        "mobile_columns": 3,
+        "padding": 80,
+        "mobile_padding": 24,
+        "column_gap": 36,
+        "row_gap": 16
+      }
     }
   },
   "order": [
     "rich_text",
     "divin_aura_hero_slider_Xj8X3U",
-    "customer_reviews_VeDXgd"
+    "customer_reviews_VeDXgd",
+    "shop_by_shape_77f6Ca"
   ]
 }
