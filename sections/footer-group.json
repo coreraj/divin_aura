@@ -51,6 +51,7 @@
       ],
       "name": "Heritage astrology footer",
       "settings": {
+        "logo": "shopify://shop_images/Group_1321314665.webp",
         "logo_width": 220,
         "description": "<p>Discover meaningful gemstones, sacred Rudraksha and spiritual essentials inspired by the wisdom of Vedic astrology.</p>",
         "show_newsletter": true,
