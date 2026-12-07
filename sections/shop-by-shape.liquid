@@ -1,0 +1,329 @@
+<section id="Shape-{{ section.id }}" class="shape-shop" style="--shape-bg:{{ section.settings.background }};--shape-ink:{{ section.settings.text_color }};--shape-width:{{ section.settings.max_width }}px;--shape-left:{{ section.settings.left_width }}px;--shape-icon:{{ section.settings.icon_size }}px;--shape-preview:{{ section.settings.preview_height }}px;--shape-heading:{{ section.settings.heading_size }}px;--shape-label:{{ section.settings.label_size }}px;--shape-cols:{{ section.settings.columns }};--shape-mobile-cols:{{ section.settings.mobile_columns }};--shape-pad:{{ section.settings.padding }}px;--shape-mobile-pad:{{ section.settings.mobile_padding }}px;--shape-gap:{{ section.settings.column_gap }}px;--shape-row-gap:{{ section.settings.row_gap }}px;">
+  <div class="shape-shop__inner">
+    <div class="shape-shop__left">
+      {% if section.settings.heading != blank %}<h2>{{ section.settings.heading | escape }}</h2>{% endif %}
+      <div class="shape-shop__previews">
+        {% for block in section.blocks %}
+          {% liquid
+            assign chosen = block.settings.collection
+            assign label = block.settings.title | default: chosen.title | default: 'Shape'
+            assign preview = block.settings.preview | default: chosen.featured_image | default: block.settings.thumbnail
+            assign destination = block.settings.link | default: chosen.url
+          %}
+          <div class="shape-shop__panel" data-shape-panel="{{ block.id }}" {% unless forloop.first %}hidden{% endunless %}>
+            {% if destination != blank %}<a href="{{ destination }}" aria-label="Shop {{ label | escape }}">{% endif %}
+            {% if preview != blank %}
+              {{ preview | image_url: width: 1000 | image_tag: widths: '320,480,640,800,1000', sizes: '(max-width: 749px) 90vw, 385px', loading: 'eager', alt: label }}
+            {% else %}{{ 'product-1' | placeholder_svg_tag: 'shape-shop__placeholder' }}{% endif %}
+            {% if destination != blank %}</a>{% endif %}
+          </div>
+        {% else %}
+          {{ 'product-1' | placeholder_svg_tag: 'shape-shop__placeholder' }}
+        {% endfor %}
+      </div>
+    </div>
+    <div class="shape-shop__grid">
+      {% for block in section.blocks %}
+        {% liquid
+          assign chosen = block.settings.collection
+          assign label = block.settings.title | default: chosen.title | default: 'Shape'
+          assign thumb = block.settings.thumbnail | default: chosen.featured_image | default: block.settings.preview
+          assign destination = block.settings.link | default: chosen.url
+        %}
+        <div class="shape-shop__item" {{ block.shopify_attributes }}>
+          <button type="button" class="shape-shop__trigger" data-shape-trigger="{{ block.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="Preview {{ label | escape }}">
+            <span class="shape-shop__thumb">
+              {% if thumb != blank %}{{ thumb | image_url: width: 360 | image_tag: widths: '100,180,240,360', sizes: '100px', loading: 'lazy', alt: '' }}{% else %}{{ 'product-1' | placeholder_svg_tag: 'shape-shop__placeholder' }}{% endif %}
+            </span>
+            <span class="shape-shop__label">{{ label | escape }}</span>
+          </button>
+          {% if destination != blank %}<a class="shape-shop__link" href="{{ destination }}" aria-label="Shop {{ label | escape }}">Shop {{ label | escape }}</a>{% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% style %}
+#Shape-{{ section.id }} {background:var(--shape-bg);color:var(--shape-ink);width:100%;}
+#Shape-{{ section.id }} .shape-shop__inner {box-sizing:border-box;max-width:var(--shape-width);margin:0 auto;padding:var(--shape-pad) 32px;display:grid;grid-template-columns:minmax(0,var(--shape-left)) minmax(0,1fr);gap:var(--shape-gap);align-items:center;}
+#Shape-{{ section.id }} .shape-shop__left {min-width:0;text-align:center;}
+#Shape-{{ section.id }} h2 {font-family:var(--font-heading--family,var(--font-heading-family,inherit));font-size:var(--shape-heading);font-weight:400;line-height:1.2;letter-spacing:normal;margin:0 0 12px;color:inherit;text-transform:none;}
+#Shape-{{ section.id }} .shape-shop__previews {height:var(--shape-preview);position:relative;}
+#Shape-{{ section.id }} .shape-shop__panel {position:absolute;inset:0;mix-blend-mode:multiply;}
+#Shape-{{ section.id }} .shape-shop__panel[hidden] {display:none!important;}
+#Shape-{{ section.id }} .shape-shop__panel a {display:block;height:100%;}
+#Shape-{{ section.id }} .shape-shop__previews img,#Shape-{{ section.id }} .shape-shop__previews svg {display:block;width:100%;height:100%;object-fit:contain;}
+#Shape-{{ section.id }} .shape-shop__grid {display:grid;grid-template-columns:repeat(var(--shape-cols),minmax(0,1fr));gap:var(--shape-row-gap) 12px;align-items:start;}
+#Shape-{{ section.id }} .shape-shop__item {position:relative;min-width:0;text-align:center;}
+#Shape-{{ section.id }} .shape-shop__trigger {display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;padding:0 0 6px;border:0;border-bottom:2px solid transparent;background:none;color:inherit;font:inherit;cursor:pointer;}
+#Shape-{{ section.id }} .shape-shop__thumb {width:min(100%,var(--shape-icon));height:var(--shape-icon);display:block;mix-blend-mode:multiply;}
+#Shape-{{ section.id }} .shape-shop__thumb img,#Shape-{{ section.id }} .shape-shop__thumb svg {display:block;width:100%;height:100%;object-fit:contain;}
+#Shape-{{ section.id }} .shape-shop__label {font-family:var(--font-body--family,var(--font-body-family,inherit));font-size:var(--shape-label);line-height:1.35;font-weight:400;}
+#Shape-{{ section.id }} .shape-shop__trigger:hover .shape-shop__label {text-decoration:underline;text-underline-offset:5px;}
+#Shape-{{ section.id }} .shape-shop__trigger:focus-visible,#Shape-{{ section.id }} .shape-shop__panel a:focus-visible {outline:2px solid currentColor;outline-offset:3px;}
+#Shape-{{ section.id }} .shape-shop__link {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+#Shape-{{ section.id }} .shape-shop__link:focus {position:static;width:auto;height:auto;clip-path:none;white-space:normal;}
+@media(max-width:989px){#Shape-{{ section.id }} .shape-shop__inner {grid-template-columns:1fr;padding:var(--shape-mobile-pad) 16px;gap:24px;}#Shape-{{ section.id }} .shape-shop__left {width:100%;}#Shape-{{ section.id }} h2 {font-size:clamp(23px,5vw,var(--shape-heading));}#Shape-{{ section.id }} .shape-shop__previews {height:min(var(--shape-preview),190px);} }
+@media(max-width:749px){#Shape-{{ section.id }} .shape-shop__grid {grid-template-columns:repeat(var(--shape-mobile-cols),minmax(0,1fr));gap:16px 8px;}#Shape-{{ section.id }} .shape-shop__thumb {height:min(var(--shape-icon),72px);width:min(100%,72px);}#Shape-{{ section.id }} .shape-shop__label {font-size:min(var(--shape-label),13px);}}
+{% endstyle %}
+<script>
+(function(){
+  function init(root){
+    if(!root || root.dataset.shapeReady) return;
+    root.dataset.shapeReady='true';
+    const triggers=Array.from(root.querySelectorAll('[data-shape-trigger]'));
+    const panels=Array.from(root.querySelectorAll('[data-shape-panel]'));
+    function activate(id){
+      panels.forEach(panel=>{panel.hidden=panel.dataset.shapePanel!==id;});
+      triggers.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.shapeTrigger===id)));
+    }
+    triggers.forEach(button=>{
+      const id=button.dataset.shapeTrigger;
+      button.addEventListener('pointerenter',event=>{if(event.pointerType!=='touch')activate(id);});
+      button.addEventListener('focus',()=>activate(id));
+      button.addEventListener('click',()=>activate(id));
+    });
+    root.addEventListener('shopify:block:select',event=>{if(event.detail?.blockId)activate(event.detail.blockId);});
+  }
+  init(document.getElementById('Shape-{{ section.id }}'));
+  if(!window.shapeShopEditorReady){
+    window.shapeShopEditorReady=true;
+    document.addEventListener('shopify:section:load',event=>{event.target.querySelectorAll('.shape-shop').forEach(init);});
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Shop by shape",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop Diamonds by Shape"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#F7F7F7"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#2C2C2C"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Maximum content width",
+      "min": 960,
+      "max": 1600,
+      "step": 16,
+      "default": 1344
+    },
+    {
+      "type": "range",
+      "id": "left_width",
+      "label": "Left column width",
+      "min": 240,
+      "max": 480,
+      "step": 5,
+      "default": 385
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Thumbnail size",
+      "min": 60,
+      "max": 140,
+      "step": 2,
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "preview_height",
+      "label": "Preview height",
+      "min": 160,
+      "max": 360,
+      "step": 2,
+      "default": 226
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 20,
+      "max": 52,
+      "step": 1,
+      "default": 34
+    },
+    {
+      "type": "range",
+      "id": "label_size",
+      "label": "Label size",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Desktop columns",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "mobile_columns",
+      "label": "Mobile columns",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Desktop vertical padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding",
+      "label": "Mobile vertical padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "label": "Column gap",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "row_gap",
+      "label": "Row gap",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 16
+    }
+  ],
+  "blocks": [
+    {
+      "type": "shape",
+      "name": "Collection shape",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Custom title (optional)"
+        },
+        {
+          "type": "image_picker",
+          "id": "thumbnail",
+          "label": "Small thumbnail"
+        },
+        {
+          "type": "image_picker",
+          "id": "preview",
+          "label": "Large hover preview"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Custom destination (optional)"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 30,
+  "presets": [
+    {
+      "name": "Shop by shape",
+      "blocks": [
+        {
+          "type": "shape",
+          "settings": {
+            "title": "Oval"
+          }
+        },
+        {
+          "type": "shape",
+          "settings": {
+            "title": "Round"
+          }
+        },
+        {
+          "type": "shape",
+          "settings": {
+            "title": "Emerald"
+          }
+        },
+        {
+          "type": "shape",
+          "settings": {
+            "title": "Marquise"
+          }
+        },
+        {
+          "type": "shape",
+          "settings": {
+            "title": "Radiant"
+          }
+        },
+        {
+          "type": "shape",
+          "settings": {
+            "title": "Pear"
+          }
+        },
+        {
+          "type": "shape",
+          "settings": {
+            "title": "Elongated Cushion"
+          }
+        },
+        {
+          "type": "shape",
+          "settings": {
+            "title": "Cushion"
+          }
+        },
+        {
+          "type": "shape",
+          "settings": {
+            "title": "Princess"
+          }
+        },
+        {
+          "type": "shape",
+          "settings": {
+            "title": "Asscher"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
