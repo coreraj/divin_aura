@@ -191,7 +191,7 @@
         "shape_WUD7za": {
           "type": "shape",
           "settings": {
-            "collection": "",
+            "collection": "frontpage",
             "title": "Oval",
             "link": ""
           }
