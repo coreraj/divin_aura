@@ -1,0 +1,361 @@
+{%- liquid
+  assign footer_logo = section.settings.logo | default: settings.logo
+  assign footer_email = section.settings.email | default: shop.email
+  assign footer_phone = section.settings.phone | default: shop.phone
+-%}
+<footer id="HeritageFooter-{{ section.id }}" class="hf" style="--hf-bg:{{ section.settings.background }};--hf-ink:{{ section.settings.text_color }};--hf-accent:{{ section.settings.accent }};--hf-width:{{ section.settings.max_width }}px;--hf-art:{{ section.settings.art_height }}px;--hf-art-mobile:{{ section.settings.art_height_mobile }}px;--hf-title:{{ section.settings.heading_size }}px;--hf-body:{{ section.settings.body_size }}px;--hf-top:{{ section.settings.padding_top }}px;--hf-logo:{{ section.settings.logo_width }}px;">
+  <div class="hf-inner">
+    <div class="hf-top">
+      <div class="hf-brand">
+        <a href="{{ routes.root_url }}" class="hf-logo" aria-label="{{ shop.name | escape }}">
+          {% if footer_logo != blank %}{{ footer_logo | image_url: width: 600 | image_tag: loading: 'lazy', widths: '120,180,240,360,600', alt: shop.name }}{% else %}<span>{{ shop.name | escape }}</span>{% endif %}
+        </a>
+        {% if section.settings.description != blank %}<div class="hf-copy rte">{{ section.settings.description }}</div>{% endif %}
+      </div>
+      {% if section.settings.show_newsletter %}
+        <div class="hf-news">
+          <h2>{{ section.settings.newsletter_heading | escape }}</h2>
+          {% assign form_id = 'HeritageNewsletter-' | append: section.id %}
+          {% form 'customer', id: form_id, class: 'hf-form' %}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <div class="hf-input"><label class="hf-sr" for="Email-{{ section.id }}">Email address</label><input id="Email-{{ section.id }}" type="email" name="contact[email]" value="{{ form.email | escape }}" placeholder="{{ section.settings.email_placeholder | escape }}" required autocomplete="email"><button type="submit">{{ section.settings.submit_label | escape }}</button></div>
+            {% if form.posted_successfully? %}<p class="hf-feedback" role="status">Thank you for subscribing!</p>{% endif %}
+            {% if form.errors %}<div class="hf-feedback" role="alert">{{ form.errors | default_errors }}</div>{% endif %}
+          {% endform %}
+          <div class="hf-copy rte">{{ section.settings.newsletter_text }}</div>
+        </div>
+      {% endif %}
+    </div>
+    <div class="hf-links">
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when 'menu' %}
+            <div class="hf-column" {{ block.shopify_attributes }}>
+              <h2 class="hf-desktop-title">{{ block.settings.heading | default: block.settings.menu.title | escape }}</h2>
+              <details class="hf-details" open>
+                <summary>{{ block.settings.heading | default: block.settings.menu.title | escape }}<span aria-hidden="true">+</span></summary>
+                <ul role="list">{% for link in block.settings.menu.links %}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{% endfor %}</ul>
+              </details>
+            </div>
+          {% when 'contact' %}
+            <div class="hf-column hf-contact" {{ block.shopify_attributes }}>
+              <h2>{{ block.settings.heading | escape }}</h2>
+              {% if footer_email != blank %}<a href="mailto:{{ footer_email | escape }}">{{ footer_email | escape }}</a>{% endif %}
+              {% if footer_phone != blank %}<a href="tel:{{ footer_phone | remove: ' ' | escape }}">{{ footer_phone | escape }}</a>{% endif %}
+              {% if block.settings.address != blank %}<div class="hf-copy">{{ block.settings.address }}</div>{% endif %}
+              {% if section.settings.show_social %}
+                <div class="hf-social">
+                  {% assign networks = 'instagram,facebook,pinterest,youtube,tiktok,twitter' | split: ',' %}
+                  {% for network in networks %}
+                    {% assign setting_key = 'social_' | append: network | append: '_link' %}
+                    {% assign social_url = section.settings[setting_key] | default: settings[setting_key] %}
+                    {% if social_url != blank %}
+                      <a href="{{ social_url }}" aria-label="{{ network | capitalize }}" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">{% case network %}{% when 'instagram' %}<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2"/>{% when 'facebook' %}<path d="M14 22v-9h3l.5-4H14V7c0-1 .4-2 2-2h2V2h-3c-3 0-5 2-5 5v2H7v4h3v9z"/>{% when 'pinterest' %}<path d="M12 2a10 10 0 0 0-4 19l1.5-6c-.4-.8-.5-1.6-.5-2.3 0-2 1-3.5 2.3-3.5 1.1 0 1.6.8 1.6 1.8 0 1.1-.7 2.8-1.1 4.3-.3 1.3.7 2.4 1.9 2.4 2.3 0 4-2.4 4-5.8 0-3-2.2-5-5.3-5-3.6 0-5.6 2.7-5.6 5.4 0 1 .4 2 1 2.7l-.4 1.5c-.1.3-.3.4-.6.2-1.7-.8-2.7-2.8-2.7-4.8C4.1 8 7 4 12.8 4c4.7 0 8 3.3 8 7.7 0 4.6-2.9 8.3-6.9 8.3-1.4 0-2.7-.7-3.1-1.5L10 22A10 10 0 1 0 12 2z"/>{% when 'youtube' %}<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 6 3-6 3z" fill="var(--hf-bg)"/>{% when 'tiktok' %}<path d="M14 2h3c0 3 2 5 5 5v3c-2 0-4-.6-5-1.6V16a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3z"/>{% else %}<path d="M3 3h5l5 7 6-7h2l-7 9 7 9h-5l-5-7-6 7H3l7-9zM7 5H6l11 14h1z"/>{% endcase %}</svg>
+                      </a>
+                    {% endif %}
+                  {% endfor %}
+                </div>
+              {% endif %}
+            </div>
+        {% endcase %}
+      {% endfor %}
+    </div>
+    <div class="hf-bottom">&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}. {{ section.settings.copyright_text | escape }}{% if section.settings.show_payment %}<ul class="hf-pay" role="list">{% for type in shop.enabled_payment_types %}<li>{{ type | payment_type_svg_tag }}</li>{% endfor %}</ul>{% endif %}</div>
+  </div>
+  {% if section.settings.show_art %}<div class="hf-art" aria-hidden="true">
+    {% if section.settings.artwork != blank %}<picture>{% if section.settings.artwork_mobile != blank %}<source media="(max-width:749px)" srcset="{{ section.settings.artwork_mobile | image_url: width: 900 }}">{% endif %}{{ section.settings.artwork | image_url: width: 2400 | image_tag: loading: 'lazy', widths: '600,900,1200,1800,2400', alt: '' }}</picture>
+    {% else %}<svg viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="stars-{{ section.id }}" width="96" height="80" patternUnits="userSpaceOnUse"><path d="M18 12v10m-5-5h10M75 55v6m-3-3h6" stroke="#b68e61" stroke-width="1" opacity=".5"/></pattern></defs><rect width="1440" height="260" fill="url(#stars-{{ section.id }})"/><g fill="none" stroke="#b68e61" stroke-width="1.3" opacity=".8"><circle cx="720" cy="260" r="210"/><circle cx="720" cy="260" r="181"/><circle cx="720" cy="260" r="151"/><path d="M510 260h420M720 50v210M571 111l298 298M869 111L571 409M538 155l364 210M902 155L538 365"/><circle cx="720" cy="260" r="115"/></g><g fill="#a66d54" opacity=".8"><path d="M0 260v-38h32v-30h18v-36h10v-25h7v25h10v36h18v30h30v-48h30v-27h18v-22l12-20 12 20v22h18v27h30v86z"/><path d="M245 260v-45h28v-22h16v-38l30-36 30 36v38h16v22h28v45z"/><path d="M1047 260v-48h28v-37h18v-32l25-30 25 30v32h18v37h28v48z"/><path d="M1190 260v-63h32v-30h20v-41l12-22 12 22v41h20v30h28v-38h24v-35h20v-26l13-22 13 22v26h20v35h36v101z"/></g><g fill="#c69a71"><path d="M0 260v-19h1440v19z"/><path d="M397 260v-29h18v-24h22v-25h20v-26l20-34 20 34v26h20v25h22v24h18v29z"/><path d="M883 260v-29h18v-24h22v-25h20v-26l20-34 20 34v26h20v25h22v24h18v29z"/></g><path d="M720 102l7 19 20 1-16 12 5 20-16-12-16 12 5-20-16-12 20-1z" fill="#b68e61"/></svg>{% endif %}
+  </div>{% endif %}
+</footer>
+<style>
+#HeritageFooter-{{ section.id }}{background:var(--hf-bg);color:var(--hf-ink);font-family:var(--font-body--family,var(--font-body-family,inherit));font-size:var(--hf-body);line-height:1.6;overflow:hidden;}
+#HeritageFooter-{{ section.id }} *{box-sizing:border-box} #HeritageFooter-{{ section.id }} a{color:inherit;text-decoration:none} #HeritageFooter-{{ section.id }} a:hover{color:var(--hf-accent);text-decoration:underline;text-underline-offset:3px} #HeritageFooter-{{ section.id }} .hf-inner{max-width:var(--hf-width);margin:auto;padding:var(--hf-top) 32px 0} #HeritageFooter-{{ section.id }} h2,#HeritageFooter-{{ section.id }} summary{font-family:var(--font-heading--family,var(--font-heading-family,inherit));font-size:var(--hf-title);line-height:1.3;font-weight:500;margin:0 0 12px;color:inherit;letter-spacing:normal;text-transform:none} #HeritageFooter-{{ section.id }} .hf-top{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:clamp(30px,8vw,120px);padding-bottom:24px;border-bottom:1px solid color-mix(in srgb,var(--hf-ink) 12%,transparent)} #HeritageFooter-{{ section.id }} .hf-logo{display:inline-block;margin-bottom:12px;font-size:32px;color:var(--hf-accent);font-weight:500} #HeritageFooter-{{ section.id }} .hf-logo img{display:block;width:var(--hf-logo);max-width:100%;height:auto} #HeritageFooter-{{ section.id }} .hf-copy{opacity:.78;max-width:650px} #HeritageFooter-{{ section.id }} .hf-copy p{margin:0 0 6px} #HeritageFooter-{{ section.id }} .hf-input{display:flex;min-width:0;border:1px solid color-mix(in srgb,var(--hf-ink) 15%,transparent);margin-bottom:10px} #HeritageFooter-{{ section.id }} .hf-input input{flex:1;min-width:0;width:100%;border:0;background:#fff;color:#222;padding:12px;font:inherit;border-radius:0} #HeritageFooter-{{ section.id }} .hf-input button{border:0;border-radius:0;background:var(--hf-accent);color:white;padding:10px 20px;cursor:pointer;font:inherit} #HeritageFooter-{{ section.id }} .hf-feedback{margin:8px 0} #HeritageFooter-{{ section.id }} .hf-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:28px;padding:24px 0;border-bottom:1px solid color-mix(in srgb,var(--hf-ink) 12%,transparent)} #HeritageFooter-{{ section.id }} .hf-column ul{list-style:none;margin:0;padding:0} #HeritageFooter-{{ section.id }} .hf-column li{margin:0 0 7px} #HeritageFooter-{{ section.id }} .hf-column a{opacity:.82;overflow-wrap:anywhere} #HeritageFooter-{{ section.id }} .hf-contact>a{display:block;margin-bottom:5px} #HeritageFooter-{{ section.id }} .hf-social{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px} #HeritageFooter-{{ section.id }} .hf-social a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--hf-accent);opacity:1} #HeritageFooter-{{ section.id }} .hf-social a:hover{background:var(--hf-accent);color:#fff} #HeritageFooter-{{ section.id }} .hf-details summary{display:none;list-style:none;cursor:pointer} #HeritageFooter-{{ section.id }} .hf-details summary::-webkit-details-marker{display:none} #HeritageFooter-{{ section.id }} .hf-bottom{text-align:center;padding:18px 0 10px;font-size:calc(var(--hf-body) - 1px);opacity:.8} #HeritageFooter-{{ section.id }} .hf-pay{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;list-style:none;padding:0;margin:12px 0 0} #HeritageFooter-{{ section.id }} .hf-art{height:var(--hf-art);width:100%;overflow:hidden} #HeritageFooter-{{ section.id }} .hf-art picture,#HeritageFooter-{{ section.id }} .hf-art img,#HeritageFooter-{{ section.id }} .hf-art>svg{display:block;width:100%;height:100%;object-fit:contain;object-position:bottom center} #HeritageFooter-{{ section.id }} .hf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap} #HeritageFooter-{{ section.id }} :focus-visible{outline:2px solid var(--hf-accent);outline-offset:3px}
+@media(max-width:749px){#HeritageFooter-{{ section.id }} .hf-inner{padding:calc(var(--hf-top) * .7) 20px 0} #HeritageFooter-{{ section.id }} .hf-top{grid-template-columns:1fr;gap:22px} #HeritageFooter-{{ section.id }} .hf-links{grid-template-columns:1fr;gap:0;padding:0} #HeritageFooter-{{ section.id }} .hf-column{padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--hf-ink) 10%,transparent)} #HeritageFooter-{{ section.id }} .hf-column:last-child{border:0} #HeritageFooter-{{ section.id }} .hf-desktop-title{display:none} #HeritageFooter-{{ section.id }} .hf-details summary{display:flex;justify-content:space-between;align-items:center;margin:0} #HeritageFooter-{{ section.id }} .hf-details[open] summary span{transform:rotate(45deg)} #HeritageFooter-{{ section.id }} .hf-details ul{padding-top:12px} #HeritageFooter-{{ section.id }} .hf-art{height:var(--hf-art-mobile)} }
+</style>
+<script>
+(function(){const id='HeritageFooter-{{ section.id }}';function init(){const root=document.getElementById(id);if(!root||root.dataset.hfReady)return;root.dataset.hfReady='true';const media=matchMedia('(max-width:749px)');function sync(){root.querySelectorAll('.hf-details').forEach(d=>d.open=!media.matches)}sync();media.addEventListener('change',sync);}init();document.addEventListener('shopify:section:load',init);})();
+</script>
+{% schema %}
+{
+  "name": "Heritage astrology footer",
+  "enabled_on": {
+    "groups": [
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Footer logo (falls back to theme logo)"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Logo width",
+      "min": 80,
+      "max": 320,
+      "step": 10,
+      "default": 220,
+      "unit": "px"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Brand description",
+      "default": "<p>Discover meaningful gemstones, sacred Rudraksha and spiritual essentials inspired by the wisdom of Vedic astrology.</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": "Show newsletter",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Newsletter heading",
+      "default": "Newsletter"
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "Email placeholder",
+      "default": "Enter email address"
+    },
+    {
+      "type": "text",
+      "id": "submit_label",
+      "label": "Button label",
+      "default": "Submit"
+    },
+    {
+      "type": "richtext",
+      "id": "newsletter_text",
+      "label": "Newsletter description",
+      "default": "<p>Stay connected with cosmic wisdom, new collections and exclusive offers.</p>"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Contact email (defaults to store email)"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Contact phone (defaults to store phone)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "label": "Show social links",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "social_instagram_link",
+      "label": "Instagram URL (overrides theme link)"
+    },
+    {
+      "type": "url",
+      "id": "social_facebook_link",
+      "label": "Facebook URL (overrides theme link)"
+    },
+    {
+      "type": "url",
+      "id": "social_pinterest_link",
+      "label": "Pinterest URL (overrides theme link)"
+    },
+    {
+      "type": "url",
+      "id": "social_youtube_link",
+      "label": "Youtube URL (overrides theme link)"
+    },
+    {
+      "type": "url",
+      "id": "social_tiktok_link",
+      "label": "Tiktok URL (overrides theme link)"
+    },
+    {
+      "type": "url",
+      "id": "social_twitter_link",
+      "label": "Twitter URL (overrides theme link)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_art",
+      "label": "Show bottom artwork",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "artwork",
+      "label": "Desktop bottom artwork"
+    },
+    {
+      "type": "image_picker",
+      "id": "artwork_mobile",
+      "label": "Mobile bottom artwork"
+    },
+    {
+      "type": "range",
+      "id": "art_height",
+      "label": "Desktop artwork height",
+      "min": 80,
+      "max": 400,
+      "step": 10,
+      "default": 220,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "art_height_mobile",
+      "label": "Mobile artwork height",
+      "min": 60,
+      "max": 240,
+      "step": 10,
+      "default": 120,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#FAF2E9"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#392D27"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Accent color",
+      "default": "#963F35"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Content width",
+      "min": 900,
+      "max": 1600,
+      "step": 20,
+      "default": 1400,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "default": 18,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "label": "Body size",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top spacing",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "default": 45,
+      "unit": "px"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright suffix",
+      "default": "All rights reserved."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment",
+      "label": "Show payment icons",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu",
+          "default": "footer"
+        }
+      ]
+    },
+    {
+      "type": "contact",
+      "name": "Contact and social",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Connect With Us"
+        },
+        {
+          "type": "richtext",
+          "id": "address",
+          "label": "Address"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Heritage astrology footer",
+      "blocks": [
+        {
+          "type": "menu",
+          "settings": {
+            "heading": "Quick Links",
+            "menu": "main-menu"
+          }
+        },
+        {
+          "type": "menu",
+          "settings": {
+            "heading": "Customer Care"
+          }
+        },
+        {
+          "type": "menu",
+          "settings": {
+            "heading": "Company Links"
+          }
+        },
+        {
+          "type": "contact"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+-
