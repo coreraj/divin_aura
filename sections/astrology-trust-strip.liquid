@@ -1,0 +1,264 @@
+{% style %}
+  #AstroTrust-{{ section.id }} { background: {{ section.settings.bg }}; color: {{ section.settings.text_color }}; padding: {{ section.settings.padding_top }}px 24px {{ section.settings.padding_bottom }}px; }
+  #AstroTrust-{{ section.id }} .astro-trust__inner { max-width: {{ section.settings.max_width }}px; margin: 0 auto; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 14px {{ section.settings.gap }}px; list-style: none; padding: 0; }
+  #AstroTrust-{{ section.id }} .astro-trust__item { display: flex; align-items: center; gap: 8px; font-family: inherit; font-size: {{ section.settings.font_size }}px; font-weight: {{ section.settings.font_weight }}; line-height: 1.35; min-width: 0; }
+  #AstroTrust-{{ section.id }} .astro-trust__icon { display: grid; place-items: center; flex: 0 0 {{ section.settings.icon_size }}px; width: {{ section.settings.icon_size }}px; height: {{ section.settings.icon_size }}px; border-radius: 50%; background: {{ section.settings.icon_bg }}; color: {{ section.settings.icon_color }}; }
+  #AstroTrust-{{ section.id }} .astro-trust__icon svg, #AstroTrust-{{ section.id }} .astro-trust__icon img { width: 58%; height: 58%; object-fit: contain; display: block; }
+  #AstroTrust-{{ section.id }} a { color: inherit; text-decoration: none; }
+  #AstroTrust-{{ section.id }} a:hover { text-decoration: underline; }
+  @media(max-width:749px) {
+    #AstroTrust-{{ section.id }} { padding-inline: 16px; }
+    #AstroTrust-{{ section.id }} .astro-trust__inner { display: grid; grid-template-columns: repeat({{ section.settings.mobile_columns }}, minmax(0,1fr)); gap: 16px 12px; }
+    #AstroTrust-{{ section.id }} .astro-trust__item { font-size: {{ section.settings.mobile_font }}px; gap: 7px; }
+    #AstroTrust-{{ section.id }} .astro-trust__icon { width: 34px; height: 34px; flex-basis: 34px; }
+  }
+{% endstyle %}
+<div id="AstroTrust-{{ section.id }}">
+  <ul class="astro-trust__inner" role="list">
+    {% for block in section.blocks %}
+      <li class="astro-trust__item" {{ block.shopify_attributes }}>
+        <span class="astro-trust__icon" aria-hidden="true">
+          {% if block.settings.image != blank %}
+            {{ block.settings.image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}
+          {% else %}
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.35"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              focusable="false"
+            >
+              {% case block.settings.icon %}
+                {% when 'gem' %}<path d="M3 9l4-5h10l4 5-9 12L3 9zM3 9h18M7 4l5 17 5-17M9 9l3-5 3 5"/>
+                {% when 'star' %}<circle cx="12" cy="12" r="9"/><path d="M12 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+                {% when 'beads' %}<circle cx="12" cy="4" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="20" cy="13" r="2"/><circle cx="16" cy="19" r="2"/><circle cx="8" cy="19" r="2"/><circle cx="4" cy="13" r="2"/><circle cx="6" cy="7" r="2"/>
+                {% when 'guide' %}<path d="M12 21V6M12 6C9 3 5 3 2 4v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-7-1-10 2zM5 8h3M16 8h3"/>
+                {% when 'shield' %}<path d="M12 3l8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6l8-3zM8 12l3 3 5-6"/>
+                {% when 'truck' %}<path d="M2 5h13v12H2zM15 9h4l3 4v4h-7"/><circle cx="6" cy="18" r="2" fill="{{ section.settings.icon_bg }}"/><circle cx="18" cy="18" r="2" fill="{{ section.settings.icon_bg }}"/>
+              {% endcase %}
+            </svg>
+          {% endif %}
+        </span>
+        {% if block.settings.link != blank -%}
+          <a href="{{ block.settings.link }}">{{ block.settings.label | escape }}</a>
+        {%- else -%}
+          <span>{{ block.settings.label | escape }}</span>
+        {%- endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</div>
+
+{% schema %}
+{
+  "name": "Astrology trust strip",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#252525"
+    },
+    {
+      "type": "color",
+      "id": "icon_bg",
+      "label": "Icon background",
+      "default": "#E5E5E5"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon color",
+      "default": "#252525"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Content width",
+      "min": 800,
+      "max": 1800,
+      "step": 20,
+      "default": 1340
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Desktop item spacing",
+      "min": 8,
+      "max": 100,
+      "step": 2,
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Icon diameter",
+      "min": 24,
+      "max": 64,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Desktop font size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "mobile_font",
+      "label": "Mobile font size",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "font_weight",
+      "label": "Font weight",
+      "min": 300,
+      "max": 700,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "default": 20
+    },
+    {
+      "type": "select",
+      "id": "mobile_columns",
+      "label": "Mobile columns",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ],
+      "default": "2"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Information badge",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Text",
+          "default": "Curated Gemstones"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "gem",
+              "label": "Gemstone"
+            },
+            {
+              "value": "star",
+              "label": "Astrology"
+            },
+            {
+              "value": "beads",
+              "label": "Rudraksha beads"
+            },
+            {
+              "value": "guide",
+              "label": "Guide"
+            },
+            {
+              "value": "shield",
+              "label": "Shield"
+            },
+            {
+              "value": "truck",
+              "label": "Delivery"
+            }
+          ],
+          "default": "gem"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Custom icon"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Optional link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Astrology trust strip",
+      "blocks": [
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "gem",
+            "label": "Curated Gemstones"
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "star",
+            "label": "Vedic Astrology Inspired"
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "beads",
+            "label": "Sacred Rudraksha & Beads"
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "guide",
+            "label": "Gemstone Care Guidance"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
