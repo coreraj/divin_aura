@@ -1,7 +1,86 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "name": "t:sections.footer.name",
   "type": "footer",
   "sections": {
+    "heritage_footer_r8RRCJ": {
+      "type": "heritage-footer",
+      "blocks": {
+        "menu_EwyycL": {
+          "type": "menu",
+          "settings": {
+            "heading": "Quick Links",
+            "menu": "main-menu"
+          }
+        },
+        "menu_m4bGKr": {
+          "type": "menu",
+          "settings": {
+            "heading": "Customer Care",
+            "menu": "footer"
+          }
+        },
+        "menu_JYiHiX": {
+          "type": "menu",
+          "settings": {
+            "heading": "Company Links",
+            "menu": "footer"
+          }
+        },
+        "contact_r9DnU8": {
+          "type": "contact",
+          "settings": {
+            "heading": "Connect With Us",
+            "address": ""
+          }
+        }
+      },
+      "block_order": [
+        "menu_EwyycL",
+        "menu_m4bGKr",
+        "menu_JYiHiX",
+        "contact_r9DnU8"
+      ],
+      "name": "Heritage astrology footer",
+      "settings": {
+        "logo_width": 220,
+        "description": "<p>Discover meaningful gemstones, sacred Rudraksha and spiritual essentials inspired by the wisdom of Vedic astrology.</p>",
+        "show_newsletter": true,
+        "newsletter_heading": "Newsletter",
+        "email_placeholder": "Enter email address",
+        "submit_label": "Submit",
+        "newsletter_text": "<p>Stay connected with cosmic wisdom, new collections and exclusive offers.</p>",
+        "email": "",
+        "phone": "",
+        "show_social": true,
+        "social_instagram_link": "",
+        "social_facebook_link": "",
+        "social_pinterest_link": "",
+        "social_youtube_link": "",
+        "social_tiktok_link": "",
+        "social_twitter_link": "",
+        "show_art": true,
+        "art_height": 220,
+        "art_height_mobile": 120,
+        "background": "#FAF2E9",
+        "text_color": "#392D27",
+        "accent": "#963F35",
+        "max_width": 1400,
+        "heading_size": 18,
+        "body_size": 14,
+        "padding_top": 45,
+        "copyright_text": "All rights reserved.",
+        "show_payment": false
+      }
+    },
     "footer": {
       "type": "footer",
       "blocks": {
@@ -16,6 +95,7 @@
       "block_order": [
         "link_list"
       ],
+      "disabled": true,
       "settings": {
         "color_scheme": "scheme-4",
         "newsletter_enable": false,
@@ -33,6 +113,7 @@
     }
   },
   "order": [
+    "heritage_footer_r8RRCJ",
     "footer"
   ]
 }
