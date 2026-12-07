@@ -9,18 +9,6 @@
  */
 {
   "sections": {
-    "rich_text": {
-      "type": "rich-text",
-      "disabled": true,
-      "settings": {
-        "desktop_content_position": "center",
-        "content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "full_width": true,
-        "padding_top": 4,
-        "padding_bottom": 4
-      }
-    },
     "divin_aura_hero_slider_Xj8X3U": {
       "type": "divin-aura-hero-slider",
       "blocks": {
@@ -143,6 +131,65 @@
         "padding_bottom": 54,
         "mobile_padding_top": 12,
         "mobile_padding_bottom": 48
+      }
+    },
+    "astrology_trust_strip_r976UF": {
+      "type": "astrology-trust-strip",
+      "blocks": {
+        "badge_fFYqjf": {
+          "type": "badge",
+          "settings": {
+            "label": "Curated Gemstones",
+            "icon": "gem",
+            "link": ""
+          }
+        },
+        "badge_mAiVi6": {
+          "type": "badge",
+          "settings": {
+            "label": "Vedic Astrology Inspired",
+            "icon": "star",
+            "link": ""
+          }
+        },
+        "badge_LxnUX7": {
+          "type": "badge",
+          "settings": {
+            "label": "Sacred Rudraksha & Beads",
+            "icon": "beads",
+            "link": ""
+          }
+        },
+        "badge_KeQLdX": {
+          "type": "badge",
+          "settings": {
+            "label": "Gemstone Care Guidance",
+            "icon": "guide",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "badge_fFYqjf",
+        "badge_mAiVi6",
+        "badge_LxnUX7",
+        "badge_KeQLdX"
+      ],
+      "name": "Astrology trust strip",
+      "settings": {
+        "bg": "#FFFAF5",
+        "text_color": "#252525",
+        "icon_bg": "#E5E5E5",
+        "icon_color": "#252525",
+        "max_width": 1340,
+        "gap": 56,
+        "icon_size": 40,
+        "font_size": 16,
+        "mobile_font": 13,
+        "font_weight": 400,
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "mobile_columns": "2"
       }
     },
     "customer_reviews_VeDXgd": {
@@ -284,8 +331,8 @@
       "name": "Shop by shape",
       "settings": {
         "heading": "Shop Diamonds by Shape",
-        "background": "#F7F7F7",
-        "text_color": "#2C2C2C",
+        "background": "#f7f7f7",
+        "text_color": "#2c2c2c",
         "max_width": 1344,
         "left_width": 385,
         "icon_size": 100,
@@ -302,8 +349,8 @@
     }
   },
   "order": [
-    "rich_text",
     "divin_aura_hero_slider_Xj8X3U",
+    "astrology_trust_strip_r976UF",
     "customer_reviews_VeDXgd",
     "shop_by_shape_77f6Ca"
   ]
