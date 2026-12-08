@@ -651,25 +651,107 @@
   #GemstoneEducation-{{ section.id }} .kfg-edu__scroll-btn:focus-visible,
   #GemstoneEducation-{{ section.id }} a:focus-visible { outline: 2px solid var(--ke-gold) !important; outline-offset: -3px; }
   #GemstoneEducation-{{ section.id }} .kfg-edu__panel[hidden] { display: none !important; }
-  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__media { height: auto; }
+  /* Responsive layout: grid tracks, not intrinsic image dimensions, own the widths. */
+  #GemstoneEducation-{{ section.id }} .kfg-edu__compendium,
+  #GemstoneEducation-{{ section.id }} .kfg-edu__stage,
+  #GemstoneEducation-{{ section.id }} .kfg-edu__panel,
+  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph,
+  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__media,
+  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__body {
+    min-width: 0;
+    max-width: 100%;
+  }
+  #GemstoneEducation-{{ section.id }} .kfg-edu__compendium { grid-template-columns: minmax(0, 1fr); }
+  #GemstoneEducation-{{ section.id }} .kfg-edu__stage,
+  #GemstoneEducation-{{ section.id }} .kfg-edu__panel,
+  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph { width: 100%; height: auto; }
+  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    align-items: stretch;
+  }
+  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__media {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: auto;
+    overflow: hidden;
+    align-self: stretch;
+  }
+  /* Reserve a square image area without letting aspect-ratio enlarge the grid item. */
+  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__media::before {
+    content: '';
+    display: block;
+    padding-top: 100%;
+  }
   #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__img,
-  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__placeholder { position: absolute; inset: 0; }
+  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__placeholder {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    object-position: center;
+  }
+  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__placeholder { display: flex; }
   #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__chapter,
-  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__planet-pill { z-index: 1; }
+  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__planet-pill { z-index: 1; max-width: calc(100% - 32px); }
   #GemstoneEducation-{{ section.id }} .kfg-edu__scroll-cue.is-hidden { visibility: hidden; }
-  #GemstoneEducation-{{ section.id }} .kfg-edu__stage { min-width: 0; }
+  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__body {
+    position: relative;
+    width: 100%;
+    padding: clamp(20px, 2.2vw, 34px) clamp(18px, 2.3vw, 36px);
+    overflow-wrap: anywhere;
+  }
   #GemstoneEducation-{{ section.id }} .kfg-edu-fact { min-width: 0; overflow-wrap: anywhere; }
   #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__actions { margin-top: 20px; }
-  @media (min-width: 750px) {
-    #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__media { aspect-ratio: 1 / 1; min-height: 440px; }
+  #GemstoneEducation-{{ section.id }} .kfg-edu-cta-link { max-width: 100%; }
+  #GemstoneEducation-{{ section.id }} .kfg-edu-cta-link__arrow { flex-shrink: 0; }
+  #GemstoneEducation-{{ section.id }} .ke-container {
+    width: calc(100% - clamp(48px, calc(46vw - 580px), 15vw));
+    max-width: {{ section.settings.max_width }}px;
+    min-width: 0;
   }
-  @media (max-width: 991px) {
-    #GemstoneEducation-{{ section.id }} .ke-container { width: calc(100% - 48px); }
+  @media (min-width: 750px) {
+    #GemstoneEducation-{{ section.id }} .kfg-edu-monograph {
+      grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+      min-height: 360px;
+    }
+  }
+  @media (min-width: 992px) {
+    #GemstoneEducation-{{ section.id }} .kfg-edu__compendium--left {
+      grid-template-columns: minmax(220px, 29fr) minmax(0, 71fr);
+      gap: clamp(16px, 1.5vw, 28px);
+    }
+    #GemstoneEducation-{{ section.id }} .kfg-edu__compendium--left .kfg-edu__nav-col { height: auto; }
+  }
+  @media (min-width: 1400px) {
+    #GemstoneEducation-{{ section.id }} .kfg-edu-monograph { min-height: 440px; }
+  }
+  @media (min-width: 992px) and (max-width: 1399px) {
+    #GemstoneEducation-{{ section.id }} .kfg-edu__compendium--left { grid-template-columns: minmax(200px, 26fr) minmax(0, 74fr); }
+    #GemstoneEducation-{{ section.id }} .kfg-edu__tab { gap: 9px; padding: 9px 11px; }
+    #GemstoneEducation-{{ section.id }} .kfg-edu-facts { gap: 12px 14px; margin: 18px 0; padding: 15px 0; }
   }
   @media (max-width: 749px) {
     #GemstoneEducation-{{ section.id }} .ke-container { width: calc(100% - 32px); }
-    #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__media { height: auto; min-height: 0; max-height: none; aspect-ratio: 1 / 1; }
+    #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__body { padding: 22px 18px; }
+    #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__title { font-size: clamp(22px, 5.5vw, 28px); }
+    #GemstoneEducation-{{ section.id }} .kfg-edu__nav { max-width: 100%; }
   }
+  @media (max-width: 359px) {
+    #GemstoneEducation-{{ section.id }} .ke-container { width: calc(100% - 24px); }
+    #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__body { padding: 20px 14px; }
+    #GemstoneEducation-{{ section.id }} .kfg-edu-facts { gap: 12px 10px; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     #GemstoneEducation-{{ section.id }} *, #GemstoneEducation-{{ section.id }} *::before, #GemstoneEducation-{{ section.id }} *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   }
@@ -763,7 +845,7 @@
                       | image_url: width: 1200
                       | image_tag:
                         widths: '360, 540, 720, 960, 1200',
-                        sizes: '(min-width: 992px) 32vw, (min-width: 750px) 45vw, 92vw',
+                        sizes: '(min-width: 992px) 44vw, (min-width: 750px) 45vw, 100vw',
                         loading: 'lazy',
                         class: 'kfg-edu-monograph__img',
                         alt: block.settings.name
