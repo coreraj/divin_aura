@@ -177,9 +177,9 @@
       ],
       "name": "Astrology trust strip",
       "settings": {
-        "bg": "#FFFAF5",
+        "bg": "#fffaf5",
         "text_color": "#252525",
-        "icon_bg": "#E5E5E5",
+        "icon_bg": "#e5e5e5",
         "icon_color": "#252525",
         "max_width": 1340,
         "gap": 56,
@@ -230,6 +230,223 @@
         "mobile_padding_bottom": 32,
         "padding_top": 72,
         "padding_bottom": 72
+      }
+    },
+    "gemstone_education_AHaNW8": {
+      "type": "gemstone-education",
+      "blocks": {
+        "stone_LdmLTr": {
+          "type": "stone",
+          "settings": {
+            "name": "Ruby",
+            "subtitle": "माणिक · Manik",
+            "title": "Ruby | Manik",
+            "description": "The king of gems and cornerstone of the Navratna. Associated with confidence, courage and radiant leadership.",
+            "reference_image": "https://kfgjewellers.com/cdn/shop/files/imgi_4_ruby-selection.jpg?v=1789799839&width=1000",
+            "planet": "Sun · Surya",
+            "metal": "Yellow Gold / Copper",
+            "finger": "Ring Finger (Anamika)",
+            "provenance": "Burma (Myanmar), Mozambique",
+            "alignment": "Manipura (Solar Plexus)",
+            "link": "/collections/all"
+          }
+        },
+        "stone_dGHi3P": {
+          "type": "stone",
+          "settings": {
+            "name": "Emerald",
+            "subtitle": "पन्ना · Panna",
+            "title": "Emerald | Panna",
+            "description": "A vivid green gemstone traditionally associated with Mercury, communication, learning and intellectual clarity.",
+            "reference_image": "https://kfgjewellers.com/cdn/shop/files/imgi_7_emerald.jpg?v=1789799840&width=1000",
+            "planet": "Mercury · Budh",
+            "metal": "Yellow Gold / Silver",
+            "finger": "Little Finger (Kanishthika)",
+            "provenance": "Zambia, Colombia, Brazil",
+            "alignment": "Anahata (Heart Chakra)",
+            "link": "/collections/all"
+          }
+        },
+        "stone_PAxb4t": {
+          "type": "stone",
+          "settings": {
+            "name": "Blue Sapphire",
+            "subtitle": "नीलम · Neelam",
+            "title": "Blue Sapphire | Neelam",
+            "description": "A deep blue gemstone traditionally associated with Saturn, discipline, patience and perseverance.",
+            "reference_image": "https://kfgjewellers.com/cdn/shop/files/imgi_5_sapphire.jpg?v=1789799839&width=1000",
+            "planet": "Saturn · Shani",
+            "metal": "Silver / White Gold / Panchdhatu",
+            "finger": "Middle Finger (Madhyama)",
+            "provenance": "Sri Lanka (Ceylon), Kashmir",
+            "alignment": "Ajna (Third Eye Chakra)",
+            "link": "/collections/all"
+          }
+        },
+        "stone_pyWqAP": {
+          "type": "stone",
+          "settings": {
+            "name": "Yellow Sapphire",
+            "subtitle": "पुखराज · Pukhraj",
+            "title": "Yellow Sapphire | Pukhraj",
+            "description": "A golden yellow gemstone traditionally associated with Jupiter, wisdom, knowledge and prosperity.",
+            "reference_image": "https://kfgjewellers.com/cdn/shop/files/imgi_8_yellow-sapphire.jpg?v=1789799840&width=1000",
+            "planet": "Jupiter · Guru",
+            "metal": "Yellow Gold",
+            "finger": "Index Finger (Tarjani)",
+            "provenance": "Sri Lanka (Ceylon)",
+            "alignment": "Vishuddha & Solar Plexus",
+            "link": "/collections/all"
+          }
+        },
+        "stone_hderQm": {
+          "type": "stone",
+          "settings": {
+            "name": "White Sapphire",
+            "subtitle": "श्वेत पुखराज · Shwet Pukhraj",
+            "title": "White Sapphire | Shwet Pukhraj",
+            "description": "A luminous gemstone associated with Venus, the planet of beauty, harmony and refinement. Traditionally linked with love, creativity and a sense of balance.",
+            "reference_image": "https://kfgjewellers.com/cdn/shop/files/white-sapphire-overview.png?v=1790492512&width=1000",
+            "planet": "Venus · Shukra",
+            "metal": "Platinum or silver",
+            "finger": "Middle finger",
+            "provenance": "Sri Lanka · Madagascar",
+            "alignment": "Crown chakra",
+            "link": "/collections/all"
+          }
+        },
+        "stone_3z4gKx": {
+          "type": "stone",
+          "settings": {
+            "name": "Hessonite",
+            "subtitle": "गोमेद · Gomed",
+            "title": "Hessonite | Gomed",
+            "description": "A warm honey-brown garnet traditionally associated with Rahu, clarity and steadiness.",
+            "reference_image": "https://kfgjewellers.com/cdn/shop/files/imgi_9_hessonite.jpg?v=1789799840&width=1000",
+            "planet": "Rahu",
+            "metal": "Silver / Ashtadhatu",
+            "finger": "Middle Finger (Madhyama)",
+            "provenance": "Sri Lanka (Ceylon), India",
+            "alignment": "Muladhara (Root Chakra)",
+            "link": "/collections/all"
+          }
+        },
+        "stone_RAi8Cg": {
+          "type": "stone",
+          "settings": {
+            "name": "Cat's Eye",
+            "subtitle": "लहसुनिया · Lehsunia",
+            "title": "Cat's Eye | Lehsunia",
+            "description": "Recognised by its luminous band, Cat’s Eye is traditionally associated with Ketu and spiritual awareness.",
+            "reference_image": "https://kfgjewellers.com/cdn/shop/files/imgi_6_cats-eye.jpg?v=1789799839&width=1000",
+            "planet": "Ketu",
+            "metal": "Silver / Panchdhatu",
+            "finger": "Middle or Little Finger",
+            "provenance": "Sri Lanka, Southern India",
+            "alignment": "Sahasrara (Crown Intuition)",
+            "link": "/collections/all"
+          }
+        },
+        "stone_8mhFW4": {
+          "type": "stone",
+          "settings": {
+            "name": "Pearl",
+            "subtitle": "मोती · Moti",
+            "title": "Pearl | Moti",
+            "description": "A lustrous organic gem traditionally associated with the Moon, calmness and emotional balance.",
+            "reference_image": "https://kfgjewellers.com/cdn/shop/files/imgi_10_pearl.jpg?v=1789799839&width=1000",
+            "planet": "Moon · Chandra",
+            "metal": "Pure Silver",
+            "finger": "Little Finger (Kanishthika)",
+            "provenance": "Basra, South Sea, Japan",
+            "alignment": "Svadhisthana (Emotional Peace)",
+            "link": "/collections/all"
+          }
+        },
+        "stone_4phLnj": {
+          "type": "stone",
+          "settings": {
+            "name": "Opal",
+            "subtitle": "ओपल · Opal",
+            "title": "Opal",
+            "description": "Known for its play of colour, opal is traditionally associated with Venus, beauty and creativity.",
+            "reference_image": "https://kfgjewellers.com/cdn/shop/files/imgi_11_opal.jpg?v=1789799839&width=1000",
+            "planet": "Venus · Shukra",
+            "metal": "Silver / White Gold / Platinum",
+            "finger": "Ring or Middle Finger",
+            "provenance": "Australia, Ethiopia",
+            "alignment": "Crown & Heart Harmony",
+            "link": "/collections/all"
+          }
+        },
+        "stone_wKMDyd": {
+          "type": "stone",
+          "settings": {
+            "name": "Red Coral",
+            "subtitle": "मूंगा · Moonga",
+            "title": "Red Coral | Moonga",
+            "description": "A red organic gem traditionally associated with Mars, courage and vitality.",
+            "reference_image": "https://kfgjewellers.com/cdn/shop/files/imgi_12_red-coral.jpg?v=1789799839&width=1000",
+            "planet": "Mars · Mangal",
+            "metal": "Gold / Copper",
+            "finger": "Ring Finger (Anamika)",
+            "provenance": "Italy (Mediterranean), Japan",
+            "alignment": "Muladhara (Vitality & Courage)",
+            "link": "/collections/all"
+          }
+        },
+        "stone_zPftWW": {
+          "type": "stone",
+          "settings": {
+            "name": "Navratna",
+            "subtitle": "नवरत्न · Navratna",
+            "title": "Navratna",
+            "description": "A traditional combination of nine gems representing the nine celestial influences of Vedic astrology.",
+            "reference_image": "https://kfgjewellers.com/cdn/shop/files/imgi_13_navratana.jpg?v=1789799839&width=1000",
+            "planet": "Nine planets · Navagraha",
+            "metal": "Yellow Gold",
+            "finger": "Ring Finger",
+            "provenance": "Sri Lanka, Myanmar, Zambia",
+            "alignment": "Nine Planetary Alignment",
+            "link": "/collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "stone_LdmLTr",
+        "stone_dGHi3P",
+        "stone_PAxb4t",
+        "stone_pyWqAP",
+        "stone_hderQm",
+        "stone_3z4gKx",
+        "stone_RAi8Cg",
+        "stone_8mhFW4",
+        "stone_4phLnj",
+        "stone_wKMDyd",
+        "stone_zPftWW"
+      ],
+      "name": "Know your stones",
+      "settings": {
+        "eyebrow": "Gemstone education",
+        "heading": "Know your stones",
+        "description": "<p>Discover the nine sacred astrological gemstones, their planetary influences and traditional Vedic significance.</p>",
+        "heading_alignment": "left",
+        "layout": "left",
+        "background": "#FAF6EF",
+        "text_color": "#28211E",
+        "accent": "#B6955A",
+        "max_width": 1620,
+        "radius": 12,
+        "padding_top": 70,
+        "padding_bottom": 70,
+        "mobile_padding": 49,
+        "show_chapter": true,
+        "chapter_label": "Monograph",
+        "metal_label": "Sacred Metal",
+        "finger_label": "Wearing Finger",
+        "provenance_label": "Notable Provenance",
+        "alignment_label": "Vedic Alignment",
+        "cta_label": "Explore stone"
       }
     },
     "shop_by_shape_77f6Ca": {
@@ -352,6 +569,7 @@
     "divin_aura_hero_slider_Xj8X3U",
     "astrology_trust_strip_r976UF",
     "customer_reviews_VeDXgd",
+    "gemstone_education_AHaNW8",
     "shop_by_shape_77f6Ca"
   ]
 }
