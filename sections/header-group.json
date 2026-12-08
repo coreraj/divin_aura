@@ -1,101 +1,125 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "type": "header",
   "name": "Header",
   "sections": {
     "header": {
       "type": "header",
-      "settings": {
-        "reference_layout": true,
-        "logo_position": "middle-center",
-        "mobile_logo_position": "center",
-        "menu": "main-menu",
-        "menu_type_desktop": "mega",
-        "sticky_header_type": "on-scroll-up",
-        "color_scheme": "scheme-2",
-        "menu_color_scheme": "scheme-2",
-        "padding_top": 0,
-        "padding_bottom": 0,
-        "reference_demo": true,
-        "reference_width": 1520,
-        "mega_width": 1380,
-        "reference_logo_width": 330,
-        "nav_height": 54,
-        "row_height": 74,
-        "top_height": 35,
-        "reference_accent": "#681b24",
-        "reference_gold": "#a8753e",
-        "phone": "+91 87969 93889",
-        "consultation_url": "/pages/consultation"
-      },
       "blocks": {
         "goldrings": {
           "type": "reference_mega",
           "settings": {
             "trigger": "Gold Rings",
+            "gem_title": "Shop by Natural Gemstone",
+            "gem_menu": "",
             "columns": "2",
+            "style_title": "By Design & Metal",
+            "budget_tag": "Budget Selection",
+            "price_title": "Shop by Price",
+            "feature_badge": "18kt Gold",
+            "feature_tag": "Natural Diamond",
+            "feature_title": "Diamond Rings",
+            "feature_desc": "Natural diamonds crafted in 18kt Hallmark gold.",
+            "feature_cta": "Explore Diamond Rings →",
+            "feature_url": "/collections/diamond-rings",
+            "promo_badge": "Live HD Preview",
+            "promo_title": "Talk to a Gemstone Expert",
+            "promo_desc": "See your gemstone ring live on a one-on-one video call before you buy.",
+            "promo_cta": "Book Video Call",
+            "promo_url": "/pages/consultation",
+            "trust_tag": "Our Promise",
+            "trust_title": "100% Certified Natural",
+            "trust_items": "Brand Certified\nFree Resizing\n7-Day Easy Return\n30-Day Exchange",
+            "show_promo": true,
+            "show_trust": true,
             "sample_gems": "Blue Sapphire|Neelam|/collections/blue-sapphire-gold-rings|https://myragems.com/cdn/shop/t/92/assets/mvm-gold-ring-blue-sapphire.webp?v=131027825873668179581796301173\nEmerald|Panna|/collections/emerald-gold-rings|https://myragems.com/cdn/shop/t/92/assets/mvm-gold-ring-emerald.webp?v=167595617747865623161796301171\nCoral|Moonga|/collections/coral-gold-rings|https://myragems.com/cdn/shop/t/92/assets/mvm-gold-ring-coral.webp?v=29692739764078809991796301173\nYellow Sapphire|Pukhraj|/collections/yellow-sapphire-gold-rings|https://myragems.com/cdn/shop/t/92/assets/mvm-gold-ring-yellow-sapphire.webp?v=52419234010635012451796301171\nPearl|Moti|/collections/pearl-gold-rings|https://myragems.com/cdn/shop/t/92/assets/mvm-gold-ring-pearl.webp?v=17275324445468539781796301171\nRuby|Manik|/collections/ruby-gold-rings|https://myragems.com/cdn/shop/t/92/assets/mvm-gold-ring-ruby.webp?v=158257710748332894451796301171\nNavratna|Navgrah|/collections/navratna-gold-rings|https://myragems.com/cdn/shop/t/92/assets/mvm-gold-ring-navratna.webp?v=169414474929266988441796301173\nHessonite|Gomed|/collections/hessonite-gold-rings|https://myragems.com/cdn/shop/t/92/assets/mvm-gold-ring-hessonite.webp?v=119923064502627874351796301173\nOpal|Doodhiya|/collections/opal-gold-rings|https://myragems.com/cdn/shop/t/92/assets/mvm-gold-ring-opal.webp?v=144403062243181450051796301171\nWhite Sapphire|Safed Pukhraj|/collections/white-sapphire-gold-rings|https://myragems.com/cdn/shop/t/92/assets/mvm-gold-ring-white-sapphire.webp?v=67972719740257186021796301171",
             "sample_styles": "All Gold Rings (18kt)|/collections/gold-rings\nDiamond Gold Rings|/collections/diamond-rings\nMen's Gold Gemstone Rings|/collections/gold-rings?filter.p.m.custom.target_gender=Male\nWomen's Gold Gemstone Rings|/collections/gold-rings?filter.p.m.custom.target_gender=Female",
             "sample_prices": "₹50k - ₹1L|/collections/gold-rings?filter.v.price.gte=50000&filter.v.price.lte=100000\n₹1L - ₹1.5L|/collections/gold-rings?filter.v.price.gte=100000&filter.v.price.lte=150000\n₹1.5L - ₹2L|/collections/gold-rings?filter.v.price.gte=150000&filter.v.price.lte=200000\n₹2L - ₹2.5L|/collections/gold-rings?filter.v.price.gte=200000&filter.v.price.lte=250000\n₹2.5L - ₹3L|/collections/gold-rings?filter.v.price.gte=250000&filter.v.price.lte=300000\nAbove ₹3L|/collections/gold-rings?filter.v.price.gte=300000",
-            "sample_promo": "https://myragems.com/cdn/shop/files/myra-blue-sapphire-ring-in-925-silver-close-up-1220n4.webp?v=1786175220&width=500",
-            "show_promo": true,
-            "promo_url": "/pages/consultation",
-            "show_trust": true,
-            "trust_title": "100% Certified Natural",
-            "trust_tag": "Our Promise",
-            "trust_items": "Brand Certified\nFree Resizing\n7-Day Easy Return\n30-Day Exchange",
-            "feature_enabled": true,
             "sample_feature": "https://myragems.com/cdn/shop/t/92/assets/mvm-gold-ring-diamond.webp?v=8651439863190140071796301173",
-            "feature_url": "/collections/diamond-rings"
+            "sample_promo": "https://myragems.com/cdn/shop/files/myra-blue-sapphire-ring-in-925-silver-close-up-1220n4.webp?v=1786175220&width=500",
+            "feature_enabled": true
           }
         },
         "silverrings": {
           "type": "reference_mega",
           "settings": {
             "trigger": "Silver Rings",
+            "gem_title": "Shop by Natural Gemstone",
+            "gem_menu": "",
             "columns": "3",
+            "style_title": "By Design & Metal",
+            "budget_tag": "Budget Selection",
+            "price_title": "Shop by Price",
+            "feature_badge": "18kt Gold",
+            "feature_tag": "Natural Diamond",
+            "feature_title": "Diamond Rings",
+            "feature_desc": "Natural diamonds crafted in 18kt Hallmark gold.",
+            "feature_cta": "Explore Diamond Rings →",
+            "feature_url": "",
+            "promo_badge": "Live HD Preview",
+            "promo_title": "Talk to a Gemstone Expert",
+            "promo_desc": "See your gemstone ring live on a one-on-one video call before you buy.",
+            "promo_cta": "Book Video Call",
+            "promo_url": "/pages/consultation",
+            "trust_tag": "Our Promise",
+            "trust_title": "100% Certified Natural",
+            "trust_items": "Brand Certified\nFree Resizing\n7-Day Easy Return\n30-Day Exchange",
+            "show_promo": true,
+            "show_trust": true,
             "sample_gems": "Blue Sapphire|Neelam|/collections/blue-sapphire-silver-rings|reference-silver-1.png\nEmerald|Panna|/collections/emerald-silver-rings|reference-silver-2.png\nCoral|Moonga|/collections/coral-silver-rings|reference-silver-3.png\nYellow Sapphire|Pukhraj|/collections/yellow-sapphire-silver-rings|reference-silver-4.png\nPearl|Moti|/collections/pearl-silver-rings|reference-silver-5.png\nRuby|Manik|/collections/ruby-silver-rings|reference-silver-6.png\nNavratna|Navgrah|/collections/navratna-silver-rings|reference-silver-7.png\nOpal|Doodhiya|/collections/opal-silver-rings|reference-silver-8.png\nAmethyst|Jamuniya|/collections/amethyst-silver-rings|reference-silver-9.png\nCat’s Eye|Lehsunia|/collections/cats-eye-silver-rings|reference-silver-10.png\nHessonite|Gomed|/collections/hessonite-silver-rings|reference-silver-11.png\nCitrine|Sunhela|/collections/citrine-silver-rings|reference-silver-12.png\nGolden Topaz|Sunahara Pukhraj|/collections/golden-topaz-silver-rings|reference-silver-13.png\nTurquoise|Firoza|/collections/turquoise-silver-rings|reference-silver-14.png\nOther Gemstone Rings|Special Collection|/collections/other-gemstone-rings-silver-rings|reference-silver-15.png",
             "sample_styles": "All 925 Silver Rings|/collections/silver-rings\nMen’s Gemstone Rings|/collections/silver-rings?filter.p.m.custom.target_gender=Male\nWomen’s Gemstone Rings|/collections/silver-rings?filter.p.m.custom.target_gender=Female\nOther Gemstone Rings|/collections/silver-rings",
             "sample_prices": "Under ₹15k|/collections/silver-rings?filter.v.price.gte=0&filter.v.price.lte=15000\n₹15k - ₹25k|/collections/silver-rings?filter.v.price.gte=15000&filter.v.price.lte=25000\n₹25k - ₹40k|/collections/silver-rings?filter.v.price.gte=25000&filter.v.price.lte=40000\n₹40k - ₹60k|/collections/silver-rings?filter.v.price.gte=40000&filter.v.price.lte=60000\n₹60k - ₹1L|/collections/silver-rings?filter.v.price.gte=60000&filter.v.price.lte=100000\nAbove ₹1L|/collections/silver-rings?filter.v.price.gte=100000&filter.v.price.lte=99999999",
+            "sample_feature": "",
             "sample_promo": "https://myragems.com/cdn/shop/files/myra-blue-sapphire-ring-in-925-silver-close-up-1220n4.webp?v=1786175220&width=500",
-            "show_promo": true,
-            "promo_url": "/pages/consultation",
-            "show_trust": true,
-            "trust_title": "100% Certified Natural",
-            "trust_tag": "Our Promise",
-            "trust_items": "Brand Certified\nFree Resizing\n7-Day Easy Return\n30-Day Exchange",
             "feature_enabled": false
           }
         },
         "utilitylinks": {
           "type": "utility_links",
-          "settings": {}
+          "settings": {
+            "menu": ""
+          }
         },
         "servicelinks": {
           "type": "service_links",
-          "settings": {}
+          "settings": {
+            "menu": ""
+          }
         },
         "goldstyle": {
           "type": "style_links",
           "settings": {
-            "trigger": "Gold Rings"
+            "trigger": "Gold Rings",
+            "menu": ""
           }
         },
         "goldprice": {
           "type": "price_links",
           "settings": {
-            "trigger": "Gold Rings"
+            "trigger": "Gold Rings",
+            "menu": ""
           }
         },
         "silverstyle": {
           "type": "style_links",
           "settings": {
-            "trigger": "Silver Rings"
+            "trigger": "Silver Rings",
+            "menu": ""
           }
         },
         "silverprice": {
           "type": "price_links",
           "settings": {
-            "trigger": "Silver Rings"
+            "trigger": "Silver Rings",
+            "menu": ""
           }
         }
       },
@@ -108,7 +132,50 @@
         "goldprice",
         "silverstyle",
         "silverprice"
-      ]
+      ],
+      "settings": {
+        "reference_layout": true,
+        "reference_demo": true,
+        "reference_nav": "Rudraksha|/collections/natural-rudraksha\nBracelets & Malas|/collections/bracelets\nGemstones|/collections/gemstones\nRashi & Remedies|/collections/all\nCollections|/collections/all\nGifts|/collections/gift\nPuja & Vastu|/collections/all\nJewellery|/collections/all\nVault|/collections/gemstone-vault\nSale|/collections/all",
+        "reference_utility": "By Astro Arun Pandit|/pages/about-us\nCheck Certificate|/pages/check-certificate\nFree Delivery Across India|/pages/shipping-policy\nInternational Delivery Terms|/pages/custom-duty-taxes\nCustomer Reviews|/pages/customer-reviews",
+        "reference_service": "Track Order|/pages/track-order\nHelp|/pages/faqs",
+        "reference_brand": "GEMSMANTRA",
+        "show_utility": true,
+        "utility_fallback": "Real · Authentic · Trusted",
+        "phone": "+91 87969 93889",
+        "phone_caption": "Contact our team for product guidance",
+        "consultation_label": "Gemstone Consultation",
+        "consultation_url": "/pages/consultation",
+        "reference_logo": "shopify://shop_images/logo_text_Edited.png",
+        "use_global_logo_width": false,
+        "reference_logo_width": 220,
+        "brand_tagline": "Real · Authentic · Trusted",
+        "reference_width": 1520,
+        "mega_width": 1380,
+        "row_height": 74,
+        "top_height": 35,
+        "nav_height": 54,
+        "nav_size": 13,
+        "reference_accent": "#681b24",
+        "reference_gold": "#a8753e",
+        "top_text_color": "#f5dfce",
+        "hover_menu": true,
+        "sale_label": "Sale",
+        "search_placeholder": "Search “Yellow Sapphire”",
+        "logo_position": "middle-center",
+        "mobile_logo_position": "center",
+        "menu": "main-menu",
+        "menu_type_desktop": "mega",
+        "sticky_header_type": "on-scroll-up",
+        "show_line_separator": true,
+        "color_scheme": "scheme-2",
+        "menu_color_scheme": "scheme-2",
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "margin_bottom": 0,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
     }
   },
   "order": [
