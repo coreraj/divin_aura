@@ -66,7 +66,7 @@
         "mobile_radius": 18,
         "mobile_band": 16,
         "background_color": "#7d231d",
-        "gradient": "linear-gradient(180deg, rgba(122, 43, 37, 1), rgba(144, 43, 32, 1) 56%, rgba(152, 42, 41, 1) 100%)",
+        "gradient": "",
         "background": "shopify://shop_images/ad27d9a354ea3f757a76728568d8e371.jpg",
         "background_position": "center",
         "mobile_background_enabled": false,
