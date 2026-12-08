@@ -213,7 +213,7 @@
         "show_wishlist": true,
         "show_bag": true,
         "button_label": "Add to bag",
-        "background": "#FFFAF5",
+        "background": "#fffaf5",
         "card_background": "#fffdf9",
         "text_color": "#582808",
         "border_color": "#ecd6ad",
@@ -394,12 +394,20 @@
         "mobile_gap": 12,
         "image_radius": 6,
         "image_fit": "cover",
+        "show_description": true,
+        "show_wishlist": true,
+        "card_show_badges": true,
         "bestseller_tag": "bestseller",
+        "card_show_savings": true,
         "purchase_action": "buy",
         "button_label": "Buy now",
         "variant_behavior": "choose",
         "options_label": "Choose options",
         "show_all": true,
+        "card_background": "#fffdf9",
+        "card_text_color": "#582808",
+        "card_border_color": "#ecd6ad",
+        "card_button_color": "#985808",
         "background": "#ffffff",
         "heading_color": "#985808",
         "text_color": "#2c2318",
@@ -614,7 +622,7 @@
         "description": "<p>Discover the nine sacred astrological gemstones, their planetary influences and traditional Vedic significance.</p>",
         "heading_alignment": "left",
         "layout": "left",
-        "background": "#FFFAF5",
+        "background": "#fffaf5",
         "text_color": "#28211e",
         "accent": "#b6955a",
         "max_width": 1620,
@@ -629,6 +637,175 @@
         "provenance_label": "Notable Provenance",
         "alignment_label": "Vedic Alignment",
         "cta_label": "Explore stone"
+      }
+    },
+    "divineaura_shop_by_rashi_i79gWf": {
+      "type": "divineaura-shop-by-rashi",
+      "blocks": {
+        "rashi_YXEDrQ": {
+          "type": "rashi",
+          "settings": {
+            "title": "Aries",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_4.png?v=1772173089&width=234",
+            "symbol": "♈",
+            "collection": "",
+            "link": ""
+          }
+        },
+        "rashi_BGVpik": {
+          "type": "rashi",
+          "settings": {
+            "title": "Taurus",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_5_beaa4bb6-d10b-43c9-8590-ec1486d0f9ca.png?v=1772173463&width=234",
+            "symbol": "♉",
+            "collection": "",
+            "link": ""
+          }
+        },
+        "rashi_gDt9bd": {
+          "type": "rashi",
+          "settings": {
+            "title": "Gemini",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_6_eced72bc-0e6c-4ee4-a60b-4870534b099d.png?v=1772173514&width=234",
+            "symbol": "♊",
+            "collection": "",
+            "link": ""
+          }
+        },
+        "rashi_zmfANT": {
+          "type": "rashi",
+          "settings": {
+            "title": "Cancer",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_7.png?v=1772173559&width=234",
+            "symbol": "♋",
+            "collection": "",
+            "link": ""
+          }
+        },
+        "rashi_qedTnQ": {
+          "type": "rashi",
+          "settings": {
+            "title": "Leo",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_8.png?v=1772173600&width=234",
+            "symbol": "♌",
+            "collection": "",
+            "link": ""
+          }
+        },
+        "rashi_CDxHJn": {
+          "type": "rashi",
+          "settings": {
+            "title": "Virgo",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_9.png?v=1772174044&width=234",
+            "symbol": "♍",
+            "collection": "",
+            "link": ""
+          }
+        },
+        "rashi_UnPJLH": {
+          "type": "rashi",
+          "settings": {
+            "title": "Libra",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_3_1.png?v=1772173865&width=234",
+            "symbol": "♎",
+            "collection": "",
+            "link": ""
+          }
+        },
+        "rashi_t7Q9Ym": {
+          "type": "rashi",
+          "settings": {
+            "title": "Scorpio",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_4_1.png?v=1772174086&width=234",
+            "symbol": "♏",
+            "collection": "",
+            "link": ""
+          }
+        },
+        "rashi_cBjXgH": {
+          "type": "rashi",
+          "settings": {
+            "title": "Sagittarius",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_3_754f68c2-4725-4b27-b714-80249c72742f.png?v=1772174686&width=234",
+            "symbol": "♐",
+            "collection": "",
+            "link": ""
+          }
+        },
+        "rashi_hz9hRe": {
+          "type": "rashi",
+          "settings": {
+            "title": "Capricorn",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_6_1.png?v=1772174244&width=234",
+            "symbol": "♑",
+            "collection": "",
+            "link": ""
+          }
+        },
+        "rashi_Bixy4E": {
+          "type": "rashi",
+          "settings": {
+            "title": "Aquarius",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_7_1.png?v=1772174304&width=234",
+            "symbol": "♒",
+            "collection": "",
+            "link": ""
+          }
+        },
+        "rashi_mCDVyM": {
+          "type": "rashi",
+          "settings": {
+            "title": "Pisces",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_4_b8846cf8-cf66-4ac9-9d18-f3f0f2b34ddd.png?v=1772174645&width=234",
+            "symbol": "♓",
+            "collection": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "rashi_YXEDrQ",
+        "rashi_BGVpik",
+        "rashi_gDt9bd",
+        "rashi_zmfANT",
+        "rashi_qedTnQ",
+        "rashi_CDxHJn",
+        "rashi_UnPJLH",
+        "rashi_t7Q9Ym",
+        "rashi_cBjXgH",
+        "rashi_hz9hRe",
+        "rashi_Bixy4E",
+        "rashi_mCDVyM"
+      ],
+      "name": "DivineAura shop by Rashi",
+      "settings": {
+        "heading": "Shop by Your",
+        "accent_heading": "Rashi",
+        "heading_size": 34,
+        "mobile_heading_size": 24,
+        "heading_gap": 16,
+        "max_width": 1300,
+        "card_width": 122,
+        "icon_size": 78,
+        "mobile_icon_size": 64,
+        "label_size": 14,
+        "mobile_label_size": 12,
+        "mobile_columns": "4",
+        "show_dots": true,
+        "dots_gap": 16,
+        "autoplay": false,
+        "autoplay_speed": 4,
+        "background": "#fffaf1",
+        "text_color": "#191919",
+        "accent": "#8b1e2d",
+        "label_color": "#3a352f",
+        "divider_color": "#efe3d2",
+        "inactive_dot": "#e8cccc",
+        "circle_bg": "#fdf2e6",
+        "padding_top": 22,
+        "padding_bottom": 30,
+        "mobile_padding_top": 20,
+        "mobile_padding_bottom": 24
       }
     },
     "shop_by_shape_77f6Ca": {
@@ -793,6 +970,7 @@
     "divineaura_product_cards_VLAnUk",
     "divineaura_collection_tabs_TVU86a",
     "gemstone_education_AHaNW8",
+    "divineaura_shop_by_rashi_i79gWf",
     "shop_by_shape_77f6Ca",
     "customer_reviews_VeDXgd"
   ]
