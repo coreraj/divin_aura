@@ -1,6 +1,5 @@
 {% comment %} Standalone Shopify OS 2.0 gemstone education section. {% endcomment %}
 {% style %}
-
   #GemstoneEducation-{{ section.id }} {
     --section-padding-top: {{ section.settings.padding_top }}px;
     --section-padding-bottom: {{ section.settings.padding_bottom }}px;
@@ -674,69 +673,172 @@
   @media (prefers-reduced-motion: reduce) {
     #GemstoneEducation-{{ section.id }} *, #GemstoneEducation-{{ section.id }} *::before, #GemstoneEducation-{{ section.id }} *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   }
-
 {% endstyle %}
 <section id="GemstoneEducation-{{ section.id }}" data-gemstone-education>
   <div class="ke-container">
     <header class="kfg-edu__header kfg-edu__header--{{ section.settings.heading_alignment }}">
-      {% if section.settings.eyebrow != blank %}<p class="kfg-edu__eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
-      {% if section.settings.heading != blank %}<h2 class="kfg-edu__heading">{{ section.settings.heading | escape }}</h2>{% endif %}
-      {% if section.settings.description != blank %}<div class="kfg-edu__description rte">{{ section.settings.description }}</div>{% endif %}
+      {% if section.settings.eyebrow != blank %}
+        <p class="kfg-edu__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {% endif %}
+      {% if section.settings.heading != blank %}
+        <h2 class="kfg-edu__heading">{{ section.settings.heading | escape }}</h2>
+      {% endif %}
+      {% if section.settings.description != blank %}
+        <div class="kfg-edu__description rte">{{ section.settings.description }}</div>
+      {% endif %}
     </header>
     {% if section.blocks.size > 0 %}
       <div class="kfg-edu__compendium kfg-edu__compendium--{{ section.settings.layout }}">
         <div class="kfg-edu__nav-col">
           <div class="kfg-edu__nav" role="tablist" aria-label="Gemstone encyclopedia">
             {% for block in section.blocks %}
-              <button type="button" role="tab" id="GemTab-{{ section.id }}-{{ block.id }}" aria-controls="GemPanel-{{ section.id }}-{{ block.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" tabindex="{% if forloop.first %}0{% else %}-1{% endif %}" class="kfg-edu__tab{% if forloop.first %} is-active{% endif %}" data-ke-tab="{{ block.id }}">
+              <button
+                type="button"
+                role="tab"
+                id="GemTab-{{ section.id }}-{{ block.id }}"
+                aria-controls="GemPanel-{{ section.id }}-{{ block.id }}"
+                aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+                class="kfg-edu__tab{% if forloop.first %} is-active{% endif %}"
+                data-ke-tab="{{ block.id }}"
+              >
                 <span class="kfg-edu__tab-thumb">
                   {% assign thumb = block.settings.thumbnail | default: block.settings.image %}
                   {% if thumb != blank %}
                     {{ thumb | image_url: width: 120 | image_tag: loading: 'lazy', alt: block.settings.name }}
                   {% elsif block.settings.reference_image != blank %}
-                    <img src="{{ block.settings.reference_image | escape }}" width="36" height="36" loading="lazy" alt="">
+                    <img
+                      src="{{ block.settings.reference_image | escape }}"
+                      width="36"
+                      height="36"
+                      loading="lazy"
+                      alt=""
+                    >
                   {% else %}
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l4-5h10l4 5-9 11zM3 9h18M7 4l5 16 5-16"/></svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M3 9l4-5h10l4 5-9 11zM3 9h18M7 4l5 16 5-16"/>
+                    </svg>
                   {% endif %}
                 </span>
-                <span class="kfg-edu__tab-info"><strong class="kfg-edu__tab-title">{{ block.settings.name | escape }}</strong>{% if block.settings.subtitle != blank %}<span class="kfg-edu__tab-sub">{{ block.settings.subtitle | escape }}</span>{% endif %}</span>
-                <span class="kfg-edu__tab-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                <span class="kfg-edu__tab-info"
+                  ><strong class="kfg-edu__tab-title">{{ block.settings.name | escape }}</strong>
+                  {%- if block.settings.subtitle != blank -%}
+                    <span class="kfg-edu__tab-sub">{{ block.settings.subtitle | escape }}</span>
+                  {%- endif -%}
+                </span>
+                <span class="kfg-edu__tab-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M5 12h14M13 6l6 6-6 6"/>
+                  </svg>
+                </span>
               </button>
             {% endfor %}
           </div>
           <div class="kfg-edu__scroll-cue" data-ke-scroll-cue>
-            <button class="kfg-edu__scroll-btn" type="button" data-ke-scroll-btn aria-label="Scroll more gemstones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <button class="kfg-edu__scroll-btn" type="button" data-ke-scroll-btn aria-label="Scroll more gemstones">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </button>
           </div>
         </div>
         <div class="kfg-edu__stage">
           {% for block in section.blocks %}
-            <div class="kfg-edu__panel{% if forloop.first %} is-active{% endif %}" data-ke-panel="{{ block.id }}" role="tabpanel" id="GemPanel-{{ section.id }}-{{ block.id }}" aria-labelledby="GemTab-{{ section.id }}-{{ block.id }}" {% unless forloop.first %}hidden{% endunless %} {{ block.shopify_attributes }}>
+            <div
+              class="kfg-edu__panel{% if forloop.first %} is-active{% endif %}"
+              data-ke-panel="{{ block.id }}"
+              role="tabpanel"
+              id="GemPanel-{{ section.id }}-{{ block.id }}"
+              aria-labelledby="GemTab-{{ section.id }}-{{ block.id }}"
+              {% unless forloop.first %}
+                hidden
+              {% endunless %}
+              {{ block.shopify_attributes }}
+            >
               <article class="kfg-edu-monograph">
                 <div class="kfg-edu-monograph__media">
                   {% if block.settings.image != blank %}
-                    {{ block.settings.image | image_url: width: 1200 | image_tag: widths: '360, 540, 720, 960, 1200', sizes: '(min-width: 992px) 32vw, (min-width: 750px) 45vw, 92vw', loading: 'lazy', class: 'kfg-edu-monograph__img', alt: block.settings.name }}
+                    {{
+                      block.settings.image
+                      | image_url: width: 1200
+                      | image_tag:
+                        widths: '360, 540, 720, 960, 1200',
+                        sizes: '(min-width: 992px) 32vw, (min-width: 750px) 45vw, 92vw',
+                        loading: 'lazy',
+                        class: 'kfg-edu-monograph__img',
+                        alt: block.settings.name
+                    }}
                   {% elsif block.settings.reference_image != blank %}
-                    <img src="{{ block.settings.reference_image | escape }}" class="kfg-edu-monograph__img" width="1000" height="1000" loading="lazy" alt="{{ block.settings.name | escape }}">
+                    <img
+                      src="{{ block.settings.reference_image | escape }}"
+                      class="kfg-edu-monograph__img"
+                      width="1000"
+                      height="1000"
+                      loading="lazy"
+                      alt="{{ block.settings.name | escape }}"
+                    >
                   {% else %}
                     <div class="kfg-edu-monograph__placeholder">{{ 'image' | placeholder_svg_tag }}</div>
                   {% endif %}
-                  {% if section.settings.show_chapter %}<span class="kfg-edu-monograph__chapter">{{ section.settings.chapter_label | escape }} {% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>{% endif %}
-                  {% if block.settings.planet != blank %}<span class="kfg-edu-monograph__planet-pill">{{ block.settings.planet | escape }}</span>{% endif %}
+                  {% if section.settings.show_chapter -%}
+                    <span class="kfg-edu-monograph__chapter">
+                      {{- section.settings.chapter_label | escape }}
+                      {% if forloop.index < 10 %}0{% endif -%}
+                      {{- forloop.index -}}
+                    </span>
+                  {%- endif %}
+                  {% if block.settings.planet != blank -%}
+                    <span class="kfg-edu-monograph__planet-pill">{{ block.settings.planet | escape }}</span>
+                  {%- endif %}
                 </div>
                 <div class="kfg-edu-monograph__body">
                   <div>
-                    {% if block.settings.subtitle != blank %}<span class="kfg-edu-monograph__sub">{{ block.settings.subtitle | escape }}</span>{% endif %}
-                    <h3 class="kfg-edu-monograph__title">{{ block.settings.title | default: block.settings.name | escape }}</h3>
-                    {% if block.settings.description != blank %}<p class="kfg-edu-monograph__desc">{{ block.settings.description | escape | newline_to_br }}</p>{% endif %}
+                    {% if block.settings.subtitle != blank -%}
+                      <span class="kfg-edu-monograph__sub">{{ block.settings.subtitle | escape }}</span>
+                    {%- endif %}
+                    <h3 class="kfg-edu-monograph__title">
+                      {{ block.settings.title | default: block.settings.name | escape }}
+                    </h3>
+                    {% if block.settings.description != blank %}
+                      <p class="kfg-edu-monograph__desc">{{ block.settings.description | escape | newline_to_br }}</p>
+                    {% endif %}
                     <div class="kfg-edu-facts">
-                      {% if block.settings.metal != blank %}<div class="kfg-edu-fact"><span>{{ section.settings.metal_label | escape }}</span><strong>{{ block.settings.metal | escape }}</strong></div>{% endif %}
-                      {% if block.settings.finger != blank %}<div class="kfg-edu-fact"><span>{{ section.settings.finger_label | escape }}</span><strong>{{ block.settings.finger | escape }}</strong></div>{% endif %}
-                      {% if block.settings.provenance != blank %}<div class="kfg-edu-fact"><span>{{ section.settings.provenance_label | escape }}</span><strong>{{ block.settings.provenance | escape }}</strong></div>{% endif %}
-                      {% if block.settings.alignment != blank %}<div class="kfg-edu-fact"><span>{{ section.settings.alignment_label | escape }}</span><strong>{{ block.settings.alignment | escape }}</strong></div>{% endif %}
+                      {% if block.settings.metal != blank %}
+                        <div class="kfg-edu-fact">
+                          <span>{{ section.settings.metal_label | escape }}</span
+                          ><strong>{{ block.settings.metal | escape }}</strong>
+                        </div>
+                      {% endif %}
+                      {% if block.settings.finger != blank %}
+                        <div class="kfg-edu-fact">
+                          <span>{{ section.settings.finger_label | escape }}</span
+                          ><strong>{{ block.settings.finger | escape }}</strong>
+                        </div>
+                      {% endif %}
+                      {% if block.settings.provenance != blank %}
+                        <div class="kfg-edu-fact">
+                          <span>{{ section.settings.provenance_label | escape }}</span
+                          ><strong>{{ block.settings.provenance | escape }}</strong>
+                        </div>
+                      {% endif %}
+                      {% if block.settings.alignment != blank %}
+                        <div class="kfg-edu-fact">
+                          <span>{{ section.settings.alignment_label | escape }}</span
+                          ><strong>{{ block.settings.alignment | escape }}</strong>
+                        </div>
+                      {% endif %}
                     </div>
                   </div>
                   {% if block.settings.link != blank and section.settings.cta_label != blank %}
-                    <div class="kfg-edu-monograph__actions"><a href="{{ block.settings.link }}" class="kfg-edu-cta-link"><span>{{ section.settings.cta_label | escape }}</span><span class="kfg-edu-cta-link__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+                    <div class="kfg-edu-monograph__actions">
+                      <a href="{{ block.settings.link }}" class="kfg-edu-cta-link"
+                        ><span>{{ section.settings.cta_label | escape }}</span
+                        ><span class="kfg-edu-cta-link__arrow" aria-hidden="true">
+                          <svg viewBox="0 0 24 24">
+                            <path d="M5 12h14M13 6l6 6-6 6"/>
+                          </svg></span
+                      ></a>
+                    </div>
                   {% endif %}
                 </div>
               </article>
@@ -749,93 +851,122 @@
 </section>
 
 <script>
-(() => {
-  if (!window.GemstoneEducation) {
-    const instances = new WeakMap();
-    const init = root => {
-      if (!root || instances.has(root)) return;
-      const nav = root.querySelector('.kfg-edu__nav');
-      const tabs = [...root.querySelectorAll('[data-ke-tab]')];
-      const panels = [...root.querySelectorAll('[data-ke-panel]')];
-      const cue = root.querySelector('[data-ke-scroll-cue]');
-      const button = root.querySelector('[data-ke-scroll-btn]');
-      if (!nav || !tabs.length) return;
-      const desktop = matchMedia('(min-width: 992px)');
-      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-      const behavior = () => reduced.matches ? 'auto' : 'smooth';
-      const isVertical = () => desktop.matches && !!root.querySelector('.kfg-edu__compendium--left');
-      const update = () => {
-        const vertical = isVertical();
-        nav.setAttribute('aria-orientation', vertical ? 'vertical' : 'horizontal');
-        const canScroll = vertical && nav.scrollHeight > nav.clientHeight + 8;
-        const bottom = nav.scrollTop + nav.clientHeight >= nav.scrollHeight - 12;
-        cue.classList.toggle('is-hidden', !canScroll);
-        cue.classList.toggle('is-at-bottom', bottom);
-        button.disabled = !canScroll;
-        button.setAttribute('aria-label', bottom ? 'Scroll to first gemstone' : 'Scroll more gemstones');
-      };
-      const activate = (id, reveal = false) => {
-        const active = tabs.find(tab => tab.dataset.keTab === id);
-        if (!active) return;
-        tabs.forEach(tab => {
-          const selected = tab === active;
-          tab.classList.toggle('is-active', selected);
-          tab.setAttribute('aria-selected', String(selected));
-          tab.tabIndex = selected ? 0 : -1;
-        });
-        panels.forEach(panel => {
-          const selected = panel.dataset.kePanel === id;
-          panel.hidden = !selected;
-          panel.classList.toggle('is-active', selected);
-        });
-        if (reveal) {
-          const a = active.getBoundingClientRect(), n = nav.getBoundingClientRect();
-          if (isVertical()) {
-            if (a.top < n.top || a.bottom > n.bottom - 38) nav.scrollBy({top: a.top - n.top - (n.height - a.height)/2, behavior: behavior()});
-          } else if (!desktop.matches) {
-            nav.scrollBy({left: a.left - n.left - (n.width - a.width)/2, behavior: behavior()});
+  (() => {
+    if (!window.GemstoneEducation) {
+      const instances = new WeakMap();
+      const init = (root) => {
+        if (!root || instances.has(root)) return;
+        const nav = root.querySelector('.kfg-edu__nav');
+        const tabs = [...root.querySelectorAll('[data-ke-tab]')];
+        const panels = [...root.querySelectorAll('[data-ke-panel]')];
+        const cue = root.querySelector('[data-ke-scroll-cue]');
+        const button = root.querySelector('[data-ke-scroll-btn]');
+        if (!nav || !tabs.length) return;
+        const desktop = matchMedia('(min-width: 992px)');
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+        const behavior = () => (reduced.matches ? 'auto' : 'smooth');
+        const isVertical = () => desktop.matches && !!root.querySelector('.kfg-edu__compendium--left');
+        const update = () => {
+          const vertical = isVertical();
+          nav.setAttribute('aria-orientation', vertical ? 'vertical' : 'horizontal');
+          const canScroll = vertical && nav.scrollHeight > nav.clientHeight + 8;
+          const bottom = nav.scrollTop + nav.clientHeight >= nav.scrollHeight - 12;
+          cue.classList.toggle('is-hidden', !canScroll);
+          cue.classList.toggle('is-at-bottom', bottom);
+          button.disabled = !canScroll;
+          button.setAttribute('aria-label', bottom ? 'Scroll to first gemstone' : 'Scroll more gemstones');
+        };
+        const activate = (id, reveal = false) => {
+          const active = tabs.find((tab) => tab.dataset.keTab === id);
+          if (!active) return;
+          tabs.forEach((tab) => {
+            const selected = tab === active;
+            tab.classList.toggle('is-active', selected);
+            tab.setAttribute('aria-selected', String(selected));
+            tab.tabIndex = selected ? 0 : -1;
+          });
+          panels.forEach((panel) => {
+            const selected = panel.dataset.kePanel === id;
+            panel.hidden = !selected;
+            panel.classList.toggle('is-active', selected);
+          });
+          if (reveal) {
+            const a = active.getBoundingClientRect(),
+              n = nav.getBoundingClientRect();
+            if (isVertical()) {
+              if (a.top < n.top || a.bottom > n.bottom - 38)
+                nav.scrollBy({ top: a.top - n.top - (n.height - a.height) / 2, behavior: behavior() });
+            } else if (!desktop.matches) {
+              nav.scrollBy({ left: a.left - n.left - (n.width - a.width) / 2, behavior: behavior() });
+            }
           }
-        }
+          update();
+        };
+        const abort = new AbortController();
+        const options = { signal: abort.signal };
+        tabs.forEach((tab, index) => {
+          tab.addEventListener('click', () => activate(tab.dataset.keTab, true), options);
+          tab.addEventListener(
+            'keydown',
+            (e) => {
+              const forward = isVertical() ? 'ArrowDown' : 'ArrowRight';
+              const back = isVertical() ? 'ArrowUp' : 'ArrowLeft';
+              let next;
+              if (e.key === forward) next = (index + 1) % tabs.length;
+              else if (e.key === back) next = (index + tabs.length - 1) % tabs.length;
+              else if (e.key === 'Home') next = 0;
+              else if (e.key === 'End') next = tabs.length - 1;
+              else return;
+              e.preventDefault();
+              activate(tabs[next].dataset.keTab, true);
+              tabs[next].focus({ preventScroll: true });
+            },
+            options
+          );
+        });
+        nav.addEventListener('scroll', update, { passive: true, signal: abort.signal });
+        window.addEventListener('resize', update, options);
+        button.addEventListener(
+          'click',
+          () =>
+            nav.scrollBy({
+              top: cue.classList.contains('is-at-bottom') ? -nav.scrollHeight : 180,
+              behavior: behavior(),
+            }),
+          options
+        );
+        const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
+        if (observer) observer.observe(nav);
+        instances.set(root, {
+          activate,
+          destroy: () => {
+            abort.abort();
+            if (observer) observer.disconnect();
+            instances.delete(root);
+          },
+        });
         update();
       };
-      const abort = new AbortController();
-      const options = {signal: abort.signal};
-      tabs.forEach((tab, index) => {
-        tab.addEventListener('click', () => activate(tab.dataset.keTab, true), options);
-        tab.addEventListener('keydown', e => {
-          const forward = isVertical() ? 'ArrowDown' : 'ArrowRight';
-          const back = isVertical() ? 'ArrowUp' : 'ArrowLeft';
-          let next;
-          if (e.key === forward) next = (index + 1) % tabs.length;
-          else if (e.key === back) next = (index + tabs.length - 1) % tabs.length;
-          else if (e.key === 'Home') next = 0;
-          else if (e.key === 'End') next = tabs.length - 1;
-          else return;
-          e.preventDefault();
-          activate(tabs[next].dataset.keTab, true);
-          tabs[next].focus({preventScroll: true});
-        }, options);
+      const roots = (target) =>
+        target.matches && target.matches('[data-gemstone-education]')
+          ? [target]
+          : [...target.querySelectorAll('[data-gemstone-education]')];
+      document.addEventListener('shopify:section:load', (e) => roots(e.target).forEach(init));
+      document.addEventListener('shopify:section:unload', (e) =>
+        roots(e.target).forEach((root) => instances.get(root)?.destroy())
+      );
+      document.addEventListener('shopify:block:select', (e) => {
+        const panel = e.target.closest('[data-ke-panel]');
+        const root = panel?.closest('[data-gemstone-education]');
+        if (root) {
+          init(root);
+          instances.get(root)?.activate(panel.dataset.kePanel, true);
+        }
       });
-      nav.addEventListener('scroll', update, {passive: true, signal: abort.signal});
-      window.addEventListener('resize', update, options);
-      button.addEventListener('click', () => nav.scrollBy({top: cue.classList.contains('is-at-bottom') ? -nav.scrollHeight : 180, behavior: behavior()}), options);
-      const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
-      if (observer) observer.observe(nav);
-      instances.set(root, {activate, destroy: () => {abort.abort(); if (observer) observer.disconnect(); instances.delete(root);}});
-      update();
-    };
-    const roots = target => target.matches && target.matches('[data-gemstone-education]') ? [target] : [...target.querySelectorAll('[data-gemstone-education]')];
-    document.addEventListener('shopify:section:load', e => roots(e.target).forEach(init));
-    document.addEventListener('shopify:section:unload', e => roots(e.target).forEach(root => instances.get(root)?.destroy()));
-    document.addEventListener('shopify:block:select', e => {
-      const panel = e.target.closest('[data-ke-panel]');
-      const root = panel?.closest('[data-gemstone-education]');
-      if (root) {init(root); instances.get(root)?.activate(panel.dataset.kePanel, true);}
-    });
-    window.GemstoneEducation = {init};
-  }
-  window.GemstoneEducation.init(document.getElementById('GemstoneEducation-{{ section.id }}'));
-})();
+      window.GemstoneEducation = { init };
+    }
+    window.GemstoneEducation.init(document.getElementById('GemstoneEducation-{{ section.id }}'));
+  })();
 </script>
 {% schema %}
 {
