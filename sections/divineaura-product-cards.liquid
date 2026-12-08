@@ -1,0 +1,554 @@
+{% comment %}
+  DivineAura Studio – dynamic product cards. Add as a section in the theme editor.
+  Product source: manually selected products take priority over the collection.
+  Optional metafield: custom.short_description (single-line text).
+  Best Seller: add the configured tag to a product. The badge takes priority over % OFF.
+{% endcomment %}
+{%- liquid
+  assign card_products = section.settings.products
+  if card_products == blank
+    assign card_products = section.settings.collection.products
+  endif
+  assign best_tag = section.settings.bestseller_tag | strip | downcase
+-%}
+
+<style>
+  #DaCards-{{ section.id }} {
+    --da-ink: {{ section.settings.text_color }};
+    --da-muted: #795c48;
+    --da-gold: #b87808;
+    --da-line: {{ section.settings.border_color }};
+    --da-bg: {{ section.settings.background }};
+    --da-card: {{ section.settings.card_background }};
+    --da-button: {{ section.settings.button_color }};
+    --da-green: {{ section.settings.discount_color }};
+    --da-columns: {{ section.settings.desktop_columns }};
+    --da-mobile-columns: {{ section.settings.mobile_columns }};
+    --da-gap: {{ section.settings.card_gap }}px;
+    display: block; background: var(--da-bg); color: var(--da-ink);
+    font: 14px/1.45 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  }
+  #DaCards-{{ section.id }} *, #DaCards-{{ section.id }} *::before, #DaCards-{{ section.id }} *::after {box-sizing:border-box}
+  #DaCards-{{ section.id }} .da-wrap {max-width:1392px;margin:0 auto;padding:{{ section.settings.padding_top }}px 24px {{ section.settings.padding_bottom }}px;}
+  #DaCards-{{ section.id }} .da-head {display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 26px;}
+  #DaCards-{{ section.id }} .da-head-text {min-width:0;}
+  #DaCards-{{ section.id }} .da-heading {font:400 clamp(28px,4vw,44px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:0 0 9px;color:inherit;}
+  #DaCards-{{ section.id }} .da-intro {color:var(--da-muted);margin:0;font-size:13px;}
+  #DaCards-{{ section.id }} .da-intro p {margin:0;}
+  #DaCards-{{ section.id }} .da-bag {display:flex;align-items:center;gap:8px;flex:none;border:1px solid var(--da-line);border-radius:100px;background:#fff;padding:9px 13px;color:var(--da-ink);text-decoration:none;font-size:14px;}
+  #DaCards-{{ section.id }} .da-bag b {background:var(--da-button);color:#fff;border-radius:50px;min-width:23px;height:23px;padding:0 5px;display:grid;place-items:center;font-size:11px;}
+  #DaCards-{{ section.id }} .da-grid {display:grid;grid-template-columns:repeat(var(--da-columns),minmax(0,1fr));gap:var(--da-gap);max-width:{{ section.settings.grid_width }}px;margin:auto;}
+  #DaCards-{{ section.id }} .da-card {min-width:0;display:flex;flex-direction:column;background:var(--da-card);border:1px solid var(--da-line);border-radius:15px;padding:6px;box-shadow:0 4px 12px #98580807;transition:box-shadow .2s;}
+  #DaCards-{{ section.id }} .da-card:hover {box-shadow:0 10px 25px #98580813;}
+  #DaCards-{{ section.id }} .da-photo {position:relative;aspect-ratio:1.07;overflow:hidden;border-radius:10px;background:#fae4d8;}
+  #DaCards-{{ section.id }} .da-image-link {display:block;width:100%;height:100%;}
+  #DaCards-{{ section.id }} .da-photo img, #DaCards-{{ section.id }} .da-photo .da-placeholder {width:100%;height:100%;display:block;object-fit:{{ section.settings.image_fit }};transition:transform .4s;}
+  #DaCards-{{ section.id }} .da-card:hover .da-photo img {transform:scale(1.035);}
+  #DaCards-{{ section.id }} .da-badge {position:absolute;z-index:1;left:0;top:0;display:inline-flex;align-items:center;max-width:calc(100% - 44px);padding:5px 10px 6px;border-radius:0 0 10px 0;font-size:12px;line-height:1.15;font-weight:750;white-space:nowrap;box-shadow:0 2px 5px #5828080d;pointer-events:none;}
+  #DaCards-{{ section.id }} .da-badge--best {background:linear-gradient(110deg,#f8e8b8,#f8c868);color:#783808;}
+  #DaCards-{{ section.id }} .da-badge--off {background:var(--da-green);color:#fff;}
+  #DaCards-{{ section.id }} button {font-family:inherit;cursor:pointer;}
+  #DaCards-{{ section.id }} :is(button,a):focus-visible {outline:2px solid var(--da-gold);outline-offset:2px;}
+  #DaCards-{{ section.id }} .da-heart {position:absolute;top:9px;right:9px;width:32px;height:32px;border:1px solid #ffffffa0;border-radius:50%;background:#fffffff0;display:grid;place-items:center;color:var(--da-ink);padding:0;z-index:2;}
+  #DaCards-{{ section.id }} .da-heart svg {width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;}
+  #DaCards-{{ section.id }} .da-heart[aria-pressed=true] svg {fill:var(--da-button);stroke:var(--da-button);}
+  #DaCards-{{ section.id }} .da-body {padding:10px 9px 3px;display:flex;flex:1;flex-direction:column;min-width:0;container-type:inline-size;}
+  #DaCards-{{ section.id }} .da-name {font:500 21px/1.25 Georgia,serif;letter-spacing:-.015em;margin:0 0 4px;color:inherit;min-width:0;}
+  #DaCards-{{ section.id }} .da-name a, #DaCards-{{ section.id }} .da-name span {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:inherit;text-decoration:none;}
+  #DaCards-{{ section.id }} .da-description {font-size:12px;line-height:1.35;color:var(--da-muted);margin:0 0 8px;min-width:0;min-height:1.35em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  #DaCards-{{ section.id }} .da-prices {display:flex;align-items:baseline;flex-wrap:nowrap;gap:6px;margin:0 0 9px;min-width:0;white-space:nowrap;}
+  #DaCards-{{ section.id }} .da-prices > * {flex-shrink:0;}
+  #DaCards-{{ section.id }} .da-price {font-size:clamp(19px,2vw,24px);line-height:1.2;font-weight:750;letter-spacing:-.045em;}
+  #DaCards-{{ section.id }} .da-mrp {color:#846b58;font-size:12px;}
+  #DaCards-{{ section.id }} .da-save {color:var(--da-green);font-weight:650;font-size:11px;line-height:1.2;margin-left:auto;}
+  #DaCards-{{ section.id }} .da-form {margin:auto 0 0;padding:0;}
+  #DaCards-{{ section.id }} .da-add {display:flex;justify-content:center;align-items:center;gap:8px;margin:0;width:100%;min-height:41px;padding:8px 4px;border:1px solid var(--da-button);border-radius:7px;background:var(--da-button);color:white;font-size:12px;font-weight:650;line-height:1.2;transition:filter .2s;}
+  #DaCards-{{ section.id }} .da-add:hover {filter:brightness(.88);}
+  #DaCards-{{ section.id }} .da-add:disabled {opacity:.55;cursor:not-allowed;}
+  #DaCards-{{ section.id }} .da-add svg {width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;}
+  #DaCards-{{ section.id }} .da-toast {position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--da-ink);color:white;border-radius:25px;padding:11px 17px;font-size:12px;max-width:90vw;text-align:center;z-index:1000;}
+  #DaCards-{{ section.id }} .da-toast[hidden] {display:none;}
+  #DaCards-{{ section.id }} .da-empty {text-align:center;margin:0;padding:24px;color:var(--da-muted);}
+  @media(max-width:1100px){#DaCards-{{ section.id }} .da-grid {grid-template-columns:repeat(min(var(--da-columns),3),minmax(0,1fr));}}
+  @media(max-width:850px){#DaCards-{{ section.id }} .da-wrap {padding-inline:18px;}#DaCards-{{ section.id }} .da-grid {gap:min(var(--da-gap),12px);}#DaCards-{{ section.id }} .da-name {font-size:19px;}#DaCards-{{ section.id }} .da-body {padding:9px 7px 3px;}}
+  @media(max-width:650px){
+    #DaCards-{{ section.id }} .da-wrap {padding:{{ section.settings.mobile_padding_top }}px 10px {{ section.settings.mobile_padding_bottom }}px;}
+    #DaCards-{{ section.id }} .da-head {align-items:center;margin-bottom:17px;}
+    #DaCards-{{ section.id }} .da-intro {font-size:11px;}
+    #DaCards-{{ section.id }} .da-bag {padding:7px 9px;font-size:11px;}
+    #DaCards-{{ section.id }} .da-grid {grid-template-columns:repeat(var(--da-mobile-columns),minmax(0,1fr));gap:10px;}
+    #DaCards-{{ section.id }} .da-card {padding:4px;border-radius:11px;}
+    #DaCards-{{ section.id }} .da-photo {border-radius:7px;aspect-ratio:1;}
+    #DaCards-{{ section.id }} .da-heart {width:26px;height:26px;top:5px;right:5px;}
+    #DaCards-{{ section.id }} .da-heart svg {width:14px;height:14px;}
+    #DaCards-{{ section.id }} .da-badge {font-size:10px;padding:4px 7px 5px;border-bottom-right-radius:8px;max-width:calc(100% - 35px);}
+    #DaCards-{{ section.id }} .da-body {padding:8px 5px 3px;}
+    #DaCards-{{ section.id }} .da-name {font-size:16px;margin-bottom:3px;}
+    #DaCards-{{ section.id }} .da-description {font-size:11px;margin-bottom:6px;}
+    #DaCards-{{ section.id }} .da-prices {gap:4px;margin-bottom:8px;}
+    #DaCards-{{ section.id }} .da-price {font-size:19px;}
+    #DaCards-{{ section.id }} .da-mrp, #DaCards-{{ section.id }} .da-save {font-size:10px;}
+    #DaCards-{{ section.id }} .da-add {min-height:36px;font-size:11px;gap:5px;}
+  }
+  @media(max-width:360px){#DaCards-{{ section.id }} .da-wrap {padding-inline:8px;}#DaCards-{{ section.id }} .da-grid {gap:8px;}#DaCards-{{ section.id }} .da-body {padding-inline:4px;}#DaCards-{{ section.id }} .da-name {font-size:15px;}#DaCards-{{ section.id }} .da-badge {font-size:9px;}}
+  @container (max-width:230px){#DaCards-{{ section.id }} .da-prices {gap:3px;}#DaCards-{{ section.id }} .da-price {font-size:clamp(13px,9.8cqw,19px);}#DaCards-{{ section.id }} .da-mrp {font-size:clamp(8px,6cqw,11px);}#DaCards-{{ section.id }} .da-save {font-size:clamp(8px,5.9cqw,10px);}}
+  @container (max-width:150px){#DaCards-{{ section.id }} .da-price {font-size:clamp(12px,9.7cqw,15px);}#DaCards-{{ section.id }} .da-mrp, #DaCards-{{ section.id }} .da-save {font-size:clamp(8px,5.8cqw,9px);}}
+  @media(prefers-reduced-motion:reduce){#DaCards-{{ section.id }} * {transition:none!important;}}
+</style>
+
+<divineaura-product-cards
+  id="DaCards-{{ section.id }}"
+  data-cart-add="{{ routes.cart_add_url }}.js"
+  data-cart-url="{{ routes.cart_url }}"
+  data-shop="{{ shop.permanent_domain | escape }}"
+>
+  <div class="da-wrap">
+    {% if section.settings.heading != blank or section.settings.description != blank or section.settings.show_bag %}
+      <header class="da-head">
+        <div class="da-head-text">
+          {% if section.settings.heading != blank %}
+            <h2 class="da-heading">{{ section.settings.heading | escape }}</h2>
+          {% endif %}
+          {% if section.settings.description != blank %}
+            <div class="da-intro">{{ section.settings.description }}</div>
+          {% endif %}
+        </div>
+        {% if section.settings.show_bag -%}
+          <a class="da-bag" href="{{ routes.cart_url }}"
+            >Bag <b data-da-count>{{ cart.item_count }}</b></a
+          >
+        {%- endif %}
+      </header>
+    {% endif %}
+    {% if card_products != blank %}
+      <div class="da-grid">
+        {% for card_product in card_products limit: section.settings.product_limit %}
+          {%- liquid
+            assign card_variant = card_product.selected_or_first_available_variant
+            assign image = card_product.featured_image
+            assign image_alt = image.alt | default: card_product.title
+            assign short_description = card_product.metafields.custom.short_description.value | default: card_product.description | strip_html | strip_newlines | strip
+            assign price = card_variant.price
+            assign compare = card_variant.compare_at_price | default: 0
+            assign on_sale = false
+            assign discount = 0
+            assign saving = 0
+            if compare > price and compare > 0
+              assign on_sale = true
+              assign saving = compare | minus: price
+              assign discount = saving | times: 100.0 | divided_by: compare | round
+            endif
+            assign is_best = false
+            if best_tag != blank
+              for tag in card_product.tags
+                assign normalized_tag = tag | strip | downcase
+                if normalized_tag == best_tag
+                  assign is_best = true
+                  break
+                endif
+              endfor
+            endif
+          -%}
+          <article class="da-card" data-product-id="{{ card_product.id }}">
+            <div class="da-photo">
+              <a class="da-image-link" href="{{ card_product.url }}" aria-label="{{ card_product.title | escape }}">
+                {% if image != blank %}
+                  {{
+                    image
+                    | image_url: width: 900
+                    | image_tag:
+                      widths: '180, 240, 360, 480, 600, 750, 900',
+                      sizes: '(max-width: 650px) 50vw, (max-width: 1100px) 33vw, 350px',
+                      loading: 'lazy',
+                      alt: image_alt
+                  }}
+                {% else -%}
+                  {{- 'product-1' | placeholder_svg_tag: 'da-placeholder' -}}
+                {%- endif %}
+              </a>
+              {% if section.settings.show_badges %}
+                {% if is_best -%}
+                  <span class="da-badge da-badge--best">Best Seller</span>
+                {% elsif on_sale and discount > 0 -%}
+                  <span class="da-badge da-badge--off">{{ discount }}% OFF</span>
+                {%- endif %}
+              {% endif %}
+              {% if section.settings.show_wishlist %}
+                <button
+                  type="button"
+                  class="da-heart"
+                  data-da-wishlist
+                  aria-label="Save {{ card_product.title | escape }} to favourites"
+                  aria-pressed="false"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>
+                  </svg>
+                </button>
+              {% endif %}
+            </div>
+            <div class="da-body">
+              <h3 class="da-name">
+                <a href="{{ card_product.url }}" title="{{ card_product.title | escape }}">
+                  {{- card_product.title | escape -}}
+                </a>
+              </h3>
+              {% if section.settings.show_description %}
+                <p class="da-description" title="{{ short_description | escape }}">{{ short_description | escape }}</p>
+              {% endif %}
+              <div class="da-prices">
+                <span class="da-price">{{ price | money_without_trailing_zeros }}</span>
+                {% if on_sale %}
+                  <del class="da-mrp">{{ compare | money_without_trailing_zeros }}</del>
+                  {% if section.settings.show_savings -%}
+                    <span class="da-save">Save {{ saving | money_without_trailing_zeros }}</span>
+                  {%- endif %}
+                {% endif %}
+              </div>
+              <form class="da-form" action="{{ routes.cart_add_url }}" method="post" data-da-form>
+                <input type="hidden" name="id" value="{{ card_variant.id }}">
+                <input type="hidden" name="quantity" value="1">
+                <button
+                  class="da-add"
+                  type="submit"
+                  {% unless card_variant.available %}
+                    disabled
+                  {% endunless %}
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 8h14l1 13H4L5 8zM9 9V6a3 3 0 0 1 6 0v3"/>
+                  </svg>
+                  <span data-da-add-label>
+                    {%- if card_variant.available -%}
+                      {{- section.settings.button_label | escape -}}
+                    {%- else -%}
+                      Sold out
+                    {%- endif -%}
+                  </span>
+                </button>
+              </form>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% elsif request.design_mode %}
+      <div class="da-grid">
+        {% for i in (1..3) %}
+          <article class="da-card">
+            <div class="da-photo">{{ 'product-1' | placeholder_svg_tag: 'da-placeholder' }}</div>
+            <div class="da-body">
+              <h3 class="da-name"><span>Product title</span></h3>
+              {% if section.settings.show_description %}
+                <p class="da-description">One-line product description</p>
+              {% endif %}
+              <div class="da-prices">
+                <span class="da-price">{{ 59900 | money_without_trailing_zeros }}</span>
+              </div>
+              <div class="da-form">
+                <button type="button" class="da-add" disabled>{{ section.settings.button_label | escape }}</button>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+      <p class="da-empty">Choose a collection or select products in the theme editor.</p>
+    {% endif %}
+  </div>
+  <div class="da-toast" data-da-toast role="status" aria-live="polite" hidden></div>
+</divineaura-product-cards>
+
+{% javascript %}
+  (() => {
+    if (customElements.get('divineaura-product-cards')) return;
+    class DivineAuraCards extends HTMLElement {
+      connectedCallback() {
+        if (this.controller) return;
+        this.controller = new AbortController();
+        const opts = { signal: this.controller.signal };
+        this.key = 'divineaura:wishlist:' + this.dataset.shop;
+        this.addEventListener('click', this.handleClick, opts);
+        this.addEventListener('submit', this.handleSubmit, opts);
+        document.addEventListener('divineaura:cart-updated', this.handleCart, opts);
+        document.addEventListener('divineaura:wishlist-updated', this.syncWishlist, opts);
+        window.addEventListener('storage', this.syncWishlist, opts);
+        this.syncWishlist();
+        this.resize = new ResizeObserver((entries) => entries.forEach((entry) => this.fitPrices(entry.target)));
+        this.querySelectorAll('.da-prices').forEach((row) => {
+          this.resize.observe(row);
+          this.fitPrices(row);
+        });
+        if (document.fonts)
+          document.fonts.ready.then(() => {
+            if (this.isConnected) this.querySelectorAll('.da-prices').forEach((row) => this.fitPrices(row));
+          });
+      }
+      disconnectedCallback() {
+        this.controller?.abort();
+        this.controller = null;
+        this.resize?.disconnect();
+        clearTimeout(this.toastTimer);
+      }
+      fitPrices(row) {
+        const children = [...row.children];
+        if (!children.length || !row.clientWidth) return;
+        children.forEach((el) => el.style.removeProperty('font-size'));
+        const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
+        const widths = children.reduce((sum, el) => sum + el.getBoundingClientRect().width, 0);
+        const available = row.clientWidth - gap * (children.length - 1);
+        if (widths <= available || available <= 0) return;
+        const scale = available / widths;
+        children.forEach((el) => {
+          el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * scale * 0.98).toFixed(2) + 'px';
+        });
+      }
+      getWishlist() {
+        try {
+          const ids = JSON.parse(localStorage.getItem(this.key) || '[]');
+          return new Set(Array.isArray(ids) ? ids.map(String) : []);
+        } catch (_) {
+          return this.fallbackWishlist || new Set();
+        }
+      }
+      syncWishlist = () => {
+        const ids = this.getWishlist();
+        this.querySelectorAll('[data-da-wishlist]').forEach((button) => {
+          button.setAttribute('aria-pressed', String(ids.has(button.closest('[data-product-id]').dataset.productId)));
+        });
+      };
+      handleClick = (event) => {
+        const button = event.target.closest('[data-da-wishlist]');
+        if (!button || !this.contains(button)) return;
+        const id = button.closest('[data-product-id]').dataset.productId;
+        const ids = this.getWishlist();
+        const liked = !ids.has(id);
+        if (liked) ids.add(id);
+        else ids.delete(id);
+        this.fallbackWishlist = ids;
+        try {
+          localStorage.setItem(this.key, JSON.stringify([...ids]));
+        } catch (_) {}
+        this.syncWishlist();
+        document.dispatchEvent(new CustomEvent('divineaura:wishlist-updated'));
+        this.notify(liked ? 'Saved to favourites' : 'Removed from favourites');
+      };
+      handleCart = (event) => {
+        const count = this.querySelector('[data-da-count]');
+        if (count && Number.isInteger(event.detail?.item_count)) count.textContent = event.detail.item_count;
+      };
+      notify(message) {
+        const toast = this.querySelector('[data-da-toast]');
+        if (!toast) return;
+        clearTimeout(this.toastTimer);
+        toast.textContent = message;
+        toast.hidden = false;
+        this.toastTimer = setTimeout(() => {
+          toast.hidden = true;
+        }, 3000);
+      }
+      handleSubmit = async (event) => {
+        const form = event.target.closest('[data-da-form]');
+        if (!form || !this.contains(form)) return;
+        event.preventDefault();
+        const button = form.querySelector('.da-add');
+        if (button.disabled) return;
+        const label = button.querySelector('[data-da-add-label]');
+        const initial = label.textContent;
+        button.disabled = true;
+        button.setAttribute('aria-busy', 'true');
+        label.textContent = 'Adding…';
+        let added = false;
+        try {
+          const response = await fetch(this.dataset.cartAdd, {
+            method: 'POST',
+            headers: { Accept: 'application/json' },
+            body: new FormData(form),
+          });
+          const result = await response.json();
+          if (!response.ok || result.status >= 400)
+            throw new Error(result.description || result.message || 'Unable to add this product.');
+          added = true;
+          label.textContent = 'Added ✓';
+          this.notify('Added to your bag');
+          try {
+            const cartResponse = await fetch(this.dataset.cartUrl + '.js', {
+              headers: { Accept: 'application/json' },
+              cache: 'no-store',
+            });
+            if (cartResponse.ok) {
+              const cart = await cartResponse.json();
+              document.dispatchEvent(new CustomEvent('divineaura:cart-updated', { detail: cart }));
+            }
+          } catch (_) {
+            /* The item is already added; never retry the add automatically. */
+          }
+        } catch (error) {
+          this.notify(error.message || 'Could not add item. Please try again.');
+        } finally {
+          button.removeAttribute('aria-busy');
+          if (added)
+            setTimeout(() => {
+              label.textContent = initial;
+              button.disabled = false;
+            }, 1100);
+          else {
+            label.textContent = initial;
+            button.disabled = false;
+          }
+        }
+      };
+    }
+    customElements.define('divineaura-product-cards', DivineAuraCards);
+  })();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "DivineAura product cards",
+  "tag": "section",
+  "class": "divineaura-product-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Wear what speaks to you." },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Section description",
+      "default": "<p>Choose jewellery with a meaning of its own.</p>"
+    },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    {
+      "type": "product_list",
+      "id": "products",
+      "label": "Handpick products (optional)",
+      "limit": 24,
+      "info": "When selected, these products replace the collection."
+    },
+    {
+      "type": "range",
+      "id": "product_limit",
+      "label": "Maximum products",
+      "min": 2,
+      "max": 24,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "desktop_columns",
+      "label": "Cards per row on desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "mobile_columns",
+      "label": "Cards per row on mobile",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "range",
+      "id": "grid_width",
+      "label": "Product grid maximum width",
+      "min": 600,
+      "max": 1380,
+      "step": 30,
+      "unit": "px",
+      "default": 1050
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "label": "Desktop card gap",
+      "min": 6,
+      "max": 36,
+      "step": 2,
+      "unit": "px",
+      "default": 22
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Product image fit",
+      "options": [
+        { "value": "cover", "label": "Fill image area" },
+        { "value": "contain", "label": "Show full image" }
+      ],
+      "default": "cover"
+    },
+    { "type": "header", "content": "Card content" },
+    { "type": "checkbox", "id": "show_description", "label": "Show one-line product description", "default": true },
+    { "type": "checkbox", "id": "show_badges", "label": "Show Best Seller and discount badges", "default": true },
+    {
+      "type": "text",
+      "id": "bestseller_tag",
+      "label": "Best Seller product tag",
+      "default": "bestseller",
+      "info": "Add this tag to products to show the gold badge. Matching is case-insensitive."
+    },
+    { "type": "checkbox", "id": "show_savings", "label": "Show savings on price row", "default": true },
+    {
+      "type": "checkbox",
+      "id": "show_wishlist",
+      "label": "Show favourites heart",
+      "default": true,
+      "info": "Saved in the visitor's browser, not a customer-account wishlist app."
+    },
+    { "type": "checkbox", "id": "show_bag", "label": "Show section bag link and count", "default": true },
+    { "type": "text", "id": "button_label", "label": "Add button text", "default": "Add to bag" },
+    { "type": "header", "content": "Logo-inspired colours" },
+    { "type": "color", "id": "background", "label": "Section background", "default": "#fff5f2" },
+    { "type": "color", "id": "card_background", "label": "Card background", "default": "#fffdf9" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#582808" },
+    { "type": "color", "id": "border_color", "label": "Card border", "default": "#ecd6ad" },
+    { "type": "color", "id": "button_color", "label": "Add button", "default": "#985808" },
+    { "type": "color", "id": "discount_color", "label": "Discount and savings", "default": "#384808" },
+    { "type": "header", "content": "Section spacing" },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Desktop top padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 52
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Desktop bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 52
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Mobile top padding",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 26
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Mobile bottom padding",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 26
+    }
+  ],
+  "presets": [{ "name": "DivineAura product cards" }]
+}
+{% endschema %}
