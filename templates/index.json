@@ -192,44 +192,37 @@
         "mobile_columns": "2"
       }
     },
-    "customer_reviews_VeDXgd": {
-      "type": "customer-reviews",
-      "blocks": {
-        "review_FEac4X": {
-          "type": "review",
-          "settings": {
-            "photo": "shopify://shop_images/7MukhiRudraksha_SKU1041R.webp",
-            "name": "hello",
-            "rating": "4",
-            "text": "demo demo demo",
-            "verified": false,
-            "product": "demo"
-          }
-        }
-      },
-      "block_order": [
-        "review_FEac4X"
-      ],
-      "name": "Customer Reviews",
+    "divineaura_product_cards_VLAnUk": {
+      "type": "divineaura-product-cards",
+      "name": "DivineAura product cards",
       "settings": {
-        "eyebrow": "Real customers, real photos",
-        "heading": "What customers say",
-        "average_rating": "",
-        "reviews_url": "",
-        "button_label": "Read all reviews",
-        "background_color": "#fffaf5",
-        "card_color": "#ffffff",
-        "border_color": "#efe6d6",
-        "heading_color": "#721620",
-        "eyebrow_color": "#8a6a1a",
-        "star_color": "#c0972e",
-        "text_color": "#3b3127",
-        "verified_color": "#1f7a45",
-        "shadow_color": "#3b3127",
-        "mobile_padding_top": 32,
-        "mobile_padding_bottom": 32,
-        "padding_top": 72,
-        "padding_bottom": 72
+        "heading": "Wear what speaks to you.",
+        "description": "<p>Choose jewellery with a meaning of its own.</p>",
+        "collection": "",
+        "products": [],
+        "product_limit": 6,
+        "desktop_columns": 5,
+        "mobile_columns": "2",
+        "grid_width": 1050,
+        "card_gap": 22,
+        "image_fit": "cover",
+        "show_description": true,
+        "show_badges": true,
+        "bestseller_tag": "bestseller",
+        "show_savings": true,
+        "show_wishlist": true,
+        "show_bag": true,
+        "button_label": "Add to bag",
+        "background": "#fff5f2",
+        "card_background": "#fffdf9",
+        "text_color": "#582808",
+        "border_color": "#ecd6ad",
+        "button_color": "#985808",
+        "discount_color": "#384808",
+        "padding_top": 52,
+        "padding_bottom": 52,
+        "mobile_padding_top": 26,
+        "mobile_padding_bottom": 26
       }
     },
     "gemstone_education_AHaNW8": {
@@ -432,9 +425,9 @@
         "description": "<p>Discover the nine sacred astrological gemstones, their planetary influences and traditional Vedic significance.</p>",
         "heading_alignment": "left",
         "layout": "left",
-        "background": "#FAF6EF",
-        "text_color": "#28211E",
-        "accent": "#B6955A",
+        "background": "#faf6ef",
+        "text_color": "#28211e",
+        "accent": "#b6955a",
         "max_width": 1620,
         "radius": 12,
         "padding_top": 70,
@@ -563,13 +556,54 @@
         "column_gap": 36,
         "row_gap": 16
       }
+    },
+    "customer_reviews_VeDXgd": {
+      "type": "customer-reviews",
+      "blocks": {
+        "review_FEac4X": {
+          "type": "review",
+          "settings": {
+            "photo": "shopify://shop_images/7MukhiRudraksha_SKU1041R.webp",
+            "name": "hello",
+            "rating": "4",
+            "text": "demo demo demo",
+            "verified": false,
+            "product": "demo"
+          }
+        }
+      },
+      "block_order": [
+        "review_FEac4X"
+      ],
+      "name": "Customer Reviews",
+      "settings": {
+        "eyebrow": "Real customers, real photos",
+        "heading": "What customers say",
+        "average_rating": "",
+        "reviews_url": "",
+        "button_label": "Read all reviews",
+        "background_color": "#fffaf5",
+        "card_color": "#ffffff",
+        "border_color": "#efe6d6",
+        "heading_color": "#721620",
+        "eyebrow_color": "#8a6a1a",
+        "star_color": "#c0972e",
+        "text_color": "#3b3127",
+        "verified_color": "#1f7a45",
+        "shadow_color": "#3b3127",
+        "mobile_padding_top": 32,
+        "mobile_padding_bottom": 32,
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
     }
   },
   "order": [
     "divin_aura_hero_slider_Xj8X3U",
     "astrology_trust_strip_r976UF",
-    "customer_reviews_VeDXgd",
+    "divineaura_product_cards_VLAnUk",
     "gemstone_education_AHaNW8",
-    "shop_by_shape_77f6Ca"
+    "shop_by_shape_77f6Ca",
+    "customer_reviews_VeDXgd"
   ]
 }
