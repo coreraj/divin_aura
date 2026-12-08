@@ -225,6 +225,195 @@
         "mobile_padding_bottom": 26
       }
     },
+    "divineaura_collection_tabs_TVU86a": {
+      "type": "divineaura-collection-tabs",
+      "blocks": {
+        "tab_LeJE6w": {
+          "type": "tab",
+          "settings": {
+            "label": "Combo",
+            "collection": "",
+            "products": [],
+            "product_limit": 0,
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "tab_H3Ripy": {
+          "type": "tab",
+          "settings": {
+            "label": "Bestsellers",
+            "collection": "",
+            "products": [],
+            "product_limit": 0,
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "tab_xGErQN": {
+          "type": "tab",
+          "settings": {
+            "label": "Rudraksha",
+            "collection": "",
+            "products": [],
+            "product_limit": 0,
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "tab_i99fLc": {
+          "type": "tab",
+          "settings": {
+            "label": "Bracelets",
+            "collection": "",
+            "products": [],
+            "product_limit": 0,
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "tab_F36V7y": {
+          "type": "tab",
+          "settings": {
+            "label": "Zodiac",
+            "collection": "",
+            "products": [],
+            "product_limit": 0,
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "tab_ehqaiA": {
+          "type": "tab",
+          "settings": {
+            "label": "Gemstones",
+            "collection": "",
+            "products": [],
+            "product_limit": 0,
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "tab_qWchtD": {
+          "type": "tab",
+          "settings": {
+            "label": "Malas",
+            "collection": "",
+            "products": [],
+            "product_limit": 0,
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "tab_kwCCg9": {
+          "type": "tab",
+          "settings": {
+            "label": "Kavach",
+            "collection": "",
+            "products": [],
+            "product_limit": 0,
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "tab_cTFJkw": {
+          "type": "tab",
+          "settings": {
+            "label": "Jewellery",
+            "collection": "",
+            "products": [],
+            "product_limit": 0,
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "tab_RXYpT9": {
+          "type": "tab",
+          "settings": {
+            "label": "Pendants",
+            "collection": "",
+            "products": [],
+            "product_limit": 0,
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "tab_bybiAG": {
+          "type": "tab",
+          "settings": {
+            "label": "Yantras",
+            "collection": "",
+            "products": [],
+            "product_limit": 0,
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "tab_TVdNFx": {
+          "type": "tab",
+          "settings": {
+            "label": "Puja & Decor",
+            "collection": "",
+            "products": [],
+            "product_limit": 0,
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "tab_LeJE6w",
+        "tab_H3Ripy",
+        "tab_xGErQN",
+        "tab_i99fLc",
+        "tab_F36V7y",
+        "tab_ehqaiA",
+        "tab_qWchtD",
+        "tab_kwCCg9",
+        "tab_cTFJkw",
+        "tab_RXYpT9",
+        "tab_bybiAG",
+        "tab_TVdNFx"
+      ],
+      "name": "DivineAura shop tabs",
+      "settings": {
+        "heading": "Bestsellers",
+        "show_eyebrow": false,
+        "eyebrow": "Most ordered",
+        "description": "",
+        "heading_size": 40,
+        "mobile_heading_size": 26,
+        "product_limit": 10,
+        "desktop_columns": 5,
+        "tablet_columns": 4,
+        "mobile_columns": "2",
+        "desktop_layout": "grid",
+        "mobile_layout": "grid",
+        "max_width": 1280,
+        "desktop_gap": 20,
+        "mobile_gap": 12,
+        "image_radius": 6,
+        "image_fit": "cover",
+        "bestseller_tag": "bestseller",
+        "purchase_action": "buy",
+        "button_label": "Buy now",
+        "variant_behavior": "choose",
+        "options_label": "Choose options",
+        "show_all": true,
+        "background": "#ffffff",
+        "heading_color": "#985808",
+        "text_color": "#2c2318",
+        "muted_color": "#75695b",
+        "accent_color": "#985808",
+        "button_text_color": "#ffffff",
+        "border_color": "#ecd6ad",
+        "savings_color": "#384808",
+        "padding_top": 24,
+        "padding_bottom": 44,
+        "mobile_padding_top": 28,
+        "mobile_padding_bottom": 32
+      }
+    },
     "gemstone_education_AHaNW8": {
       "type": "gemstone-education",
       "blocks": {
@@ -602,6 +791,7 @@
     "divin_aura_hero_slider_Xj8X3U",
     "astrology_trust_strip_r976UF",
     "divineaura_product_cards_VLAnUk",
+    "divineaura_collection_tabs_TVU86a",
     "gemstone_education_AHaNW8",
     "shop_by_shape_77f6Ca",
     "customer_reviews_VeDXgd"
