@@ -1,0 +1,1279 @@
+{% comment %} Standalone Shopify OS 2.0 gemstone education section. {% endcomment %}
+{% style %}
+
+  #GemstoneEducation-{{ section.id }} {
+    --section-padding-top: {{ section.settings.padding_top }}px;
+    --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --ke-gold: {{ section.settings.accent }};
+    --ke-vault: {{ section.settings.text_color }};
+    --ke-line: rgba(182, 149, 90, 0.24);
+    --ke-radius: {{ section.settings.radius }}px;
+  }
+
+  #GemstoneEducation-{{ section.id }} *,
+  #GemstoneEducation-{{ section.id }} *::before,
+  #GemstoneEducation-{{ section.id }} *::after {
+    box-sizing: border-box;
+  }
+
+  /* ================= HEADER ================= */
+  #GemstoneEducation-{{ section.id }} .kfg-edu__header {
+    max-width: 720px;
+    margin-bottom: 34px;
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu__header--center {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu__header--left {
+    margin-right: auto;
+    text-align: left;
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu__header--right {
+    margin-left: auto;
+    text-align: right;
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu__eyebrow {
+    margin: 0 0 10px;
+    color: var(--ke-gold);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu__heading {
+    margin: 0;
+    color: inherit;
+    font-size: clamp(30px, 3.6vw, 44px);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu__description {
+    max-width: 620px;
+    margin-top: 14px;
+    color: inherit;
+    opacity: 0.76;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu__header--center .kfg-edu__description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu__header--right .kfg-edu__description {
+    margin-left: auto;
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu__description p {
+    margin: 0;
+  }
+
+  /* ================= COMPENDIUM SHELL (TOP BAR vs LEFT BAR) ================= */
+  #GemstoneEducation-{{ section.id }} .kfg-edu__compendium {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu__nav-col {
+    position: relative;
+    min-width: 0;
+  }
+
+  /* Hide Scrollbars Everywhere */
+  #GemstoneEducation-{{ section.id }} .kfg-edu__nav {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu__nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Scroll Hint Button (Desktop Left Sidebar Only) */
+  #GemstoneEducation-{{ section.id }} .kfg-edu__scroll-cue {
+    display: none;
+  }
+
+  @media (min-width: 992px) {
+    /* Layout Mode: Left Sidebar Selector (100% Height-Aligned with Right Card) */
+    #GemstoneEducation-{{ section.id }} .kfg-edu__compendium--left {
+      grid-template-columns: minmax(220px, 29fr) minmax(0, 71fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    #GemstoneEducation-{{ section.id }} .kfg-edu__compendium--left .kfg-edu__nav-col {
+      height: 100%;
+    }
+
+    #GemstoneEducation-{{ section.id }} .kfg-edu__compendium--left .kfg-edu__nav {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+      padding-bottom: 38px;
+      scroll-behavior: smooth;
+    }
+
+    /* Subtle Bottom Fade + Small Arrow Cue for Scrollable Left List */
+    #GemstoneEducation-{{ section.id }} .kfg-edu__compendium--left .kfg-edu__scroll-cue {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 48px;
+      background: linear-gradient(to bottom, {{ section.settings.background | color_modify: 'alpha', 0 }} 0%, {{ section.settings.background | color_modify: 'alpha', 0.95 }} 80%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 4px;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    #GemstoneEducation-{{ section.id }} .kfg-edu__compendium--left .kfg-edu__scroll-cue.is-hidden {
+      opacity: 0;
+    }
+
+    #GemstoneEducation-{{ section.id }} .kfg-edu__scroll-btn {
+      pointer-events: auto;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid rgba(182, 149, 90, 0.45);
+      color: var(--ke-vault);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(40, 33, 30, 0.1);
+      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+    }
+
+    #GemstoneEducation-{{ section.id }} .kfg-edu__scroll-btn:hover {
+      background: var(--ke-vault);
+      color: #f3dfb2;
+      transform: translateY(2px);
+    }
+
+    #GemstoneEducation-{{ section.id }} .kfg-edu__scroll-btn svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      transition: transform 0.3s ease;
+    }
+
+    #GemstoneEducation-{{ section.id }} .kfg-edu__scroll-cue.is-at-bottom .kfg-edu__scroll-btn svg {
+      transform: rotate(180deg);
+    }
+
+    /* Layout Mode: Top Horizontal Selector Bar */
+    #GemstoneEducation-{{ section.id }} .kfg-edu__compendium--top .kfg-edu__nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+  }
+
+  /* ================= STONE SELECTOR TABS ================= */
+  #GemstoneEducation-{{ section.id }} .kfg-edu__tab {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(182, 149, 90, 0.22);
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    outline: none;
+    box-shadow: none;
+    flex-shrink: 0;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu__tab:focus,
+  #GemstoneEducation-{{ section.id }} .kfg-edu__tab:focus-visible {
+    outline: none;
+    box-shadow: none !important;
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu__tab:hover {
+    background: #ffffff;
+    border-color: var(--ke-gold);
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu__tab.is-active {
+    background: var(--ke-vault);
+    border-color: var(--ke-vault);
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(40, 33, 30, 0.12);
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu__tab-thumb {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #FAF6EF;
+    border: 1px solid rgba(182, 149, 90, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu__tab-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu__tab-thumb svg {
+    width: 16px;
+    height: 16px;
+    stroke: var(--ke-gold);
+    fill: none;
+    stroke-width: 1.5;
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu__tab-info {
+    min-width: 0;
+    flex: 1;
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu__tab-title {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu__tab-sub {
+    display: block;
+    font-size: 11px;
+    opacity: 0.68;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu__tab.is-active .kfg-edu__tab-sub {
+    color: #f3dfb2;
+    opacity: 0.9;
+  }
+
+  /* Small Arrow Icon Inside Tab to Identify Selection */
+  #GemstoneEducation-{{ section.id }} .kfg-edu__tab-arrow {
+    width: 16px;
+    height: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ke-gold);
+    opacity: 0.45;
+    transform: translateX(-2px);
+    transition: transform 0.3s ease, opacity 0.3s ease, color 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu__tab-arrow svg {
+    width: 13px;
+    height: 13px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu__tab:hover .kfg-edu__tab-arrow,
+  #GemstoneEducation-{{ section.id }} .kfg-edu__tab.is-active .kfg-edu__tab-arrow {
+    opacity: 1;
+    transform: translateX(2px);
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu__tab.is-active .kfg-edu__tab-arrow {
+    color: #f3dfb2;
+  }
+
+  /* ================= MAIN MONOGRAPH STAGE ================= */
+  #GemstoneEducation-{{ section.id }} .kfg-edu__stage {
+    height: 100%;
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu__panel {
+    display: none;
+    height: 100%;
+    animation: keFadeSlide 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu__panel.is-active {
+    display: block;
+  }
+
+  @keyframes keFadeSlide {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph {
+    display: grid;
+    grid-template-columns: 1fr;
+    height: 100%;
+    background: #ffffff;
+    border: 1px solid rgba(182, 149, 90, 0.35);
+    border-radius: var(--ke-radius);
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(40, 33, 30, 0.05);
+  }
+
+  @media (min-width: 750px) {
+    #GemstoneEducation-{{ section.id }} .kfg-edu-monograph {
+      grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+      min-height: 440px;
+    }
+  }
+
+  /* Left Media Column inside Monograph */
+  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__media {
+    position: relative;
+    background: #f6f1e7;
+    min-height: 280px;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph:hover .kfg-edu-monograph__img {
+    transform: scale(1.04);
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, #ffffff 0%, #efe7d8 100%);
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__placeholder svg {
+    width: 45%;
+    height: auto;
+    opacity: 0.25;
+  }
+
+  /* Floating Top Chapter Tag & Bottom Planet Tag on Image */
+  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__chapter {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 5px 11px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(182, 149, 90, 0.3);
+    color: var(--ke-vault);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__planet-pill {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 13px;
+    border-radius: 30px;
+    background: rgba(40, 33, 30, 0.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(182, 149, 90, 0.45);
+    color: #f3dfb2;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__planet-pill::before {
+    content: '✦';
+    color: var(--ke-gold);
+    font-size: 10px;
+  }
+
+  /* Right Editorial Content inside Monograph */
+  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__body {
+    padding: 34px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__sub {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ke-gold);
+    margin-bottom: 6px;
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__title {
+    margin: 0 0 14px;
+    color: var(--ke-vault);
+    font-size: clamp(24px, 2.6vw, 32px);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__desc {
+    margin: 0;
+    color: #5c554e;
+    font-size: 14.5px;
+    line-height: 1.7;
+  }
+
+  /* 2x2 Vedic Quick-Facts Matrix */
+  #GemstoneEducation-{{ section.id }} .kfg-edu-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 20px;
+    margin: 22px 0;
+    padding: 18px 0;
+    border-top: 1px solid var(--ke-line);
+    border-bottom: 1px solid var(--ke-line);
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu-fact span {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #8a8178;
+    margin-bottom: 3px;
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu-fact strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ke-vault);
+    line-height: 1.35;
+  }
+
+  /* ================= EDITORIAL TEXT + ARROW CTA WITH HOVER MOTION ================= */
+  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 4px;
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu-cta-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ke-vault) !important;
+    text-decoration: none !important;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding-bottom: 5px;
+    transition: color 0.3s ease;
+  }
+
+  /* Animated Gold Underline */
+  #GemstoneEducation-{{ section.id }} .kfg-edu-cta-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1.5px;
+    background: var(--ke-gold);
+    transform-origin: right;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu-cta-link__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ke-gold);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu-cta-link__arrow svg {
+    width: 15px;
+    height: 15px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu-cta-link:hover {
+    color: var(--ke-gold) !important;
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu-cta-link:hover .kfg-edu-cta-link__arrow {
+    transform: translateX(5px);
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu-link-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #7a726a;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+  }
+
+  #GemstoneEducation-{{ section.id }} .kfg-edu-link-secondary:hover {
+    color: var(--ke-vault);
+  }
+
+  /* ================= TABLET & MOBILE FLUSH ALIGNMENT ================= */
+  @media (max-width: 991px) {
+    /* Flush-Aligned Horizontal Swipe Selector on Tablet & Mobile */
+    #GemstoneEducation-{{ section.id }} .kfg-edu__nav {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 10px;
+      padding: 2px 0 8px;
+      margin: 0;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #GemstoneEducation-{{ section.id }} .kfg-edu__tab {
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+      padding: 8px 12px 8px 10px;
+    }
+
+    /* Hide the internal arrow on mobile pills to keep them compact */
+    #GemstoneEducation-{{ section.id }} .kfg-edu__tab-arrow {
+      display: none;
+    }
+  }
+
+  @media (max-width: 749px) {
+    #GemstoneEducation-{{ section.id }} {
+      --section-padding-top: {{ section.settings.mobile_padding }}px;
+      --section-padding-bottom: {{ section.settings.mobile_padding }}px;
+    }
+
+    #GemstoneEducation-{{ section.id }} .kfg-edu__header {
+      margin-bottom: 20px;
+    }
+
+    #GemstoneEducation-{{ section.id }} .kfg-edu__compendium {
+      gap: 12px;
+    }
+
+    #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__media {
+      min-height: 230px;
+      max-height: 250px;
+    }
+
+    #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__body {
+      padding: 22px 18px;
+    }
+
+    #GemstoneEducation-{{ section.id }} .kfg-edu-facts {
+      margin: 16px 0;
+      padding: 14px 0;
+      gap: 12px 14px;
+    }
+  }
+
+  #GemstoneEducation-{{ section.id }} {
+    background: {{ section.settings.background }};
+    color: var(--ke-vault);
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
+    font-family: var(--font-body-family, Arial, sans-serif);
+    line-height: 1.5;
+  }
+  #GemstoneEducation-{{ section.id }} .ke-container { width: 85%; max-width: {{ section.settings.max_width }}px; margin: 0 auto; }
+  #GemstoneEducation-{{ section.id }} .kfg-edu__heading,
+  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__title { font-family: var(--font-heading-family, Georgia, serif); }
+  #GemstoneEducation-{{ section.id }} .kfg-edu__tab { font-family: inherit; width: auto; }
+  #GemstoneEducation-{{ section.id }} .kfg-edu__tab:focus-visible,
+  #GemstoneEducation-{{ section.id }} .kfg-edu__scroll-btn:focus-visible,
+  #GemstoneEducation-{{ section.id }} a:focus-visible { outline: 2px solid var(--ke-gold) !important; outline-offset: -3px; }
+  #GemstoneEducation-{{ section.id }} .kfg-edu__panel[hidden] { display: none !important; }
+  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__media { height: auto; }
+  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__img,
+  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__placeholder { position: absolute; inset: 0; }
+  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__chapter,
+  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__planet-pill { z-index: 1; }
+  #GemstoneEducation-{{ section.id }} .kfg-edu__scroll-cue.is-hidden { visibility: hidden; }
+  #GemstoneEducation-{{ section.id }} .kfg-edu__stage { min-width: 0; }
+  #GemstoneEducation-{{ section.id }} .kfg-edu-fact { min-width: 0; overflow-wrap: anywhere; }
+  #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__actions { margin-top: 20px; }
+  @media (min-width: 750px) {
+    #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__media { aspect-ratio: 1 / 1; min-height: 440px; }
+  }
+  @media (max-width: 991px) {
+    #GemstoneEducation-{{ section.id }} .ke-container { width: calc(100% - 48px); }
+  }
+  @media (max-width: 749px) {
+    #GemstoneEducation-{{ section.id }} .ke-container { width: calc(100% - 32px); }
+    #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__media { height: auto; min-height: 0; max-height: none; aspect-ratio: 1 / 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #GemstoneEducation-{{ section.id }} *, #GemstoneEducation-{{ section.id }} *::before, #GemstoneEducation-{{ section.id }} *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+
+{% endstyle %}
+<section id="GemstoneEducation-{{ section.id }}" data-gemstone-education>
+  <div class="ke-container">
+    <header class="kfg-edu__header kfg-edu__header--{{ section.settings.heading_alignment }}">
+      {% if section.settings.eyebrow != blank %}<p class="kfg-edu__eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
+      {% if section.settings.heading != blank %}<h2 class="kfg-edu__heading">{{ section.settings.heading | escape }}</h2>{% endif %}
+      {% if section.settings.description != blank %}<div class="kfg-edu__description rte">{{ section.settings.description }}</div>{% endif %}
+    </header>
+    {% if section.blocks.size > 0 %}
+      <div class="kfg-edu__compendium kfg-edu__compendium--{{ section.settings.layout }}">
+        <div class="kfg-edu__nav-col">
+          <div class="kfg-edu__nav" role="tablist" aria-label="Gemstone encyclopedia">
+            {% for block in section.blocks %}
+              <button type="button" role="tab" id="GemTab-{{ section.id }}-{{ block.id }}" aria-controls="GemPanel-{{ section.id }}-{{ block.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" tabindex="{% if forloop.first %}0{% else %}-1{% endif %}" class="kfg-edu__tab{% if forloop.first %} is-active{% endif %}" data-ke-tab="{{ block.id }}">
+                <span class="kfg-edu__tab-thumb">
+                  {% assign thumb = block.settings.thumbnail | default: block.settings.image %}
+                  {% if thumb != blank %}
+                    {{ thumb | image_url: width: 120 | image_tag: loading: 'lazy', alt: block.settings.name }}
+                  {% elsif block.settings.reference_image != blank %}
+                    <img src="{{ block.settings.reference_image | escape }}" width="36" height="36" loading="lazy" alt="">
+                  {% else %}
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l4-5h10l4 5-9 11zM3 9h18M7 4l5 16 5-16"/></svg>
+                  {% endif %}
+                </span>
+                <span class="kfg-edu__tab-info"><strong class="kfg-edu__tab-title">{{ block.settings.name | escape }}</strong>{% if block.settings.subtitle != blank %}<span class="kfg-edu__tab-sub">{{ block.settings.subtitle | escape }}</span>{% endif %}</span>
+                <span class="kfg-edu__tab-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </button>
+            {% endfor %}
+          </div>
+          <div class="kfg-edu__scroll-cue" data-ke-scroll-cue>
+            <button class="kfg-edu__scroll-btn" type="button" data-ke-scroll-btn aria-label="Scroll more gemstones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          </div>
+        </div>
+        <div class="kfg-edu__stage">
+          {% for block in section.blocks %}
+            <div class="kfg-edu__panel{% if forloop.first %} is-active{% endif %}" data-ke-panel="{{ block.id }}" role="tabpanel" id="GemPanel-{{ section.id }}-{{ block.id }}" aria-labelledby="GemTab-{{ section.id }}-{{ block.id }}" {% unless forloop.first %}hidden{% endunless %} {{ block.shopify_attributes }}>
+              <article class="kfg-edu-monograph">
+                <div class="kfg-edu-monograph__media">
+                  {% if block.settings.image != blank %}
+                    {{ block.settings.image | image_url: width: 1200 | image_tag: widths: '360, 540, 720, 960, 1200', sizes: '(min-width: 992px) 32vw, (min-width: 750px) 45vw, 92vw', loading: 'lazy', class: 'kfg-edu-monograph__img', alt: block.settings.name }}
+                  {% elsif block.settings.reference_image != blank %}
+                    <img src="{{ block.settings.reference_image | escape }}" class="kfg-edu-monograph__img" width="1000" height="1000" loading="lazy" alt="{{ block.settings.name | escape }}">
+                  {% else %}
+                    <div class="kfg-edu-monograph__placeholder">{{ 'image' | placeholder_svg_tag }}</div>
+                  {% endif %}
+                  {% if section.settings.show_chapter %}<span class="kfg-edu-monograph__chapter">{{ section.settings.chapter_label | escape }} {% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>{% endif %}
+                  {% if block.settings.planet != blank %}<span class="kfg-edu-monograph__planet-pill">{{ block.settings.planet | escape }}</span>{% endif %}
+                </div>
+                <div class="kfg-edu-monograph__body">
+                  <div>
+                    {% if block.settings.subtitle != blank %}<span class="kfg-edu-monograph__sub">{{ block.settings.subtitle | escape }}</span>{% endif %}
+                    <h3 class="kfg-edu-monograph__title">{{ block.settings.title | default: block.settings.name | escape }}</h3>
+                    {% if block.settings.description != blank %}<p class="kfg-edu-monograph__desc">{{ block.settings.description | escape | newline_to_br }}</p>{% endif %}
+                    <div class="kfg-edu-facts">
+                      {% if block.settings.metal != blank %}<div class="kfg-edu-fact"><span>{{ section.settings.metal_label | escape }}</span><strong>{{ block.settings.metal | escape }}</strong></div>{% endif %}
+                      {% if block.settings.finger != blank %}<div class="kfg-edu-fact"><span>{{ section.settings.finger_label | escape }}</span><strong>{{ block.settings.finger | escape }}</strong></div>{% endif %}
+                      {% if block.settings.provenance != blank %}<div class="kfg-edu-fact"><span>{{ section.settings.provenance_label | escape }}</span><strong>{{ block.settings.provenance | escape }}</strong></div>{% endif %}
+                      {% if block.settings.alignment != blank %}<div class="kfg-edu-fact"><span>{{ section.settings.alignment_label | escape }}</span><strong>{{ block.settings.alignment | escape }}</strong></div>{% endif %}
+                    </div>
+                  </div>
+                  {% if block.settings.link != blank and section.settings.cta_label != blank %}
+                    <div class="kfg-edu-monograph__actions"><a href="{{ block.settings.link }}" class="kfg-edu-cta-link"><span>{{ section.settings.cta_label | escape }}</span><span class="kfg-edu-cta-link__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+                  {% endif %}
+                </div>
+              </article>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<script>
+(() => {
+  if (!window.GemstoneEducation) {
+    const instances = new WeakMap();
+    const init = root => {
+      if (!root || instances.has(root)) return;
+      const nav = root.querySelector('.kfg-edu__nav');
+      const tabs = [...root.querySelectorAll('[data-ke-tab]')];
+      const panels = [...root.querySelectorAll('[data-ke-panel]')];
+      const cue = root.querySelector('[data-ke-scroll-cue]');
+      const button = root.querySelector('[data-ke-scroll-btn]');
+      if (!nav || !tabs.length) return;
+      const desktop = matchMedia('(min-width: 992px)');
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      const behavior = () => reduced.matches ? 'auto' : 'smooth';
+      const isVertical = () => desktop.matches && !!root.querySelector('.kfg-edu__compendium--left');
+      const update = () => {
+        const vertical = isVertical();
+        nav.setAttribute('aria-orientation', vertical ? 'vertical' : 'horizontal');
+        const canScroll = vertical && nav.scrollHeight > nav.clientHeight + 8;
+        const bottom = nav.scrollTop + nav.clientHeight >= nav.scrollHeight - 12;
+        cue.classList.toggle('is-hidden', !canScroll);
+        cue.classList.toggle('is-at-bottom', bottom);
+        button.disabled = !canScroll;
+        button.setAttribute('aria-label', bottom ? 'Scroll to first gemstone' : 'Scroll more gemstones');
+      };
+      const activate = (id, reveal = false) => {
+        const active = tabs.find(tab => tab.dataset.keTab === id);
+        if (!active) return;
+        tabs.forEach(tab => {
+          const selected = tab === active;
+          tab.classList.toggle('is-active', selected);
+          tab.setAttribute('aria-selected', String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+        });
+        panels.forEach(panel => {
+          const selected = panel.dataset.kePanel === id;
+          panel.hidden = !selected;
+          panel.classList.toggle('is-active', selected);
+        });
+        if (reveal) {
+          const a = active.getBoundingClientRect(), n = nav.getBoundingClientRect();
+          if (isVertical()) {
+            if (a.top < n.top || a.bottom > n.bottom - 38) nav.scrollBy({top: a.top - n.top - (n.height - a.height)/2, behavior: behavior()});
+          } else if (!desktop.matches) {
+            nav.scrollBy({left: a.left - n.left - (n.width - a.width)/2, behavior: behavior()});
+          }
+        }
+        update();
+      };
+      const abort = new AbortController();
+      const options = {signal: abort.signal};
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => activate(tab.dataset.keTab, true), options);
+        tab.addEventListener('keydown', e => {
+          const forward = isVertical() ? 'ArrowDown' : 'ArrowRight';
+          const back = isVertical() ? 'ArrowUp' : 'ArrowLeft';
+          let next;
+          if (e.key === forward) next = (index + 1) % tabs.length;
+          else if (e.key === back) next = (index + tabs.length - 1) % tabs.length;
+          else if (e.key === 'Home') next = 0;
+          else if (e.key === 'End') next = tabs.length - 1;
+          else return;
+          e.preventDefault();
+          activate(tabs[next].dataset.keTab, true);
+          tabs[next].focus({preventScroll: true});
+        }, options);
+      });
+      nav.addEventListener('scroll', update, {passive: true, signal: abort.signal});
+      window.addEventListener('resize', update, options);
+      button.addEventListener('click', () => nav.scrollBy({top: cue.classList.contains('is-at-bottom') ? -nav.scrollHeight : 180, behavior: behavior()}), options);
+      const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
+      if (observer) observer.observe(nav);
+      instances.set(root, {activate, destroy: () => {abort.abort(); if (observer) observer.disconnect(); instances.delete(root);}});
+      update();
+    };
+    const roots = target => target.matches && target.matches('[data-gemstone-education]') ? [target] : [...target.querySelectorAll('[data-gemstone-education]')];
+    document.addEventListener('shopify:section:load', e => roots(e.target).forEach(init));
+    document.addEventListener('shopify:section:unload', e => roots(e.target).forEach(root => instances.get(root)?.destroy()));
+    document.addEventListener('shopify:block:select', e => {
+      const panel = e.target.closest('[data-ke-panel]');
+      const root = panel?.closest('[data-gemstone-education]');
+      if (root) {init(root); instances.get(root)?.activate(panel.dataset.kePanel, true);}
+    });
+    window.GemstoneEducation = {init};
+  }
+  window.GemstoneEducation.init(document.getElementById('GemstoneEducation-{{ section.id }}'));
+})();
+</script>
+{% schema %}
+{
+  "name": "Know your stones",
+  "tag": "section",
+  "class": "section-gemstone-education",
+  "max_blocks": 30,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Gemstone education"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Know your stones"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Discover the nine sacred astrological gemstones, their planetary influences and traditional Vedic significance.</p>"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Desktop selector position",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left sidebar"
+        },
+        {
+          "value": "top",
+          "label": "Top bar"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#FAF6EF"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text / selected tab",
+      "default": "#28211E"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Gold accent",
+      "default": "#B6955A"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Maximum content width",
+      "min": 1000,
+      "max": 2000,
+      "step": 20,
+      "unit": "px",
+      "default": 1620
+    },
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "Card corner radius",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Desktop top padding",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 70
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Desktop bottom padding",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 70
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding",
+      "label": "Mobile vertical padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 49
+    },
+    {
+      "type": "checkbox",
+      "id": "show_chapter",
+      "label": "Show monograph label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "chapter_label",
+      "label": "Monograph label",
+      "default": "Monograph"
+    },
+    {
+      "type": "text",
+      "id": "metal_label",
+      "label": "Metal label",
+      "default": "Sacred Metal"
+    },
+    {
+      "type": "text",
+      "id": "finger_label",
+      "label": "Finger label",
+      "default": "Wearing Finger"
+    },
+    {
+      "type": "text",
+      "id": "provenance_label",
+      "label": "Provenance label",
+      "default": "Notable Provenance"
+    },
+    {
+      "type": "text",
+      "id": "alignment_label",
+      "label": "Alignment label",
+      "default": "Vedic Alignment"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button text",
+      "default": "Explore stone"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stone",
+      "name": "Gemstone",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Stone name",
+          "default": "Ruby"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Hindi / alternate name",
+          "default": "माणिक · Manik"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Detail heading",
+          "default": "Ruby | Manik"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "The king of gems and cornerstone of the Navratna. Associated with confidence, courage and radiant leadership."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Main image"
+        },
+        {
+          "type": "image_picker",
+          "id": "thumbnail",
+          "label": "Optional separate thumbnail"
+        },
+        {
+          "type": "text",
+          "id": "reference_image",
+          "label": "Fallback image URL",
+          "info": "Optional reference image. Upload your own main image to replace it."
+        },
+        {
+          "type": "text",
+          "id": "planet",
+          "label": "Planet label",
+          "default": "Sun · Surya"
+        },
+        {
+          "type": "text",
+          "id": "metal",
+          "label": "Sacred metal",
+          "default": "Yellow Gold / Copper"
+        },
+        {
+          "type": "text",
+          "id": "finger",
+          "label": "Wearing finger",
+          "default": "Ring Finger (Anamika)"
+        },
+        {
+          "type": "text",
+          "id": "provenance",
+          "label": "Notable provenance",
+          "default": "Burma (Myanmar), Mozambique"
+        },
+        {
+          "type": "text",
+          "id": "alignment",
+          "label": "Vedic alignment",
+          "default": "Manipura (Solar Plexus)"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Explore stone link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Know your stones",
+      "blocks": [
+        {
+          "type": "stone",
+          "settings": {
+            "name": "Ruby",
+            "subtitle": "माणिक · Manik",
+            "title": "Ruby | Manik",
+            "description": "The king of gems and cornerstone of the Navratna. Associated with confidence, courage and radiant leadership.",
+            "reference_image": "https://kfgjewellers.com/cdn/shop/files/imgi_4_ruby-selection.jpg?v=1789799839&width=1000",
+            "planet": "Sun · Surya",
+            "metal": "Yellow Gold / Copper",
+            "finger": "Ring Finger (Anamika)",
+            "provenance": "Burma (Myanmar), Mozambique",
+            "alignment": "Manipura (Solar Plexus)",
+            "link": "/collections/all"
+          }
+        },
+        {
+          "type": "stone",
+          "settings": {
+            "name": "Emerald",
+            "subtitle": "पन्ना · Panna",
+            "title": "Emerald | Panna",
+            "description": "A vivid green gemstone traditionally associated with Mercury, communication, learning and intellectual clarity.",
+            "reference_image": "https://kfgjewellers.com/cdn/shop/files/imgi_7_emerald.jpg?v=1789799840&width=1000",
+            "planet": "Mercury · Budh",
+            "metal": "Yellow Gold / Silver",
+            "finger": "Little Finger (Kanishthika)",
+            "provenance": "Zambia, Colombia, Brazil",
+            "alignment": "Anahata (Heart Chakra)",
+            "link": "/collections/all"
+          }
+        },
+        {
+          "type": "stone",
+          "settings": {
+            "name": "Blue Sapphire",
+            "subtitle": "नीलम · Neelam",
+            "title": "Blue Sapphire | Neelam",
+            "description": "A deep blue gemstone traditionally associated with Saturn, discipline, patience and perseverance.",
+            "reference_image": "https://kfgjewellers.com/cdn/shop/files/imgi_5_sapphire.jpg?v=1789799839&width=1000",
+            "planet": "Saturn · Shani",
+            "metal": "Silver / White Gold / Panchdhatu",
+            "finger": "Middle Finger (Madhyama)",
+            "provenance": "Sri Lanka (Ceylon), Kashmir",
+            "alignment": "Ajna (Third Eye Chakra)",
+            "link": "/collections/all"
+          }
+        },
+        {
+          "type": "stone",
+          "settings": {
+            "name": "Yellow Sapphire",
+            "subtitle": "पुखराज · Pukhraj",
+            "title": "Yellow Sapphire | Pukhraj",
+            "description": "A golden yellow gemstone traditionally associated with Jupiter, wisdom, knowledge and prosperity.",
+            "reference_image": "https://kfgjewellers.com/cdn/shop/files/imgi_8_yellow-sapphire.jpg?v=1789799840&width=1000",
+            "planet": "Jupiter · Guru",
+            "metal": "Yellow Gold",
+            "finger": "Index Finger (Tarjani)",
+            "provenance": "Sri Lanka (Ceylon)",
+            "alignment": "Vishuddha & Solar Plexus",
+            "link": "/collections/all"
+          }
+        },
+        {
+          "type": "stone",
+          "settings": {
+            "name": "White Sapphire",
+            "subtitle": "श्वेत पुखराज · Shwet Pukhraj",
+            "title": "White Sapphire | Shwet Pukhraj",
+            "description": "A luminous gemstone associated with Venus, the planet of beauty, harmony and refinement. Traditionally linked with love, creativity and a sense of balance.",
+            "reference_image": "https://kfgjewellers.com/cdn/shop/files/white-sapphire-overview.png?v=1790492512&width=1000",
+            "planet": "Venus · Shukra",
+            "metal": "Platinum or silver",
+            "finger": "Middle finger",
+            "provenance": "Sri Lanka · Madagascar",
+            "alignment": "Crown chakra",
+            "link": "/collections/all"
+          }
+        },
+        {
+          "type": "stone",
+          "settings": {
+            "name": "Hessonite",
+            "subtitle": "गोमेद · Gomed",
+            "title": "Hessonite | Gomed",
+            "description": "A warm honey-brown garnet traditionally associated with Rahu, clarity and steadiness.",
+            "reference_image": "https://kfgjewellers.com/cdn/shop/files/imgi_9_hessonite.jpg?v=1789799840&width=1000",
+            "planet": "Rahu",
+            "metal": "Silver / Ashtadhatu",
+            "finger": "Middle Finger (Madhyama)",
+            "provenance": "Sri Lanka (Ceylon), India",
+            "alignment": "Muladhara (Root Chakra)",
+            "link": "/collections/all"
+          }
+        },
+        {
+          "type": "stone",
+          "settings": {
+            "name": "Cat's Eye",
+            "subtitle": "लहसुनिया · Lehsunia",
+            "title": "Cat's Eye | Lehsunia",
+            "description": "Recognised by its luminous band, Cat’s Eye is traditionally associated with Ketu and spiritual awareness.",
+            "reference_image": "https://kfgjewellers.com/cdn/shop/files/imgi_6_cats-eye.jpg?v=1789799839&width=1000",
+            "planet": "Ketu",
+            "metal": "Silver / Panchdhatu",
+            "finger": "Middle or Little Finger",
+            "provenance": "Sri Lanka, Southern India",
+            "alignment": "Sahasrara (Crown Intuition)",
+            "link": "/collections/all"
+          }
+        },
+        {
+          "type": "stone",
+          "settings": {
+            "name": "Pearl",
+            "subtitle": "मोती · Moti",
+            "title": "Pearl | Moti",
+            "description": "A lustrous organic gem traditionally associated with the Moon, calmness and emotional balance.",
+            "reference_image": "https://kfgjewellers.com/cdn/shop/files/imgi_10_pearl.jpg?v=1789799839&width=1000",
+            "planet": "Moon · Chandra",
+            "metal": "Pure Silver",
+            "finger": "Little Finger (Kanishthika)",
+            "provenance": "Basra, South Sea, Japan",
+            "alignment": "Svadhisthana (Emotional Peace)",
+            "link": "/collections/all"
+          }
+        },
+        {
+          "type": "stone",
+          "settings": {
+            "name": "Opal",
+            "subtitle": "ओपल · Opal",
+            "title": "Opal",
+            "description": "Known for its play of colour, opal is traditionally associated with Venus, beauty and creativity.",
+            "reference_image": "https://kfgjewellers.com/cdn/shop/files/imgi_11_opal.jpg?v=1789799839&width=1000",
+            "planet": "Venus · Shukra",
+            "metal": "Silver / White Gold / Platinum",
+            "finger": "Ring or Middle Finger",
+            "provenance": "Australia, Ethiopia",
+            "alignment": "Crown & Heart Harmony",
+            "link": "/collections/all"
+          }
+        },
+        {
+          "type": "stone",
+          "settings": {
+            "name": "Red Coral",
+            "subtitle": "मूंगा · Moonga",
+            "title": "Red Coral | Moonga",
+            "description": "A red organic gem traditionally associated with Mars, courage and vitality.",
+            "reference_image": "https://kfgjewellers.com/cdn/shop/files/imgi_12_red-coral.jpg?v=1789799839&width=1000",
+            "planet": "Mars · Mangal",
+            "metal": "Gold / Copper",
+            "finger": "Ring Finger (Anamika)",
+            "provenance": "Italy (Mediterranean), Japan",
+            "alignment": "Muladhara (Vitality & Courage)",
+            "link": "/collections/all"
+          }
+        },
+        {
+          "type": "stone",
+          "settings": {
+            "name": "Navratna",
+            "subtitle": "नवरत्न · Navratna",
+            "title": "Navratna",
+            "description": "A traditional combination of nine gems representing the nine celestial influences of Vedic astrology.",
+            "reference_image": "https://kfgjewellers.com/cdn/shop/files/imgi_13_navratana.jpg?v=1789799839&width=1000",
+            "planet": "Nine planets · Navagraha",
+            "metal": "Yellow Gold",
+            "finger": "Ring Finger",
+            "provenance": "Sri Lanka, Myanmar, Zambia",
+            "alignment": "Nine Planetary Alignment",
+            "link": "/collections/all"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
