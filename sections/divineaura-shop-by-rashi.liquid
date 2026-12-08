@@ -1,0 +1,572 @@
+{% comment %} DivineAura – Shop by Your Rashi. Standalone, configurable section. {% endcomment %}
+{% style %}
+  #DaRashi-{{ section.id }} {
+    --dr-bg: {{ section.settings.background }};
+    --dr-text: {{ section.settings.text_color }};
+    --dr-accent: {{ section.settings.accent }};
+    --dr-label: {{ section.settings.label_color }};
+    --dr-line: {{ section.settings.divider_color }};
+    --dr-dot: {{ section.settings.inactive_dot }};
+    --dr-circle: {{ section.settings.circle_bg }};
+    --dr-card: {{ section.settings.card_width }}px;
+    --dr-size: {{ section.settings.icon_size }}px;
+    display: block; background: var(--dr-bg); color: var(--dr-text);
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+    font-family: var(--font-body-family, var(--text-font-family, Arial, sans-serif));
+    min-width: 0;
+  }
+  #DaRashi-{{ section.id }} *, #DaRashi-{{ section.id }} *::before, #DaRashi-{{ section.id }} *::after { box-sizing:border-box; }
+  #DaRashi-{{ section.id }} .dr-wrap { width:100%; max-width:{{ section.settings.max_width }}px; margin:0 auto; padding:0 8px; min-width:0; }
+  #DaRashi-{{ section.id }} .dr-heading { margin:0 0 {{ section.settings.heading_gap }}px; padding:0 8px; text-align:center; font-family:inherit; font-size:{{ section.settings.heading_size }}px; font-weight:700; line-height:1.2; color:var(--dr-text); letter-spacing:0; }
+  #DaRashi-{{ section.id }} .dr-heading em { color:var(--dr-accent); font-style:italic; font-weight:750; }
+  #DaRashi-{{ section.id }} .dr-row { display:flex; flex-wrap:nowrap; gap:0; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity; cursor:grab; padding:0 0 4px; margin:0; list-style:none; direction:ltr; }
+  #DaRashi-{{ section.id }} .dr-row::-webkit-scrollbar { display:none; }
+  #DaRashi-{{ section.id }} .dr-row.is-dragging { cursor:grabbing; scroll-snap-type:none; scroll-behavior:auto; }
+  #DaRashi-{{ section.id }} .dr-card { flex:0 0 var(--dr-card); width:var(--dr-card); min-width:0; text-align:center; padding:0 8px; border-right:1px solid var(--dr-line); scroll-snap-align:start; user-select:none; -webkit-user-select:none; margin:0; }
+  #DaRashi-{{ section.id }} .dr-card:last-child { border-right:0; }
+  #DaRashi-{{ section.id }} .dr-row.is-centered { justify-content:center; cursor:default; }
+  #DaRashi-{{ section.id }} .dr-link { display:block; text-decoration:none; color:inherit; width:100%; }
+  #DaRashi-{{ section.id }} .dr-circle { position:relative; display:grid; place-items:center; width:min(var(--dr-size),100%); aspect-ratio:1; margin:0 auto; border-radius:50%; overflow:hidden; background:var(--dr-circle); transition:transform .18s ease; }
+  #DaRashi-{{ section.id }} .dr-circle img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; border-radius:50%; pointer-events:none; }
+  #DaRashi-{{ section.id }} .dr-symbol { font-family:Georgia,serif; font-size:calc(var(--dr-size) * .55); color:var(--dr-accent); line-height:1; }
+  #DaRashi-{{ section.id }} .dr-name { display:block; color:var(--dr-label); font-size:{{ section.settings.label_size }}px; font-weight:500; line-height:1.4; margin-top:11px; overflow-wrap:anywhere; }
+  #DaRashi-{{ section.id }} .dr-dots { display:flex; justify-content:center; align-items:center; gap:8px; margin-top:{{ section.settings.dots_gap }}px; }
+  #DaRashi-{{ section.id }} .dr-dots[hidden] { display:none; }
+  #DaRashi-{{ section.id }} .dr-dot { appearance:none; position:relative; width:26px; height:6px; min-width:0; min-height:0; padding:0; margin:0; border:0; border-radius:999px; background:var(--dr-dot); box-shadow:none; cursor:pointer; transition:width .2s,background .2s; }
+  #DaRashi-{{ section.id }} .dr-dot::before { content:''; position:absolute; inset:-9px -3px; }
+  #DaRashi-{{ section.id }} .dr-dot[aria-current=true] { width:36px; background:var(--dr-accent); }
+  #DaRashi-{{ section.id }} :is(a,button):focus-visible { outline:2px solid var(--dr-accent); outline-offset:2px; }
+  #DaRashi-{{ section.id }} .dr-link:focus-visible { outline-offset:-2px; }
+  @media (hover:hover) { #DaRashi-{{ section.id }} a.dr-link:hover .dr-circle { transform:translateY(-2px); } #DaRashi-{{ section.id }} a.dr-link:hover .dr-name { color:var(--dr-accent); } }
+  @media(max-width:767px) {
+    #DaRashi-{{ section.id }} { --dr-size:{{ section.settings.mobile_icon_size }}px; padding:{{ section.settings.mobile_padding_top }}px 0 {{ section.settings.mobile_padding_bottom }}px; }
+    #DaRashi-{{ section.id }} .dr-wrap { padding:0 10px; }
+    #DaRashi-{{ section.id }} .dr-heading { font-size:{{ section.settings.mobile_heading_size }}px; margin-bottom:14px; }
+    #DaRashi-{{ section.id }} .dr-card { flex-basis:calc(100% / {{ section.settings.mobile_columns }}); width:calc(100% / {{ section.settings.mobile_columns }}); padding:0 5px; }
+    #DaRashi-{{ section.id }} .dr-name { font-size:{{ section.settings.mobile_label_size }}px; margin-top:8px; }
+  }
+  @media(prefers-reduced-motion:reduce) { #DaRashi-{{ section.id }} * { transition:none!important; scroll-behavior:auto!important; } }
+{% endstyle %}
+{% if section.blocks.size > 0 %}
+<divineaura-rashi id="DaRashi-{{ section.id }}" data-dots="{{ section.settings.show_dots }}" data-auto="{{ section.settings.autoplay }}" data-delay="{{ section.settings.autoplay_speed | times: 1000 }}">
+  <div class="dr-wrap">
+    {% if section.settings.heading != blank or section.settings.accent_heading != blank %}
+      <h2 class="dr-heading" id="DaRashiHeading-{{ section.id }}">{{ section.settings.heading | escape }}{% if section.settings.accent_heading != blank %} <em>{{ section.settings.accent_heading | escape }}</em>{% endif %}</h2>
+    {% endif %}
+    <ul class="dr-row" aria-label="{{ section.settings.heading | append: ' ' | append: section.settings.accent_heading | strip | default: 'Shop by Rashi' | escape }}" role="list">
+      {% for block in section.blocks %}
+        {% liquid
+          assign card_title = block.settings.title | default: 'Rashi'
+          assign card_url = block.settings.link | default: block.settings.collection.url
+          assign image_alt = block.settings.image.alt | default: card_title
+        %}
+        <li class="dr-card" data-block-id="{{ block.id }}" {{ block.shopify_attributes }}>
+          {% if card_url != blank %}<a class="dr-link" href="{{ card_url }}" draggable="false">{% else %}<div class="dr-link">{% endif %}
+            <span class="dr-circle">
+              <span class="dr-symbol" aria-hidden="true">{{ block.settings.symbol | default: '✧' | escape }}</span>
+              {% if block.settings.image != blank %}
+                {{ block.settings.image | image_url: width: 360 | image_tag: widths: '78, 120, 156, 234, 360', sizes: '120px', loading: 'lazy', alt: image_alt, draggable: 'false' }}
+              {% elsif block.settings.reference_image != blank %}
+                <img src="{{ block.settings.reference_image | escape }}" width="234" height="234" loading="lazy" decoding="async" draggable="false" alt="{{ card_title | escape }}">
+              {% endif %}
+            </span>
+            <span class="dr-name">{{ card_title | escape }}</span>
+          {% if card_url != blank %}</a>{% else %}</div>{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+    <div class="dr-dots" role="group" aria-label="Rashi carousel pagination" hidden>
+      {% for i in (1..3) %}<button type="button" class="dr-dot" data-index="{{ forloop.index0 }}" aria-label="Go to slide {{ i }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}"></button>{% endfor %}
+    </div>
+  </div>
+</divineaura-rashi>
+{% endif %}
+{% javascript %}
+  if (!customElements.get('divineaura-rashi')) {
+    customElements.define('divineaura-rashi', class extends HTMLElement {
+      connectedCallback() {
+        if (this.controller) return;
+        this.row = this.querySelector('.dr-row');
+        if (!this.row) return;
+        this.controller = new AbortController();
+        const signal = this.controller.signal;
+        this.dotsWrap = this.querySelector('.dr-dots');
+        this.dots = [...this.querySelectorAll('.dr-dot')];
+        this.reduced = matchMedia('(prefers-reduced-motion: reduce)');
+        this.active = 0; this.max = 0; this.drag = null; this.blockClick = false;
+        this.dots.forEach((dot, i) => dot.addEventListener('click', () => this.go(i), {signal}));
+        this.row.addEventListener('scroll', () => {
+          if (this.frame) return;
+          this.frame = requestAnimationFrame(() => { this.frame = null; this.sync(); });
+        }, {passive:true, signal});
+        this.row.addEventListener('pointerdown', e => {
+          this.blockClick = false;
+          if (e.pointerType === 'touch' || e.button !== 0 || this.max <= 1) return;
+          this.drag = {id:e.pointerId,x:e.clientX,left:this.row.scrollLeft,moved:false};
+        }, {signal});
+        this.row.addEventListener('pointermove', e => {
+          const d = this.drag; if (!d || d.id !== e.pointerId) return;
+          const dx = e.clientX - d.x;
+          if (!d.moved && Math.abs(dx) > 6) {
+            d.moved = true; this.row.classList.add('is-dragging');
+            try { this.row.setPointerCapture(e.pointerId); } catch (_) {}
+          }
+          if (d.moved) { e.preventDefault(); this.row.scrollLeft = d.left - dx; }
+        }, {signal});
+        const end = e => {
+          if (!this.drag || this.drag.id !== e.pointerId) return;
+          this.blockClick = this.drag.moved; this.drag = null;
+          this.row.classList.remove('is-dragging');
+          if (this.row.hasPointerCapture(e.pointerId)) this.row.releasePointerCapture(e.pointerId);
+          this.sync();
+        };
+        this.row.addEventListener('pointerup', end, {signal});
+        this.row.addEventListener('pointercancel', end, {signal});
+        this.row.addEventListener('lostpointercapture', end, {signal});
+        this.row.addEventListener('pointerleave', e => { if (this.drag && !this.drag.moved) end(e); }, {signal});
+        this.row.addEventListener('click', e => {
+          if (this.blockClick && e.detail !== 0) { e.preventDefault(); e.stopPropagation(); }
+          this.blockClick = false;
+        }, {capture:true, signal});
+        this.addEventListener('mouseenter', () => {this.hovered = true;}, {signal});
+        this.addEventListener('mouseleave', () => {this.hovered = false;}, {signal});
+        this.addEventListener('shopify:block:select', e => {
+          const card = [...this.row.children].find(el => el.dataset.blockId === e.detail?.blockId);
+          if (card) { const a=card.getBoundingClientRect(), b=this.row.getBoundingClientRect(); this.row.scrollTo({left:this.row.scrollLeft+a.left-b.left-(b.width-a.width)/2,behavior:'auto'}); }
+        }, {signal});
+        this.querySelectorAll('.dr-circle img').forEach(img => {
+          const fail = () => {img.style.display='none';};
+          img.addEventListener('error', fail, {signal});
+          if (img.complete && !img.naturalWidth) fail();
+        });
+        this.resize = new ResizeObserver(() => this.measure());
+        this.resize.observe(this.row); this.measure();
+        if (this.dataset.auto === 'true' && !window.Shopify?.designMode) {
+          this.timer = setInterval(() => {
+            if (this.reduced.matches || this.hovered || this.drag || this.contains(document.activeElement) || document.hidden || this.max <= 1) return;
+            this.go((this.active+1)%this.dots.length);
+          }, Math.max(2000, Number(this.dataset.delay) || 4000));
+        }
+      }
+      measure() {
+        this.row.classList.remove('is-centered');
+        this.max = Math.max(0,this.row.scrollWidth-this.row.clientWidth);
+        this.row.classList.toggle('is-centered',this.max<=1);
+        this.dotsWrap.hidden = this.dataset.dots !== 'true' || this.max<=1;
+        this.sync();
+      }
+      sync() {
+        this.active = this.max>1 ? Math.max(0,Math.min(this.dots.length-1,Math.round(this.row.scrollLeft/this.max*(this.dots.length-1)))) : 0;
+        this.dots.forEach((dot,i) => dot.setAttribute('aria-current',String(i===this.active)));
+      }
+      go(i) {
+        this.row.scrollTo({left:this.max*i/Math.max(1,this.dots.length-1),behavior:this.reduced.matches?'auto':'smooth'});
+      }
+      disconnectedCallback() {
+        this.controller?.abort(); this.controller=null; this.resize?.disconnect(); clearInterval(this.timer); cancelAnimationFrame(this.frame); this.frame=null;
+      }
+    });
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "DivineAura shop by Rashi",
+  "tag": "section",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop by Your"
+    },
+    {
+      "type": "text",
+      "id": "accent_heading",
+      "label": "Italic accent text",
+      "default": "Rashi"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Desktop heading size",
+      "min": 20,
+      "max": 56,
+      "step": 2,
+      "default": 34,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_size",
+      "label": "Mobile heading size",
+      "min": 18,
+      "max": 36,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_gap",
+      "label": "Space below heading",
+      "min": 4,
+      "max": 40,
+      "step": 2,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Carousel layout"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Maximum section width",
+      "min": 800,
+      "max": 1800,
+      "step": 20,
+      "default": 1300,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "card_width",
+      "label": "Desktop card width",
+      "min": 90,
+      "max": 180,
+      "step": 2,
+      "default": 122,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Desktop icon size",
+      "min": 48,
+      "max": 120,
+      "step": 2,
+      "default": 78,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_icon_size",
+      "label": "Mobile icon size",
+      "min": 40,
+      "max": 92,
+      "step": 2,
+      "default": 64,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "label_size",
+      "label": "Desktop label size",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_label_size",
+      "label": "Mobile label size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "mobile_columns",
+      "label": "Visible cards on mobile",
+      "options": [
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        },
+        {
+          "value": "5",
+          "label": "5"
+        }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dots",
+      "label": "Show pagination dashes",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "dots_gap",
+      "label": "Space above pagination",
+      "min": 4,
+      "max": 32,
+      "step": 2,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Auto-scroll carousel",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "Auto-scroll interval",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 4,
+      "unit": "s"
+    },
+    {
+      "type": "header",
+      "content": "Colours"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#fffaf1"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Heading",
+      "default": "#191919"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Accent and active pagination",
+      "default": "#8b1e2d"
+    },
+    {
+      "type": "color",
+      "id": "label_color",
+      "label": "Rashi labels",
+      "default": "#3a352f"
+    },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Vertical dividers",
+      "default": "#efe3d2"
+    },
+    {
+      "type": "color",
+      "id": "inactive_dot",
+      "label": "Inactive pagination",
+      "default": "#e8cccc"
+    },
+    {
+      "type": "color",
+      "id": "circle_bg",
+      "label": "Icon background",
+      "default": "#fdf2e6"
+    },
+    {
+      "type": "header",
+      "content": "Section spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Desktop top padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 22,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Desktop bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 30,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Mobile top padding",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Mobile bottom padding",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "rashi",
+      "name": "Rashi",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Rashi name",
+          "default": "Aries"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Upload Rashi icon"
+        },
+        {
+          "type": "text",
+          "id": "reference_image",
+          "label": "Fallback image URL",
+          "info": "Reference image. Upload your own icon to override it."
+        },
+        {
+          "type": "text",
+          "id": "symbol",
+          "label": "Fallback zodiac symbol",
+          "default": "♈"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Custom link (overrides collection)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "DivineAura shop by Rashi",
+      "blocks": [
+        {
+          "type": "rashi",
+          "settings": {
+            "title": "Aries",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_4.png?v=1772173089&width=234",
+            "symbol": "♈"
+          }
+        },
+        {
+          "type": "rashi",
+          "settings": {
+            "title": "Taurus",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_5_beaa4bb6-d10b-43c9-8590-ec1486d0f9ca.png?v=1772173463&width=234",
+            "symbol": "♉"
+          }
+        },
+        {
+          "type": "rashi",
+          "settings": {
+            "title": "Gemini",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_6_eced72bc-0e6c-4ee4-a60b-4870534b099d.png?v=1772173514&width=234",
+            "symbol": "♊"
+          }
+        },
+        {
+          "type": "rashi",
+          "settings": {
+            "title": "Cancer",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_7.png?v=1772173559&width=234",
+            "symbol": "♋"
+          }
+        },
+        {
+          "type": "rashi",
+          "settings": {
+            "title": "Leo",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_8.png?v=1772173600&width=234",
+            "symbol": "♌"
+          }
+        },
+        {
+          "type": "rashi",
+          "settings": {
+            "title": "Virgo",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_9.png?v=1772174044&width=234",
+            "symbol": "♍"
+          }
+        },
+        {
+          "type": "rashi",
+          "settings": {
+            "title": "Libra",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_3_1.png?v=1772173865&width=234",
+            "symbol": "♎"
+          }
+        },
+        {
+          "type": "rashi",
+          "settings": {
+            "title": "Scorpio",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_4_1.png?v=1772174086&width=234",
+            "symbol": "♏"
+          }
+        },
+        {
+          "type": "rashi",
+          "settings": {
+            "title": "Sagittarius",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_3_754f68c2-4725-4b27-b714-80249c72742f.png?v=1772174686&width=234",
+            "symbol": "♐"
+          }
+        },
+        {
+          "type": "rashi",
+          "settings": {
+            "title": "Capricorn",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_6_1.png?v=1772174244&width=234",
+            "symbol": "♑"
+          }
+        },
+        {
+          "type": "rashi",
+          "settings": {
+            "title": "Aquarius",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_7_1.png?v=1772174304&width=234",
+            "symbol": "♒"
+          }
+        },
+        {
+          "type": "rashi",
+          "settings": {
+            "title": "Pisces",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_4_b8846cf8-cf66-4ac9-9d18-f3f0f2b34ddd.png?v=1772174645&width=234",
+            "symbol": "♓"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
