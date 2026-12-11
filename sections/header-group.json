@@ -133,6 +133,9 @@
         "silverstyle",
         "silverprice"
       ],
+      "custom_css": [
+        "a.rh-consult {display: none;}"
+      ],
       "settings": {
         "reference_layout": true,
         "reference_demo": true,
