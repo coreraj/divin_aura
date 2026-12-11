@@ -1,0 +1,280 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "collapsible-row-1": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Product features",
+            "icon": "star",
+            "content": "",
+            "page": "product-features"
+          }
+        },
+        "collapsible-row-0": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Materials and care",
+            "icon": "leaf",
+            "content": "",
+            "page": "materials-and-care"
+          }
+        },
+        "collapsible-row-2": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Merchandising tips",
+            "icon": "check_mark",
+            "content": "",
+            "page": "merchandising-tips"
+          }
+        },
+        "share": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "description",
+        "collapsible-row-1",
+        "collapsible-row-0",
+        "collapsible-row-2",
+        "share"
+      ],
+      "disabled": true,
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "",
+        "media_size": "small",
+        "constrain_to_viewport": false,
+        "media_fit": "cover",
+        "gallery_layout": "thumbnail_slider",
+        "mobile_thumbnails": "hide",
+        "media_position": "right",
+        "image_zoom": "lightbox",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "disclosures": {
+      "type": "disclosures",
+      "disabled": true,
+      "settings": {
+        "heading": "Disclosures",
+        "heading_size": "h2",
+        "open_by_default": false,
+        "color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
+    "quick-order-list": {
+      "type": "quick-order-list",
+      "disabled": true,
+      "settings": {
+        "variants_per_page": 50,
+        "show_image": true,
+        "show_sku": true,
+        "color_scheme": "scheme-2",
+        "padding_top": 36,
+        "padding_bottom": 16
+      }
+    },
+    "divine_aura_pdp_hero_XdPbV8": {
+      "type": "divine-aura-pdp-hero",
+      "blocks": {
+        "trust_fJUhmt": {
+          "type": "trust",
+          "settings": {
+            "icon": "shipping",
+            "text": "Shipping & delivery"
+          }
+        },
+        "trust_eztcaQ": {
+          "type": "trust",
+          "settings": {
+            "icon": "shield",
+            "text": "Thoughtfully selected crystals"
+          }
+        },
+        "trust_TzFQNe": {
+          "type": "trust",
+          "settings": {
+            "icon": "star",
+            "text": "Made for meaningful everyday wear"
+          }
+        },
+        "trust_7wmBDX": {
+          "type": "trust",
+          "settings": {
+            "icon": "return",
+            "text": "Returns & exchanges"
+          }
+        },
+        "trust_J6kCAA": {
+          "type": "trust",
+          "settings": {
+            "icon": "gift",
+            "text": "Meaningful gifting"
+          }
+        },
+        "accordion_abmbx7": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Description",
+            "metafield_key": "description",
+            "content": "",
+            "use_description": true,
+            "open_default": false
+          }
+        },
+        "accordion_LtQh9p": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Details",
+            "metafield_key": "details",
+            "content": "<p>See the product options for available sizes and styles.</p>",
+            "use_description": false,
+            "open_default": false
+          }
+        },
+        "accordion_rhqz9h": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Our cause",
+            "metafield_key": "our_cause",
+            "content": "<p>Meaningful jewellery inspired by crystal traditions.</p>",
+            "use_description": false,
+            "open_default": false
+          }
+        },
+        "accordion_KrrMLU": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Returns",
+            "metafield_key": "returns",
+            "content": "<p>Please refer to our store return policy for the applicable terms.</p>",
+            "use_description": false,
+            "open_default": false
+          }
+        }
+      },
+      "block_order": [
+        "trust_fJUhmt",
+        "trust_eztcaQ",
+        "trust_TzFQNe",
+        "trust_7wmBDX",
+        "trust_J6kCAA",
+        "accordion_abmbx7",
+        "accordion_LtQh9p",
+        "accordion_rhqz9h",
+        "accordion_KrrMLU"
+      ],
+      "name": "Divine Aura PDP hero",
+      "settings": {
+        "preview_product": "",
+        "max_width": 1440,
+        "gallery_width": 64,
+        "column_gap": 44,
+        "image_gap": 8,
+        "side_padding": 24,
+        "mobile_padding": 12,
+        "padding_top": 12,
+        "padding_bottom": 32,
+        "sticky_details": false,
+        "sticky_offset": 80,
+        "image_ratio": "1 / 1",
+        "image_fit": "cover",
+        "background": "#ffffff",
+        "text_color": "#343434",
+        "accent": "#a45c65",
+        "offer_color": "#344f3e",
+        "soft_color": "#f8f1f2",
+        "title_size": 18,
+        "body_size": 13,
+        "gallery_badge": "",
+        "show_reviews": true,
+        "reviews_anchor": "#judgeme_product_reviews",
+        "show_size_guide": true,
+        "size_guide_text": "<p>Measure around your wrist with a flexible measuring tape and choose the size that matches your wrist measurement.</p>",
+        "show_buy_now": false,
+        "show_offer": true,
+        "offer_label": "NEW",
+        "offer_title": "Discover Divine Aura",
+        "offer_subtitle": "Find a meaningful piece for every intention.",
+        "offer_end": "",
+        "offer_details": "<p>Explore our collection of crystal jewellery and meaningful gifts.</p>",
+        "show_favorites": true,
+        "favorites_title": "Customer favorites",
+        "favorites_link": "All bracelets",
+        "favorite_collection": "",
+        "favorite_products": [],
+        "favorites_limit": 8,
+        "show_builder": true,
+        "builder_badge": "NEW",
+        "builder_title": "Build your own set",
+        "builder_subtitle": "Pair your favorite crystals",
+        "builder_link": "",
+        "show_bundle": true,
+        "bundle_title": "Frequently bought with",
+        "bundle_products": [],
+        "show_description": true,
+        "description_heading": "",
+        "note": ""
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "Other industry favorites",
+        "heading_size": "h2",
+        "products_to_show": 5,
+        "columns_desktop": 5,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-1",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "padding_top": 36,
+        "padding_bottom": 44
+      }
+    }
+  },
+  "order": [
+    "main",
+    "disclosures",
+    "quick-order-list",
+    "divine_aura_pdp_hero_XdPbV8",
+    "related-products"
+  ]
+}
