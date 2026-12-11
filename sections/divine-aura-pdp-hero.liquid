@@ -15,134 +15,1289 @@
   endif
   assign form_id = 'da-product-form-' | append: section.id
   assign price_saving = v.compare_at_price | minus: v.price
+  assign block_layout = section.settings.block_layout
+  for candidate in section.blocks
+    unless candidate.type == 'trust' or candidate.type == 'accordion' or candidate.type == '@app'
+      assign block_layout = true
+    endunless
+  endfor
+  assign gallery_block = section.blocks | where: 'type', 'gallery' | first
+  assign title_block = section.blocks | where: 'type', 'title' | first
+  assign offer_block = section.blocks | where: 'type', 'offer' | first
+  assign favorites_block = section.blocks | where: 'type', 'favorites' | first
+  assign variant_block = section.blocks | where: 'type', 'variant_picker' | first
+  assign bundle_block = section.blocks | where: 'type', 'bundle' | first
+  assign gallery_settings = section.settings
+  assign offer_settings = section.settings
+  assign size_settings = section.settings
+  assign title_settings = section.settings
+  if block_layout
+    if gallery_block != blank
+      assign gallery_settings = gallery_block.settings
+    endif
+    if title_block != blank
+      assign title_settings = title_block.settings
+    endif
+    if offer_block != blank
+      assign offer_settings = offer_block.settings
+    endif
+    if variant_block != blank
+      assign size_settings = variant_block.settings
+    endif
+    if favorites_block != blank
+      assign favs = favorites_block.settings.favorite_products
+      assign fav_collection = favorites_block.settings.favorite_collection | default: p.collections.first | default: collections.all
+      if favs == blank
+        assign favs = fav_collection.products
+      endif
+    endif
+    if bundle_block != blank
+      assign bundle_products = bundle_block.settings.bundle_products
+      if bundle_products == blank
+        assign bundle_products = favs
+      endif
+    endif
+  endif
 %}
-<section id="da-pdp-{{ section.id }}" class="da-pdp" style="--da-max:{{ section.settings.max_width }}px;--da-left:{{ section.settings.gallery_width }}%;--da-gap:{{ section.settings.column_gap }}px;--da-tile-gap:{{ section.settings.image_gap }}px;--da-accent:{{ section.settings.accent }};--da-green:{{ section.settings.offer_color }};--da-soft:{{ section.settings.soft_color }};--da-text:{{ section.settings.text_color }};--da-bg:{{ section.settings.background }};--da-title:{{ section.settings.title_size }}px;--da-body:{{ section.settings.body_size }}px;--da-sticky:{{ section.settings.sticky_offset }}px;--da-pad:{{ section.settings.side_padding }}px;--da-mobile-pad:{{ section.settings.mobile_padding }}px;--da-top:{{ section.settings.padding_top }}px;--da-bottom:{{ section.settings.padding_bottom }}px;--da-ratio:{{ section.settings.image_ratio }};--da-fit:{{ section.settings.image_fit }};">
-{% if p != blank %}
-  <div class="da-layout">
-    <div class="da-gallery" aria-label="Product media">
-      <div class="da-media-badges">
-        <span data-gallery-sale class="da-sale" {% unless price_saving > 0 %}hidden{% endunless %}>{% if price_saving > 0 %}{{ price_saving | times: 100.0 | divided_by: v.compare_at_price | round }}% OFF{% endif %}</span>
-        {% assign custom_badge = p.metafields.custom.badge.value | default: section.settings.gallery_badge %}
-        {% if custom_badge != blank %}<span class="da-outline-badge">{{ custom_badge | escape }}</span>{% endif %}
-      </div>
-      <div class="da-media-grid" data-media-grid tabindex="0" aria-label="Product images and videos">
-        {% for media in p.media %}
-          <div class="da-media-tile" data-media-id="{{ media.id }}" data-index="{{ forloop.index0 }}">
-            {% case media.media_type %}
-              {% when 'image' %}
-                <button type="button" class="da-zoom" data-zoom="{{ media | image_url: width: 2000 }}" aria-label="Enlarge image {{ forloop.index }}">
-                  {% if forloop.first %}{{ media | image_url: width: 1200 | image_tag: widths: '360,540,720,900,1200', sizes: '(min-width: 750px) 32vw, 100vw', loading: 'eager', fetchpriority: 'high', alt: media.alt }}{% else %}{{ media | image_url: width: 1200 | image_tag: widths: '360,540,720,900,1200', sizes: '(min-width: 750px) 32vw, 100vw', loading: 'lazy', alt: media.alt }}{% endif %}
-                </button>
-              {% when 'video' %}{{ media | video_tag: image_size: '900x', autoplay: true, loop: true, muted: true, controls: false, playsinline: true }}
-              {% when 'external_video' %}{{ media | external_video_tag: loading: 'lazy' }}
-              {% when 'model' %}{{ media | model_viewer_tag: reveal: 'interaction', toggleable: true }}
-            {% endcase %}
+<section
+  id="da-pdp-{{ section.id }}"
+  class="da-pdp"
+  style="--da-max:{{ section.settings.max_width }}px;--da-left:{{ section.settings.gallery_width }}%;--da-gap:{{ section.settings.column_gap }}px;--da-tile-gap:{{ gallery_settings.image_gap }}px;--da-accent:{{ section.settings.accent }};--da-green:{{ section.settings.offer_color }};--da-soft:{{ section.settings.soft_color }};--da-text:{{ section.settings.text_color }};--da-bg:{{ section.settings.background }};--da-title:{{ title_settings.title_size }}px;--da-body:{{ section.settings.body_size }}px;--da-sticky:{{ section.settings.sticky_offset }}px;--da-pad:{{ section.settings.side_padding }}px;--da-mobile-pad:{{ section.settings.mobile_padding }}px;--da-top:{{ section.settings.padding_top }}px;--da-bottom:{{ section.settings.padding_bottom }}px;--da-ratio:{{ gallery_settings.image_ratio }};--da-fit:{{ gallery_settings.image_fit }};"
+>
+  {% if p != blank %}
+    <div
+      class="da-layout"
+      {% if block_layout and gallery_block == blank %}
+        style="grid-template-columns:minmax(0,1fr)"
+      {% endif %}
+    >
+      {% if block_layout == false or gallery_block != blank %}
+        <div
+          class="da-gallery"
+          {% if block_layout %}
+            {{ gallery_block.shopify_attributes -}}
+          {% endif %}
+          aria-label="Product media"
+        >
+          <div class="da-media-badges">
+            <span
+              data-gallery-sale
+              class="da-sale"
+              {% unless price_saving > 0 %}
+                hidden
+              {% endunless %}
+            >
+              {%- if price_saving > 0 -%}
+                {{- price_saving | times: 100.0 | divided_by: v.compare_at_price | round }}% OFF
+              {%- endif -%}
+            </span>
+            {% assign custom_badge = p.metafields.custom.badge.value | default: gallery_settings.gallery_badge %}
+            {% if custom_badge != blank -%}
+              <span class="da-outline-badge">{{ custom_badge | escape }}</span>
+            {%- endif %}
           </div>
+          <div class="da-media-grid" data-media-grid tabindex="0" aria-label="Product images and videos">
+            {% for media in p.media %}
+              <div class="da-media-tile" data-media-id="{{ media.id }}" data-index="{{ forloop.index0 }}">
+                {% case media.media_type %}
+                  {% when 'image' %}
+                    <button
+                      type="button"
+                      class="da-zoom"
+                      data-zoom="{{ media | image_url: width: 2000 }}"
+                      aria-label="Enlarge image {{ forloop.index }}"
+                    >
+                      {% if forloop.first -%}
+                        {{-
+                          media
+                          | image_url: width: 1200
+                          | image_tag:
+                            widths: '360,540,720,900,1200',
+                            sizes: '(min-width: 750px) 32vw, 100vw',
+                            loading: 'eager',
+                            fetchpriority: 'high',
+                            alt: media.alt
+                        -}}
+                      {%- else -%}
+                        {{-
+                          media
+                          | image_url: width: 1200
+                          | image_tag:
+                            widths: '360,540,720,900,1200',
+                            sizes: '(min-width: 750px) 32vw, 100vw',
+                            loading: 'lazy',
+                            alt: media.alt
+                        -}}
+                      {%- endif %}
+                    </button>
+                  {% when 'video' -%}
+                    {{-
+                      media
+                      | video_tag:
+                        image_size: '900x',
+                        autoplay: true,
+                        loop: true,
+                        muted: true,
+                        controls: false,
+                        playsinline: true
+                    }}
+                  {% when 'external_video' -%}
+                    {{- media | external_video_tag: loading: 'lazy' }}
+                  {% when 'model' -%}
+                    {{- media | model_viewer_tag: reveal: 'interaction', toggleable: true }}
+                {% endcase %}
+              </div>
+            {% else %}
+              <div class="da-media-tile">{{ 'product-1' | placeholder_svg_tag }}</div>
+            {% endfor %}
+          </div>
+          {% if p.media.size > 1 %}
+            <div class="da-dots" aria-label="Gallery pages">
+              {% for media in p.media -%}
+                <button
+                  type="button"
+                  data-dot="{{ forloop.index0 }}"
+                  aria-label="Show media {{ forloop.index }}"
+                  {% if forloop.first %}
+                    aria-current="true"
+                  {% endif %}
+                ></button>
+              {%- endfor %}
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+      <div class="da-info{% if section.settings.sticky_details %} da-sticky{% endif %}">
+        {% if block_layout %}
+          {% assign active_group = '' %}
+          {% for block in section.blocks %}
+            {% if block.type == 'gallery' %}{% continue %}{% endif %}
+            {% if active_group != blank and active_group != block.type %}
+              </div>
+              {% assign active_group = '' %}
+            {% endif %}
+            {% if block.type == 'trust' or block.type == 'accordion' %}
+              {% if active_group != block.type %}
+                {% if block.type == 'trust' %}<div class="da-trust">{% else %}<div class="da-accordions">{% endif %}
+                {% assign active_group = block.type %}
+              {% endif %}
+            {% endif %}
+            {% case block.type %}
+              {% when 'reviews' %}
+                {% if p.metafields.reviews.rating.value != blank %}
+                  <a
+                    class="da-reviews"
+                    {{ block.shopify_attributes }}
+                    href="{{ block.settings.reviews_anchor | default: '#judgeme_product_reviews' }}"
+                    ><span
+                      class="da-stars"
+                      style="--rating-fill:{{ p.metafields.reviews.rating.value.rating | times: 20 }}%"
+                      aria-label="Rating {{ p.metafields.reviews.rating.value.rating }} out of 5"
+                      >★★★★★</span
+                    ><span>
+                      {{- p.metafields.reviews.rating.value.rating | round: 1 }} ·
+                      {{ p.metafields.reviews.rating_count.value | default: 0 }} REVIEWS</span
+                    ></a
+                  >
+                {% elsif p.metafields.judgeme.badge != blank %}
+                  <div class="da-review-app" {{ block.shopify_attributes }}>{{ p.metafields.judgeme.badge }}</div>
+                {% endif %}
+              {% when 'title' %}
+                <h1 class="da-title" {{ block.shopify_attributes }}>{{ p.title | escape }}</h1>
+              {% when 'price' %}
+                <div class="da-price" {{ block.shopify_attributes }} aria-live="polite">
+                  <strong data-price>{{ v.price | money }}</strong>
+                  {% if block.settings.show_compare -%}
+                    <s
+                      data-compare
+                      {% unless price_saving > 0 %}
+                        hidden
+                      {% endunless %}
+                    >
+                      {{- v.compare_at_price | money -}}
+                    </s>
+                  {%- endif %}
+                  {% if block.settings.show_saving -%}
+                    <span
+                      data-save
+                      {% unless price_saving > 0 %}
+                        hidden
+                      {% endunless %}
+                      >SAVE {{ price_saving | money -}}
+                    </span>
+                  {%- endif %}
+                  {% if block.settings.show_percent -%}
+                    <span
+                      data-percent
+                      {% unless price_saving > 0 %}
+                        hidden
+                      {% endunless %}
+                    >
+                      {%- if price_saving > 0 -%}
+                        {{- price_saving | times: 100.0 | divided_by: v.compare_at_price | round }}% OFF
+                      {%- endif -%}
+                    </span>
+                  {%- endif %}
+                </div>
+              {% when 'offer' %}
+                <div class="da-offer" {{ block.shopify_attributes }} data-offer>
+                  <div class="da-offer-copy">
+                    <div class="da-offer-head">
+                      <span>{{ block.settings.offer_label | escape }}</span
+                      ><strong>{{ block.settings.offer_title | escape }}</strong>
+                    </div>
+                    <div>{{ block.settings.offer_subtitle | escape }}</div>
+                    <div class="da-countdown" data-countdown data-end="{{ block.settings.offer_end | escape }}" hidden>
+                      Ends in <b data-days>00</b>d <b data-hours>00</b>h <b data-minutes>00</b>m <b data-seconds>00</b>s
+                    </div>
+                  </div>
+                  <button type="button" data-open="offer">Details <span aria-hidden="true">ⓘ</span></button>
+                </div>
+              {% when 'favorites' %}
+                {% if favs != blank %}
+                  <div class="da-favorites" {{ block.shopify_attributes }}>
+                    <div class="da-fav-head">
+                      <h2>{{ block.settings.favorites_title | escape }}</h2>
+                      <a href="{{ block.settings.favorite_collection.url | default: fav_collection.url | default: routes.all_products_collection_url }}">
+                        {{- block.settings.favorites_link | escape }}
+                        <span>⌄</span></a
+                      >
+                    </div>
+                    <div class="da-fav-wrap">
+                      <div class="da-fav-track" data-fav-track>
+                        {% assign shown = 0 -%}
+                        {%- for item in favs -%}
+                          {%- if item.id != p.id -%}
+                            {%- assign shown = shown | plus: 1 -%}
+                            {%- if shown > block.settings.favorites_limit %}{% break %}{% endif %}
+                            <a class="da-fav-card" href="{{ item.url }}">
+                              <div class="da-fav-image">
+                                {% if item.featured_image -%}
+                                  {{-
+                                    item.featured_image
+                                    | image_url: width: 320
+                                    | image_tag: loading: 'lazy', widths: '160,240,320', sizes: '110px', alt: item.title
+                                  -}}
+                                {%- endif -%}
+                                {%- assign fv = item.selected_or_first_available_variant -%}
+                                {%- if fv.compare_at_price > fv.price -%}
+                                  <span class="da-sale">
+                                    {{-
+                                      fv.compare_at_price
+                                      | minus: fv.price
+                                      | times: 100.0
+                                      | divided_by: fv.compare_at_price
+                                      | round
+                                    -}}
+                                    % OFF</span
+                                  >
+                                {%- endif %}
+                              </div>
+                              <div class="da-fav-copy">
+                                <span class="da-fav-name">{{ item.title | escape }}</span
+                                ><strong>{{ fv.price | money }}</strong>
+                                {%- if fv.compare_at_price > fv.price -%}
+                                  <s>{{ fv.compare_at_price | money }}</s>
+                                {%- endif %}
+                              </div>
+                            </a>
+                          {% endif -%}
+                        {%- endfor %}
+                      </div>
+                      <button class="da-fav-next" type="button" data-fav-next aria-label="Next products">›</button>
+                    </div>
+                    <div class="da-fav-nav">
+                      <button type="button" data-fav-prev aria-label="Previous products">‹</button>
+                      <div class="da-progress"><span data-fav-progress></span></div>
+                      <button type="button" data-fav-next aria-label="Next products">›</button>
+                    </div>
+                  </div>
+                {% endif %}
+              {% when 'variant_picker' %}
+                {% unless p.has_only_default_variant %}
+                  <div {{ block.shopify_attributes }} style="display:flow-root">
+                    {% for opt in p.options_with_values %}
+                      <fieldset class="da-option" data-option-index="{{ forloop.index0 }}">
+                        <legend>
+                          {{ opt.name | escape -}}
+                          {%- assign lower_name = opt.name | downcase -%}
+                          {%- if lower_name contains 'size' and block.settings.show_size_guide -%}
+                            <button type="button" data-open="size">View Size Guide</button>
+                          {%- endif %}
+                        </legend>
+                        <div class="da-option-values">
+                          {% for value in opt.values -%}
+                            {%- assign option_value = value.name | default: value -%}
+                            {%- assign option_id = section.id
+                              | append: '-'
+                              | append: opt.position
+                              | append: '-'
+                              | append: forloop.index
+                            -%}
+                            <label for="{{ option_id }}"
+                              ><input
+                                id="{{ option_id }}"
+                                type="radio"
+                                name="da-option-{{ section.id }}-{{ opt.position }}"
+                                value="{{ option_value | escape }}"
+                                {% if value.selected or opt.selected_value == option_value %}
+                                  checked
+                                {% endif %}
+
+                              ><span>{{ option_value | escape }}</span></label
+                            >
+                          {%- endfor %}
+                        </div>
+                      </fieldset>
+                    {% endfor %}
+                  </div>
+                {% endunless %}
+              {% when 'quantity' %}
+                <div {{ block.shopify_attributes }} style="display:flow-root">
+                  <label class="da-label" for="da-qty-{{ section.id }}">
+                    {{- block.settings.quantity_label | escape -}}
+                  </label>
+                  <div class="da-quantity">
+                    <button type="button" data-qty-minus aria-label="Decrease quantity">−</button
+                    ><input
+                      id="da-qty-{{ section.id }}"
+                      type="number"
+                      min="1"
+                      step="1"
+                      name="quantity"
+                      form="{{ form_id }}"
+                      value="{{ block.settings.initial_quantity }}"
+                      inputmode="numeric"
+
+                    ><button type="button" data-qty-plus aria-label="Increase quantity">+</button>
+                  </div>
+                </div>
+              {% when 'buy_buttons' %}
+                <div {{ block.shopify_attributes }}>
+                  {% form 'product', p, id: form_id, class: 'da-form' %}
+                    <select name="id" data-variant-select class="da-native-select" aria-label="Product variant">
+                      {% for variant in p.variants %}
+                        <option
+                          value="{{ variant.id }}"
+                          {% if variant.id == v.id %}
+                            selected
+                          {% endif %}
+                        >
+                          {{ variant.title | escape }}
+                        </option>
+                      {% endfor %}
+                    </select>
+                    <button
+                      type="submit"
+                      class="da-atc"
+                      name="add"
+                      data-add
+                      data-add-label="{{ block.settings.add_label | escape }}"
+                      data-sold-label="{{ block.settings.sold_out_label | escape }}"
+                      {% unless v.available %}
+                        disabled
+                      {% endunless %}
+                    >
+                      {% if v.available -%}
+                        {{- block.settings.add_label | escape -}}
+                      {%- else -%}
+                        {{- block.settings.sold_out_label | escape -}}
+                      {%- endif %}
+                    </button>
+                    {% if block.settings.show_buy_now %}
+                      <div class="da-buy-now">{{ form | payment_button }}</div>
+                    {% endif %}
+                    <p class="da-error" data-main-error role="alert" hidden></p>
+                  {% endform %}
+                </div>
+              {% when 'builder' %}
+                {% assign builder_products = block.settings.builder_products | default: bundle_products %}
+                <div class="da-builder" {{ block.shopify_attributes }}>
+                  <span class="da-new">{{ block.settings.builder_badge | escape }}</span>
+                  <div class="da-stack">
+                    {% if p.featured_image -%}
+                      {{- p.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: p.title -}}
+                    {%- endif -%}
+                    {%- for item in builder_products limit: 2 -%}
+                      {%- if item.featured_image -%}
+                        {{-
+                          item.featured_image
+                          | image_url: width: 160
+                          | image_tag: loading: 'lazy', alt: item.title
+                        -}}
+                      {%- endif -%}
+                    {%- endfor %}
+                  </div>
+                  <div>
+                    <h2>{{ block.settings.builder_title | escape }}</h2>
+                    <p>{{ block.settings.builder_subtitle | escape }}</p>
+                    {% if block.settings.builder_link != blank -%}
+                      <a class="da-builder-btn" href="{{ block.settings.builder_link }}">CUSTOMIZE MY SET</a>
+                    {%- elsif bundle_block != blank -%}
+                      <button type="button" class="da-builder-btn" data-builder-scroll>CUSTOMIZE MY SET</button>
+                    {%- else -%}
+                      <a class="da-builder-btn" href="{{ routes.all_products_collection_url }}">EXPLORE PRODUCTS</a>
+                    {%- endif %}
+                  </div>
+                </div>
+              {% when 'bundle' %}
+                {% if bundle_products != blank %}
+                  <div class="da-bundle" {{ block.shopify_attributes }} data-bundle>
+                    <h2>{{ block.settings.bundle_title | escape }}</h2>
+                    <div data-bundle-rows>
+                      {% assign bundle_count = 0 -%}
+                      {%- for item in bundle_products -%}
+                        {%- if item.id != p.id and item.available -%}
+                          {%- assign bundle_count = bundle_count | plus: 1 -%}
+                          {%- if bundle_count > 3 %}{% break %}{% endif -%}
+                          {%- assign bv = item.selected_or_first_available_variant %}
+                          <div class="da-bundle-row" data-bundle-row>
+                            <input
+                              type="checkbox"
+                              checked
+                              aria-label="Include {{ item.title | escape }}"
+                              data-bundle-check
+
+                            ><a href="{{ item.url }}" class="da-bundle-image">
+                              {%- if item.featured_image -%}
+                                {{-
+                                  item.featured_image
+                                  | image_url: width: 180
+                                  | image_tag: loading: 'lazy', alt: item.title
+                                -}}
+                              {%- endif -%}
+                            </a>
+                            <div class="da-bundle-info">
+                              <a href="{{ item.url }}">{{ item.title | escape }}</a>
+                              <div>
+                                <strong data-bundle-price>{{ bv.price | money }}</strong
+                                ><s
+                                  data-bundle-compare
+                                  {% unless bv.compare_at_price > bv.price %}
+                                    hidden
+                                  {% endunless %}
+                                >
+                                  {{- bv.compare_at_price | money -}}</s
+                                ><select data-bundle-variant aria-label="Variant for {{ item.title | escape }}">
+                                  {% for variant in item.variants -%}
+                                    {%- if variant.available %}
+                                      <option
+                                        value="{{ variant.id }}"
+                                        data-price="{{ variant.price }}"
+                                        data-compare="{{ variant.compare_at_price | default: 0 }}"
+                                        {% if variant.id == bv.id %}
+                                          selected
+                                        {% endif %}
+                                      >
+                                        {{ variant.title | escape }}
+                                      </option>
+                                    {% endif -%}
+                                  {%- endfor %}
+                                </select>
+                              </div>
+                            </div>
+                          </div>
+                        {% endif -%}
+                      {%- endfor %}
+                    </div>
+                    <div class="da-bundle-total">
+                      <span data-bundle-count>0 selected</span>
+                      <div><s data-bundle-total-compare hidden></s> <strong data-bundle-total></strong></div>
+                    </div>
+                    <button type="button" class="da-bundle-add" data-bundle-add>ADD TO CART</button>
+                    <div class="da-bundle-saving" data-bundle-saving hidden></div>
+                    <p class="da-error" data-bundle-error role="alert" hidden></p>
+                  </div>
+                {% endif %}
+              {% when 'trust' %}
+                <div {{ block.shopify_attributes }}>
+                  <span class="da-trust-icon">
+                    {%- if block.settings.icon_image != blank -%}
+                      {{- block.settings.icon_image | image_url: width: 100 | image_tag: loading: 'lazy', alt: '' -}}
+                    {%- else -%}
+                      {%- case block.settings.icon -%}
+                        {%- when 'shipping' %}
+                          <svg viewBox="0 0 24 24">
+                            <path d="M2 5h13v13H2zM15 9h4l3 4v5h-7M5 18a2 2 0 1 0 4 0m8 0a2 2 0 1 0 4 0"/>
+                          </svg>
+                        {% when 'shield' %}
+                          <svg viewBox="0 0 24 24">
+                            <path d="m12 2 9 4v6c0 5-5 8-9 10-4-2-9-5-9-10V6zM8 12l3 3 5-6"/>
+                          </svg>
+                        {% when 'return' %}
+                          <svg viewBox="0 0 24 24">
+                            <path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/>
+                          </svg>
+                        {% when 'gift' %}
+                          <svg viewBox="0 0 24 24">
+                            <path d="M3 9h18v4H3zM5 13v9h14v-9M12 9v13M12 9C2 9 5 0 10 5l2 4c10 0 7-9 2-4z"/>
+                          </svg>
+                        {% else %}
+                          <svg viewBox="0 0 24 24">
+                            <path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>
+                          </svg>
+                      {% endcase -%}
+                    {%- endif -%}
+                    ></span
+                  ><span>{{ block.settings.text | escape }}</span>
+                </div>
+              {% when 'note' %}
+                {% if block.settings.note != blank %}
+                  <p class="da-note" {{ block.shopify_attributes }}>{{ block.settings.note | escape }}</p>
+                {% endif %}
+              {% when 'description' %}
+                <div class="da-intro" {{ block.shopify_attributes }}>
+                  <h2>{{ block.settings.description_heading | default: p.title | escape }}</h2>
+                  <div class="da-rich">{{ p.description }}</div>
+                </div>
+              {% when 'accordion' %}
+                {%- liquid
+                  assign mf = p.metafields.custom[block.settings.metafield_key]
+                -%}
+                {%- if mf != blank or block.settings.content != blank or block.settings.use_description %}
+                  <details
+                    {{ block.shopify_attributes }}
+                    {% if block.settings.open_default %}
+                      open
+                    {% endif %}
+                  >
+                    <summary>
+                      {{ block.settings.heading | escape -}}
+                      <span aria-hidden="true"></span>
+                    </summary>
+                    <div class="da-rich">
+                      {% if mf != blank -%}
+                        {{- mf | metafield_tag -}}
+                      {%- elsif block.settings.use_description -%}
+                        {{- p.description -}}
+                      {%- else -%}
+                        {{- block.settings.content -}}
+                      {%- endif %}
+                    </div>
+                  </details>
+                {% endif -%}
+              {% when '@app' %}
+                {% render block %}
+            {% endcase %}
+          {% endfor %}
+          {% if active_group != blank %}</div>{% endif %}
         {% else %}
-          <div class="da-media-tile">{{ 'product-1' | placeholder_svg_tag }}</div>
-        {% endfor %}
+          {% if section.settings.show_reviews %}
+            {% if p.metafields.reviews.rating.value != blank %}
+              <a class="da-reviews" href="{{ section.settings.reviews_anchor | default: '#judgeme_product_reviews' }}"
+                ><span
+                  class="da-stars"
+                  style="--rating-fill:{{ p.metafields.reviews.rating.value.rating | times: 20 }}%"
+                  aria-label="Rating {{ p.metafields.reviews.rating.value.rating }} out of 5"
+                  >★★★★★</span
+                ><span>
+                  {{- p.metafields.reviews.rating.value.rating | round: 1 }} ·
+                  {{ p.metafields.reviews.rating_count.value | default: 0 }} REVIEWS</span
+                ></a
+              >
+            {% elsif p.metafields.judgeme.badge != blank %}
+              <div class="da-review-app">{{ p.metafields.judgeme.badge }}</div>
+            {% endif %}
+          {% endif %}
+          {% for block in section.blocks -%}
+            {%- if block.type == '@app' %}{% render block %}{% endif -%}
+          {%- endfor %}
+          <h1 class="da-title">{{ p.title | escape }}</h1>
+          <div class="da-price" aria-live="polite">
+            <strong data-price>{{ v.price | money }}</strong
+            ><s
+              data-compare
+              {% unless price_saving > 0 %}
+                hidden
+              {% endunless %}
+            >
+              {{- v.compare_at_price | money -}}</s
+            ><span
+              data-save
+              {% unless price_saving > 0 %}
+                hidden
+              {% endunless %}
+              >SAVE {{ price_saving | money -}}</span
+            ><span
+              data-percent
+              {% unless price_saving > 0 %}
+                hidden
+              {% endunless %}
+            >
+              {%- if price_saving > 0 -%}
+                {{- price_saving | times: 100.0 | divided_by: v.compare_at_price | round }}% OFF
+              {%- endif -%}
+            </span>
+          </div>
+          {% if section.settings.show_offer %}
+            <div class="da-offer" data-offer>
+              <div class="da-offer-copy">
+                <div class="da-offer-head">
+                  <span>{{ section.settings.offer_label | escape }}</span
+                  ><strong>{{ section.settings.offer_title | escape }}</strong>
+                </div>
+                <div>{{ section.settings.offer_subtitle | escape }}</div>
+                <div class="da-countdown" data-countdown data-end="{{ section.settings.offer_end | escape }}" hidden>
+                  Ends in <b data-days>00</b>d <b data-hours>00</b>h <b data-minutes>00</b>m <b data-seconds>00</b>s
+                </div>
+              </div>
+              <button type="button" data-open="offer">Details <span aria-hidden="true">ⓘ</span></button>
+            </div>
+          {% endif %}
+          {% if section.settings.show_favorites and favs != blank %}
+            <div class="da-favorites">
+              <div class="da-fav-head">
+                <h2>{{ section.settings.favorites_title | escape }}</h2>
+                <a href="{{ section.settings.favorite_collection.url | default: fav_collection.url | default: routes.all_products_collection_url }}">
+                  {{- section.settings.favorites_link | escape }}
+                  <span>⌄</span></a
+                >
+              </div>
+              <div class="da-fav-wrap">
+                <div class="da-fav-track" data-fav-track>
+                  {% assign shown = 0 -%}
+                  {%- for item in favs -%}
+                    {%- if item.id != p.id -%}
+                      {%- assign shown = shown | plus: 1 -%}
+                      {%- if shown > section.settings.favorites_limit %}{% break %}{% endif %}
+                      <a class="da-fav-card" href="{{ item.url }}">
+                        <div class="da-fav-image">
+                          {% if item.featured_image -%}
+                            {{-
+                              item.featured_image
+                              | image_url: width: 320
+                              | image_tag: loading: 'lazy', widths: '160,240,320', sizes: '110px', alt: item.title
+                            -}}
+                          {%- endif -%}
+                          {%- assign fv = item.selected_or_first_available_variant -%}
+                          {%- if fv.compare_at_price > fv.price -%}
+                            <span class="da-sale">
+                              {{-
+                                fv.compare_at_price
+                                | minus: fv.price
+                                | times: 100.0
+                                | divided_by: fv.compare_at_price
+                                | round
+                              -}}
+                              % OFF</span
+                            >
+                          {%- endif %}
+                        </div>
+                        <div class="da-fav-copy">
+                          <span class="da-fav-name">{{ item.title | escape }}</span
+                          ><strong>{{ fv.price | money }}</strong>
+                          {%- if fv.compare_at_price > fv.price -%}
+                            <s>{{ fv.compare_at_price | money }}</s>
+                          {%- endif %}
+                        </div>
+                      </a>
+                    {% endif -%}
+                  {%- endfor %}
+                </div>
+                <button class="da-fav-next" type="button" data-fav-next aria-label="Next products">›</button>
+              </div>
+              <div class="da-fav-nav">
+                <button type="button" data-fav-prev aria-label="Previous products">‹</button>
+                <div class="da-progress"><span data-fav-progress></span></div>
+                <button type="button" data-fav-next aria-label="Next products">›</button>
+              </div>
+            </div>
+          {% endif %}
+          {% form 'product', p, id: form_id, class: 'da-form' %}
+            <select name="id" data-variant-select class="da-native-select" aria-label="Product variant">
+              {% for variant in p.variants %}
+                <option
+                  value="{{ variant.id }}"
+                  {% if variant.id == v.id %}
+                    selected
+                  {% endif %}
+                >
+                  {{ variant.title | escape }}
+                </option>
+              {% endfor %}
+            </select>
+            {% unless p.has_only_default_variant %}
+              {% for opt in p.options_with_values %}
+                <fieldset class="da-option" data-option-index="{{ forloop.index0 }}">
+                  <legend>
+                    {{ opt.name | escape -}}
+                    {%- assign lower_name = opt.name | downcase -%}
+                    {%- if lower_name contains 'size' and section.settings.show_size_guide -%}
+                      <button type="button" data-open="size">View Size Guide</button>
+                    {%- endif %}
+                  </legend>
+                  <div class="da-option-values">
+                    {% for value in opt.values -%}
+                      {%- assign option_value = value.name | default: value -%}
+                      {%- assign option_id = section.id
+                        | append: '-'
+                        | append: opt.position
+                        | append: '-'
+                        | append: forloop.index
+                      -%}
+                      <label for="{{ option_id }}"
+                        ><input
+                          id="{{ option_id }}"
+                          type="radio"
+                          name="da-option-{{ section.id }}-{{ opt.position }}"
+                          value="{{ option_value | escape }}"
+                          {% if value.selected or opt.selected_value == option_value %}
+                            checked
+                          {% endif %}
+
+                        ><span>{{ option_value | escape }}</span></label
+                      >
+                    {%- endfor %}
+                  </div>
+                </fieldset>
+              {% endfor %}
+            {% endunless %}
+            <label class="da-label" for="da-qty-{{ section.id }}">QUANTITY</label>
+            <div class="da-quantity">
+              <button type="button" data-qty-minus aria-label="Decrease quantity">−</button
+              ><input
+                id="da-qty-{{ section.id }}"
+                type="number"
+                min="1"
+                step="1"
+                name="quantity"
+                value="1"
+                inputmode="numeric"
+
+              ><button type="button" data-qty-plus aria-label="Increase quantity">+</button>
+            </div>
+            <button
+              type="submit"
+              class="da-atc"
+              name="add"
+              data-add
+              {% unless v.available %}
+                disabled
+              {% endunless %}
+            >
+              {% if v.available %}ADD TO CART{% else %}SOLD OUT{% endif %}
+            </button>
+            {% if section.settings.show_buy_now %}
+              <div class="da-buy-now">{{ form | payment_button }}</div>
+            {% endif %}
+            <p class="da-error" data-main-error role="alert" hidden></p>
+          {% endform %}
+          {% if section.settings.show_builder %}
+            <div class="da-builder">
+              <span class="da-new">{{ section.settings.builder_badge | escape }}</span>
+              <div class="da-stack">
+                {% if p.featured_image -%}
+                  {{- p.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: p.title -}}
+                {%- endif -%}
+                {%- for item in bundle_products limit: 2 -%}
+                  {%- if item.featured_image -%}
+                    {{- item.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: item.title -}}
+                  {%- endif -%}
+                {%- endfor %}
+              </div>
+              <div>
+                <h2>{{ section.settings.builder_title | escape }}</h2>
+                <p>{{ section.settings.builder_subtitle | escape }}</p>
+                {% if section.settings.builder_link != blank -%}
+                  <a class="da-builder-btn" href="{{ section.settings.builder_link }}">CUSTOMIZE MY SET</a>
+                {%- elsif section.settings.show_bundle -%}
+                  <button type="button" class="da-builder-btn" data-builder-scroll>CUSTOMIZE MY SET</button>
+                {%- else -%}
+                  <a class="da-builder-btn" href="{{ routes.all_products_collection_url }}">EXPLORE PRODUCTS</a>
+                {%- endif %}
+              </div>
+            </div>
+          {% endif %}
+          {% if section.settings.show_bundle and bundle_products != blank %}
+            <div class="da-bundle" data-bundle>
+              <h2>{{ section.settings.bundle_title | escape }}</h2>
+              <div data-bundle-rows>
+                {% assign bundle_count = 0 -%}
+                {%- for item in bundle_products -%}
+                  {%- if item.id != p.id and item.available -%}
+                    {%- assign bundle_count = bundle_count | plus: 1 -%}
+                    {%- if bundle_count > 3 %}{% break %}{% endif -%}
+                    {%- assign bv = item.selected_or_first_available_variant %}
+                    <div class="da-bundle-row" data-bundle-row>
+                      <input type="checkbox" checked aria-label="Include {{ item.title | escape }}" data-bundle-check
+                      ><a href="{{ item.url }}" class="da-bundle-image">
+                        {%- if item.featured_image -%}
+                          {{-
+                            item.featured_image
+                            | image_url: width: 180
+                            | image_tag: loading: 'lazy', alt: item.title
+                          -}}
+                        {%- endif -%}
+                      </a>
+                      <div class="da-bundle-info">
+                        <a href="{{ item.url }}">{{ item.title | escape }}</a>
+                        <div>
+                          <strong data-bundle-price>{{ bv.price | money }}</strong
+                          ><s
+                            data-bundle-compare
+                            {% unless bv.compare_at_price > bv.price %}
+                              hidden
+                            {% endunless %}
+                          >
+                            {{- bv.compare_at_price | money -}}</s
+                          ><select data-bundle-variant aria-label="Variant for {{ item.title | escape }}">
+                            {% for variant in item.variants -%}
+                              {%- if variant.available %}
+                                <option
+                                  value="{{ variant.id }}"
+                                  data-price="{{ variant.price }}"
+                                  data-compare="{{ variant.compare_at_price | default: 0 }}"
+                                  {% if variant.id == bv.id %}
+                                    selected
+                                  {% endif %}
+                                >
+                                  {{ variant.title | escape }}
+                                </option>
+                              {% endif -%}
+                            {%- endfor %}
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                  {% endif -%}
+                {%- endfor %}
+              </div>
+              <div class="da-bundle-total">
+                <span data-bundle-count>0 selected</span>
+                <div><s data-bundle-total-compare hidden></s> <strong data-bundle-total></strong></div>
+              </div>
+              <button type="button" class="da-bundle-add" data-bundle-add>ADD TO CART</button>
+              <div class="da-bundle-saving" data-bundle-saving hidden></div>
+              <p class="da-error" data-bundle-error role="alert" hidden></p>
+            </div>
+          {% endif %}
+          {% assign trust_blocks = section.blocks | where: 'type', 'trust' %}
+          {% if trust_blocks.size > 0 %}
+            <div class="da-trust">
+              {% for block in trust_blocks %}
+                <div {{ block.shopify_attributes }}>
+                  <span class="da-trust-icon">
+                    {%- if block.settings.icon_image != blank -%}
+                      {{- block.settings.icon_image | image_url: width: 100 | image_tag: loading: 'lazy', alt: '' -}}
+                    {%- else -%}
+                      {%- case block.settings.icon -%}
+                        {%- when 'shipping' %}
+                          <svg viewBox="0 0 24 24">
+                            <path d="M2 5h13v13H2zM15 9h4l3 4v5h-7M5 18a2 2 0 1 0 4 0m8 0a2 2 0 1 0 4 0"/>
+                          </svg>
+                        {% when 'shield' %}
+                          <svg viewBox="0 0 24 24">
+                            <path d="m12 2 9 4v6c0 5-5 8-9 10-4-2-9-5-9-10V6zM8 12l3 3 5-6"/>
+                          </svg>
+                        {% when 'return' %}
+                          <svg viewBox="0 0 24 24">
+                            <path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/>
+                          </svg>
+                        {% when 'gift' %}
+                          <svg viewBox="0 0 24 24">
+                            <path d="M3 9h18v4H3zM5 13v9h14v-9M12 9v13M12 9C2 9 5 0 10 5l2 4c10 0 7-9 2-4z"/>
+                          </svg>
+                        {% else %}
+                          <svg viewBox="0 0 24 24">
+                            <path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>
+                          </svg>
+                      {% endcase -%}
+                    {%- endif -%}
+                    ></span
+                  ><span>{{ block.settings.text | escape }}</span>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+          {% if section.settings.note != blank %}
+            <p class="da-note">{{ section.settings.note | escape }}</p>
+          {% endif %}
+          {% if section.settings.show_description %}
+            <div class="da-intro">
+              <h2>{{ section.settings.description_heading | default: p.title | escape }}</h2>
+              <div class="da-rich">{{ p.description }}</div>
+            </div>
+          {% endif %}
+          <div class="da-accordions">
+            {% for block in section.blocks -%}
+              {%- if block.type == 'accordion' -%}
+                {%- liquid
+                  assign mf = p.metafields.custom[block.settings.metafield_key]
+                -%}
+                {%- if mf != blank or block.settings.content != blank or block.settings.use_description %}
+                  <details
+                    {{ block.shopify_attributes }}
+                    {% if block.settings.open_default %}
+                      open
+                    {% endif %}
+                  >
+                    <summary>
+                      {{ block.settings.heading | escape -}}
+                      <span aria-hidden="true"></span>
+                    </summary>
+                    <div class="da-rich">
+                      {% if mf != blank -%}
+                        {{- mf | metafield_tag -}}
+                      {%- elsif block.settings.use_description -%}
+                        {{- p.description -}}
+                      {%- else -%}
+                        {{- block.settings.content -}}
+                      {%- endif %}
+                    </div>
+                  </details>
+                {% endif -%}
+              {%- endif -%}
+            {%- endfor %}
+          </div>
+        {% endif %}
       </div>
-      {% if p.media.size > 1 %}<div class="da-dots" aria-label="Gallery pages">{% for media in p.media %}<button type="button" data-dot="{{ forloop.index0 }}" aria-label="Show media {{ forloop.index }}" {% if forloop.first %}aria-current="true"{% endif %}></button>{% endfor %}</div>{% endif %}
     </div>
-    <div class="da-info{% if section.settings.sticky_details %} da-sticky{% endif %}">
-      {% if section.settings.show_reviews %}
-        {% if p.metafields.reviews.rating.value != blank %}
-          <a class="da-reviews" href="{{ section.settings.reviews_anchor | default: '#judgeme_product_reviews' }}"><span class="da-stars" style="--rating-fill:{{ p.metafields.reviews.rating.value.rating | times: 20 }}%" aria-label="Rating {{ p.metafields.reviews.rating.value.rating }} out of 5">★★★★★</span><span>{{ p.metafields.reviews.rating.value.rating | round: 1 }} · {{ p.metafields.reviews.rating_count.value | default: 0 }} REVIEWS</span></a>
-        {% elsif p.metafields.judgeme.badge != blank %}<div class="da-review-app">{{ p.metafields.judgeme.badge }}</div>{% endif %}
-      {% endif %}
-      {% for block in section.blocks %}{% if block.type == '@app' %}{% render block %}{% endif %}{% endfor %}
-      <h1 class="da-title">{{ p.title | escape }}</h1>
-      <div class="da-price" aria-live="polite"><strong data-price>{{ v.price | money }}</strong><s data-compare {% unless price_saving > 0 %}hidden{% endunless %}>{{ v.compare_at_price | money }}</s><span data-save {% unless price_saving > 0 %}hidden{% endunless %}>SAVE {{ price_saving | money }}</span><span data-percent {% unless price_saving > 0 %}hidden{% endunless %}>{% if price_saving > 0 %}{{ price_saving | times: 100.0 | divided_by: v.compare_at_price | round }}% OFF{% endif %}</span></div>
-      {% if section.settings.show_offer %}
-        <div class="da-offer" data-offer>
-          <div class="da-offer-copy"><div class="da-offer-head"><span>{{ section.settings.offer_label | escape }}</span><strong>{{ section.settings.offer_title | escape }}</strong></div><div>{{ section.settings.offer_subtitle | escape }}</div><div class="da-countdown" data-countdown data-end="{{ section.settings.offer_end | escape }}" hidden>Ends in <b data-days>00</b>d <b data-hours>00</b>h <b data-minutes>00</b>m <b data-seconds>00</b>s</div></div>
-          <button type="button" data-open="offer">Details <span aria-hidden="true">ⓘ</span></button>
-        </div>
-      {% endif %}
-      {% if section.settings.show_favorites and favs != blank %}
-        <div class="da-favorites">
-          <div class="da-fav-head"><h2>{{ section.settings.favorites_title | escape }}</h2><a href="{{ section.settings.favorite_collection.url | default: fav_collection.url | default: routes.all_products_collection_url }}">{{ section.settings.favorites_link | escape }} <span>⌄</span></a></div>
-          <div class="da-fav-wrap"><div class="da-fav-track" data-fav-track>
-            {% assign shown = 0 %}{% for item in favs %}{% if item.id != p.id %}{% assign shown = shown | plus: 1 %}{% if shown > section.settings.favorites_limit %}{% break %}{% endif %}
-              <a class="da-fav-card" href="{{ item.url }}"><div class="da-fav-image">{% if item.featured_image %}{{ item.featured_image | image_url: width: 320 | image_tag: loading: 'lazy', widths: '160,240,320', sizes: '110px', alt: item.title }}{% endif %}{% assign fv = item.selected_or_first_available_variant %}{% if fv.compare_at_price > fv.price %}<span class="da-sale">{{ fv.compare_at_price | minus: fv.price | times: 100.0 | divided_by: fv.compare_at_price | round }}% OFF</span>{% endif %}</div><div class="da-fav-copy"><span class="da-fav-name">{{ item.title | escape }}</span><strong>{{ fv.price | money }}</strong>{% if fv.compare_at_price > fv.price %}<s>{{ fv.compare_at_price | money }}</s>{% endif %}</div></a>
-            {% endif %}{% endfor %}
-          </div><button class="da-fav-next" type="button" data-fav-next aria-label="Next products">›</button></div>
-          <div class="da-fav-nav"><button type="button" data-fav-prev aria-label="Previous products">‹</button><div class="da-progress"><span data-fav-progress></span></div><button type="button" data-fav-next aria-label="Next products">›</button></div>
-        </div>
-      {% endif %}
-      {% form 'product', p, id: form_id, class: 'da-form' %}
-        <select name="id" data-variant-select class="da-native-select" aria-label="Product variant">{% for variant in p.variants %}<option value="{{ variant.id }}" {% if variant.id == v.id %}selected{% endif %}>{{ variant.title | escape }}</option>{% endfor %}</select>
-        {% unless p.has_only_default_variant %}
-          {% for opt in p.options_with_values %}<fieldset class="da-option" data-option-index="{{ forloop.index0 }}"><legend>{{ opt.name | escape }}{% assign lower_name = opt.name | downcase %}{% if lower_name contains 'size' and section.settings.show_size_guide %}<button type="button" data-open="size">View Size Guide</button>{% endif %}</legend><div class="da-option-values">{% for value in opt.values %}{% assign option_value = value.name | default: value %}{% assign option_id = section.id | append: '-' | append: opt.position | append: '-' | append: forloop.index %}<label for="{{ option_id }}"><input id="{{ option_id }}" type="radio" name="da-option-{{ section.id }}-{{ opt.position }}" value="{{ option_value | escape }}" {% if value.selected or opt.selected_value == option_value %}checked{% endif %}><span>{{ option_value | escape }}</span></label>{% endfor %}</div></fieldset>{% endfor %}
-        {% endunless %}
-        <label class="da-label" for="da-qty-{{ section.id }}">QUANTITY</label><div class="da-quantity"><button type="button" data-qty-minus aria-label="Decrease quantity">−</button><input id="da-qty-{{ section.id }}" type="number" min="1" step="1" name="quantity" value="1" inputmode="numeric"><button type="button" data-qty-plus aria-label="Increase quantity">+</button></div>
-        <button type="submit" class="da-atc" name="add" data-add {% unless v.available %}disabled{% endunless %}>{% if v.available %}ADD TO CART{% else %}SOLD OUT{% endif %}</button>
-        {% if section.settings.show_buy_now %}<div class="da-buy-now">{{ form | payment_button }}</div>{% endif %}
-        <p class="da-error" data-main-error role="alert" hidden></p>
-      {% endform %}
-      {% if section.settings.show_builder %}<div class="da-builder"><span class="da-new">{{ section.settings.builder_badge | escape }}</span><div class="da-stack">{% if p.featured_image %}{{ p.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: p.title }}{% endif %}{% for item in bundle_products limit: 2 %}{% if item.featured_image %}{{ item.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: item.title }}{% endif %}{% endfor %}</div><div><h2>{{ section.settings.builder_title | escape }}</h2><p>{{ section.settings.builder_subtitle | escape }}</p>{% if section.settings.builder_link != blank %}<a class="da-builder-btn" href="{{ section.settings.builder_link }}">CUSTOMIZE MY SET</a>{% elsif section.settings.show_bundle %}<button type="button" class="da-builder-btn" data-builder-scroll>CUSTOMIZE MY SET</button>{% else %}<a class="da-builder-btn" href="{{ routes.all_products_collection_url }}">EXPLORE PRODUCTS</a>{% endif %}</div></div>{% endif %}
-      {% if section.settings.show_bundle and bundle_products != blank %}
-      <div class="da-bundle" data-bundle><h2>{{ section.settings.bundle_title | escape }}</h2><div data-bundle-rows>
-        {% assign bundle_count = 0 %}{% for item in bundle_products %}{% if item.id != p.id and item.available %}{% assign bundle_count = bundle_count | plus: 1 %}{% if bundle_count > 3 %}{% break %}{% endif %}{% assign bv = item.selected_or_first_available_variant %}
-        <div class="da-bundle-row" data-bundle-row><input type="checkbox" checked aria-label="Include {{ item.title | escape }}" data-bundle-check><a href="{{ item.url }}" class="da-bundle-image">{% if item.featured_image %}{{ item.featured_image | image_url: width: 180 | image_tag: loading: 'lazy', alt: item.title }}{% endif %}</a><div class="da-bundle-info"><a href="{{ item.url }}">{{ item.title | escape }}</a><div><strong data-bundle-price>{{ bv.price | money }}</strong><s data-bundle-compare {% unless bv.compare_at_price > bv.price %}hidden{% endunless %}>{{ bv.compare_at_price | money }}</s><select data-bundle-variant aria-label="Variant for {{ item.title | escape }}">{% for variant in item.variants %}{% if variant.available %}<option value="{{ variant.id }}" data-price="{{ variant.price }}" data-compare="{{ variant.compare_at_price | default: 0 }}" {% if variant.id == bv.id %}selected{% endif %}>{{ variant.title | escape }}</option>{% endif %}{% endfor %}</select></div></div></div>
-        {% endif %}{% endfor %}
-      </div><div class="da-bundle-total"><span data-bundle-count>0 selected</span><div><s data-bundle-total-compare hidden></s> <strong data-bundle-total></strong></div></div><button type="button" class="da-bundle-add" data-bundle-add>ADD TO CART</button><div class="da-bundle-saving" data-bundle-saving hidden></div><p class="da-error" data-bundle-error role="alert" hidden></p></div>
-      {% endif %}
-      {% assign trust_blocks = section.blocks | where: 'type', 'trust' %}
-      {% if trust_blocks.size > 0 %}<div class="da-trust">{% for block in trust_blocks %}<div {{ block.shopify_attributes }}><span class="da-trust-icon">{% if block.settings.icon_image != blank %}{{ block.settings.icon_image | image_url: width: 100 | image_tag: loading: 'lazy', alt: '' }}{% else %}{% case block.settings.icon %}{% when 'shipping' %}<svg viewBox="0 0 24 24"><path d="M2 5h13v13H2zM15 9h4l3 4v5h-7M5 18a2 2 0 1 0 4 0m8 0a2 2 0 1 0 4 0"/></svg>{% when 'shield' %}<svg viewBox="0 0 24 24"><path d="m12 2 9 4v6c0 5-5 8-9 10-4-2-9-5-9-10V6zM8 12l3 3 5-6"/></svg>{% when 'return' %}<svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></svg>{% when 'gift' %}<svg viewBox="0 0 24 24"><path d="M3 9h18v4H3zM5 13v9h14v-9M12 9v13M12 9C2 9 5 0 10 5l2 4c10 0 7-9 2-4z"/></svg>{% else %}<svg viewBox="0 0 24 24"><path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>{% endcase %}{% endif %}</span><span>{{ block.settings.text | escape }}</span></div>{% endfor %}</div>{% endif %}
-      {% if section.settings.note != blank %}<p class="da-note">{{ section.settings.note | escape }}</p>{% endif %}
-      {% if section.settings.show_description %}<div class="da-intro"><h2>{{ section.settings.description_heading | default: p.title | escape }}</h2><div class="da-rich">{{ p.description }}</div></div>{% endif %}
-      <div class="da-accordions">{% for block in section.blocks %}{% if block.type == 'accordion' %}{% liquid
-        assign mf = p.metafields.custom[block.settings.metafield_key]
-      %}{% if mf != blank or block.settings.content != blank or block.settings.use_description %}<details {{ block.shopify_attributes }} {% if block.settings.open_default %}open{% endif %}><summary>{{ block.settings.heading | escape }}<span aria-hidden="true"></span></summary><div class="da-rich">{% if mf != blank %}{{ mf | metafield_tag }}{% elsif block.settings.use_description %}{{ p.description }}{% else %}{{ block.settings.content }}{% endif %}</div></details>{% endif %}{% endif %}{% endfor %}</div>
-    </div>
-  </div>
-  <dialog class="da-dialog" data-dialog="offer"><button type="button" data-close aria-label="Close">×</button><h2>{{ section.settings.offer_title | escape }}</h2><div class="da-rich">{{ section.settings.offer_details }}</div></dialog>
-  <dialog class="da-dialog" data-dialog="size"><button type="button" data-close aria-label="Close">×</button><h2>Size guide</h2>{% if section.settings.size_guide_image != blank %}{{ section.settings.size_guide_image | image_url: width: 1000 | image_tag: loading: 'lazy', alt: 'Size guide' }}{% endif %}<div class="da-rich">{{ section.settings.size_guide_text }}</div></dialog>
-  <dialog class="da-dialog da-zoom-dialog" data-dialog="zoom"><button type="button" data-close aria-label="Close">×</button><img alt="Enlarged product image" data-zoom-image></dialog>
-  <script type="application/json" data-variants>[{% for variant in p.variants %}{"id":{{ variant.id }},"options":{{ variant.options | json }},"available":{{ variant.available | json }},"price":{{ variant.price }},"compare":{{ variant.compare_at_price | default: 0 }},"media":{{ variant.featured_media.id | default: 0 }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
-  <script type="application/json" data-config>{"money":{{ shop.money_format | json }},"currency":{{ cart.currency.iso_code | default: shop.currency | json }},"root":{{ routes.root_url | json }},"cart":{{ routes.cart_url | json }}}</script>
-{% else %}<p style="padding:30px;text-align:center">Select a preview product or add this section to a product template.</p>{% endif %}
+    <dialog class="da-dialog" data-dialog="offer">
+      <button type="button" data-close aria-label="Close">×</button>
+      <h2>{{ offer_settings.offer_title | escape }}</h2>
+      <div class="da-rich">{{ offer_settings.offer_details }}</div>
+    </dialog>
+    <dialog class="da-dialog" data-dialog="size">
+      <button type="button" data-close aria-label="Close">×</button>
+      <h2>Size guide</h2>
+      {% if size_settings.size_guide_image != blank -%}
+        {{- size_settings.size_guide_image | image_url: width: 1000 | image_tag: loading: 'lazy', alt: 'Size guide' -}}
+      {%- endif %}
+      <div class="da-rich">{{ size_settings.size_guide_text }}</div>
+    </dialog>
+    <dialog class="da-dialog da-zoom-dialog" data-dialog="zoom">
+      <button type="button" data-close aria-label="Close">×</button><img alt="Enlarged product image" data-zoom-image>
+    </dialog>
+    <script type="application/json" data-variants>
+      [{% for variant in p.variants %}{"id":{{ variant.id }},"options":{{ variant.options | json }},"available":{{ variant.available | json }},"price":{{ variant.price }},"compare":{{ variant.compare_at_price | default: 0 }},"media":{{ variant.featured_media.id | default: 0 }}}{% unless forloop.last %},{% endunless %}{% endfor %}]
+    </script>
+    <script type="application/json" data-config>
+      {"money":{{ shop.money_format | json }},"currency":{{ cart.currency.iso_code | default: shop.currency | json }},"root":{{ routes.root_url | json }},"cart":{{ routes.cart_url | json }}}
+    </script>
+  {% else %}
+    <p style="padding:30px;text-align:center">Select a preview product or add this section to a product template.</p>
+  {% endif %}
 </section>
 <style>
-#da-pdp-{{ section.id }}{background:var(--da-bg);color:var(--da-text);font-family:inherit;font-size:var(--da-body);line-height:1.45;padding:var(--da-top) var(--da-pad) var(--da-bottom);--da-border:#d4d0d0}
-#da-pdp-{{ section.id }} *,#da-pdp-{{ section.id }} *::before,#da-pdp-{{ section.id }} *::after{box-sizing:border-box}#da-pdp-{{ section.id }} [hidden]{display:none!important}#da-pdp-{{ section.id }} a{color:inherit;text-decoration:none}#da-pdp-{{ section.id }} button,#da-pdp-{{ section.id }} input,#da-pdp-{{ section.id }} select{font:inherit;color:inherit}#da-pdp-{{ section.id }} button{cursor:pointer}#da-pdp-{{ section.id }} button:disabled{cursor:not-allowed;opacity:.55}#da-pdp-{{ section.id }} h1,#da-pdp-{{ section.id }} h2,#da-pdp-{{ section.id }} p{margin:0}#da-pdp-{{ section.id }} button:focus-visible,#da-pdp-{{ section.id }} a:focus-visible,#da-pdp-{{ section.id }} input:focus-visible,#da-pdp-{{ section.id }} select:focus-visible,#da-pdp-{{ section.id }} summary:focus-visible{outline:2px solid var(--da-accent);outline-offset:2px}
-#da-pdp-{{ section.id }} .da-layout{max-width:var(--da-max);margin:auto;display:grid;grid-template-columns:minmax(0,var(--da-left)) minmax(0,1fr);gap:var(--da-gap);align-items:start}#da-pdp-{{ section.id }} .da-gallery{position:relative;min-width:0}#da-pdp-{{ section.id }} .da-media-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--da-tile-gap)}#da-pdp-{{ section.id }} .da-media-tile{aspect-ratio:var(--da-ratio);overflow:hidden;background:#f4f4f4;border-radius:4px;min-width:0}#da-pdp-{{ section.id }} .da-media-tile>*,#da-pdp-{{ section.id }} .da-zoom img{width:100%;height:100%;display:block;object-fit:var(--da-fit)}#da-pdp-{{ section.id }} .da-zoom{padding:0;border:0;background:none;cursor:zoom-in}#da-pdp-{{ section.id }} .da-media-badges{position:absolute;top:10px;left:10px;z-index:2;display:flex;gap:8px;align-items:center;pointer-events:none}#da-pdp-{{ section.id }} .da-sale{display:inline-block;background:var(--da-green);color:white;padding:7px 9px;font-size:10px;font-weight:700;letter-spacing:.35px;line-height:1.2;border-radius:2px}#da-pdp-{{ section.id }} .da-outline-badge{border:1px solid var(--da-accent);border-radius:30px;padding:5px 12px;color:var(--da-accent);background:white;font-size:11px}#da-pdp-{{ section.id }} .da-dots{display:none}
-#da-pdp-{{ section.id }} .da-info{min-width:0}#da-pdp-{{ section.id }} .da-sticky{position:sticky;top:var(--da-sticky)}#da-pdp-{{ section.id }} .da-reviews{display:flex;align-items:center;gap:5px;font-size:10px;line-height:1.4;margin-bottom:4px}#da-pdp-{{ section.id }} .da-reviews>span:last-child{color:var(--da-accent);text-decoration:underline}#da-pdp-{{ section.id }} .da-stars{letter-spacing:1px;font-size:13px;background:linear-gradient(90deg,var(--da-text) var(--rating-fill,100%),#d9d9d9 var(--rating-fill,100%));background-clip:text;-webkit-background-clip:text;color:transparent}#da-pdp-{{ section.id }} .da-title{font-family:inherit;font-size:var(--da-title);font-weight:600;line-height:1.3;letter-spacing:.55px;text-transform:uppercase;margin:0 0 5px}#da-pdp-{{ section.id }} .da-price{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;margin-bottom:9px}#da-pdp-{{ section.id }} .da-price strong,#da-pdp-{{ section.id }} .da-fav-copy strong{color:var(--da-green);font-weight:700}#da-pdp-{{ section.id }} .da-price s{color:#666}#da-pdp-{{ section.id }} .da-price>span{font-size:10px;background:#e5efdc;color:var(--da-green);padding:2px 6px;font-weight:700;text-transform:uppercase}
-#da-pdp-{{ section.id }} .da-offer{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--da-green);color:white;border-radius:4px;padding:10px 12px;margin-bottom:21px;font-size:11px;line-height:1.4}#da-pdp-{{ section.id }} .da-offer-head{display:flex;align-items:center;gap:6px;margin-bottom:3px}#da-pdp-{{ section.id }} .da-offer-head>span{background:#e6efdd;color:var(--da-green);text-transform:uppercase;font-weight:700;padding:2px 6px;font-size:10px}#da-pdp-{{ section.id }} .da-offer-head strong{font-size:15px}#da-pdp-{{ section.id }} .da-offer button{background:none;border:0;color:white;white-space:nowrap;text-decoration:underline;padding:0;font-size:11px}#da-pdp-{{ section.id }} .da-countdown{margin-top:5px;font-size:10px}#da-pdp-{{ section.id }} .da-countdown b{background:#ffffff25;padding:2px 3px;border-radius:2px}
-#da-pdp-{{ section.id }} .da-favorites{margin-bottom:24px}#da-pdp-{{ section.id }} .da-fav-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}#da-pdp-{{ section.id }} .da-fav-head h2,#da-pdp-{{ section.id }} .da-label,#da-pdp-{{ section.id }} .da-option legend{font-family:inherit;text-transform:uppercase;letter-spacing:.65px;font-size:10px;font-weight:600}#da-pdp-{{ section.id }} .da-fav-head a{border:1px solid var(--da-accent);color:var(--da-accent);padding:2px 9px;border-radius:20px;font-size:9px;letter-spacing:.4px;text-transform:uppercase;font-weight:700;white-space:nowrap}#da-pdp-{{ section.id }} .da-fav-wrap{position:relative}#da-pdp-{{ section.id }} .da-fav-track{display:flex;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:8px}#da-pdp-{{ section.id }} .da-fav-track::-webkit-scrollbar{display:none}#da-pdp-{{ section.id }} .da-fav-card{flex:0 0 calc((100% - 24px)/4);min-width:0;scroll-snap-align:start;border:1px solid var(--da-border);border-radius:4px;padding:4px;display:block;overflow:hidden}#da-pdp-{{ section.id }} .da-fav-image{position:relative;aspect-ratio:1;background:#f7f7f7;overflow:hidden}#da-pdp-{{ section.id }} .da-fav-image img{width:100%;height:100%;object-fit:cover;display:block}#da-pdp-{{ section.id }} .da-fav-image .da-sale{position:absolute;top:0;left:0;font-size:8px;padding:4px}#da-pdp-{{ section.id }} .da-fav-copy{padding:5px 1px;line-height:1.25;font-size:10px}#da-pdp-{{ section.id }} .da-fav-name{font-size:10px;font-weight:600;text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em;margin-bottom:4px}#da-pdp-{{ section.id }} .da-fav-copy s{font-size:8px;color:#777;margin-left:3px}#da-pdp-{{ section.id }} .da-fav-next{position:absolute;right:0;top:24%;width:24px;height:24px;border-radius:50%;border:1px solid #ddd;background:white;font-size:18px;line-height:1;padding:0}#da-pdp-{{ section.id }} .da-fav-nav{display:flex;align-items:center;gap:8px;margin-top:5px}#da-pdp-{{ section.id }} .da-fav-nav button{border:0;background:none;padding:0 4px;color:#777;font-size:18px;line-height:1}#da-pdp-{{ section.id }} .da-progress{height:8px;background:#eee;border-radius:20px;flex:1;position:relative}#da-pdp-{{ section.id }} .da-progress span{position:absolute;height:100%;border-radius:20px;background:#bbb;left:0;width:30%}
-#da-pdp-{{ section.id }} .da-form{margin:0}#da-pdp-{{ section.id }} .da-native-select{width:100%;margin:5px 0 12px;padding:8px;background:white;border:1px solid var(--da-border)}#da-pdp-{{ section.id }}.da-ready .da-native-select{display:none}#da-pdp-{{ section.id }} .da-option{border:0;padding:0;margin:0 0 20px;min-width:0}#da-pdp-{{ section.id }} .da-option legend{padding:0;margin:0 0 10px}#da-pdp-{{ section.id }} .da-option legend button{border:0;background:none;color:var(--da-accent);padding:0;margin-left:10px;font-size:10px;text-decoration:underline;text-transform:none;letter-spacing:0}#da-pdp-{{ section.id }} .da-option-values{display:flex;flex-wrap:wrap;gap:7px}#da-pdp-{{ section.id }} .da-option-values label{position:relative;cursor:pointer}#da-pdp-{{ section.id }} .da-option-values input{position:absolute;opacity:0;width:1px;height:1px}#da-pdp-{{ section.id }} .da-option-values span{display:flex;align-items:center;justify-content:center;min-width:33px;min-height:33px;padding:5px 9px;border:1px solid #b9b9b9;border-radius:2px;font-size:12px}#da-pdp-{{ section.id }} .da-option-values input:checked+span{border-color:var(--da-text);box-shadow:inset 0 0 0 1px var(--da-text)}#da-pdp-{{ section.id }} .da-option-values input:focus-visible+span{outline:2px solid var(--da-accent);outline-offset:2px}#da-pdp-{{ section.id }} .da-option-values input[data-unavailable]+span{opacity:.5;text-decoration:line-through}#da-pdp-{{ section.id }} .da-label{display:block;margin-bottom:9px}#da-pdp-{{ section.id }} .da-quantity{display:grid;grid-template-columns:1fr 1fr 1fr;height:43px;border:1px solid #bfbfbf;border-radius:3px;overflow:hidden;margin-bottom:23px}#da-pdp-{{ section.id }} .da-quantity>*{min-width:0;background:transparent;border:0;text-align:center}#da-pdp-{{ section.id }} .da-quantity input{border-left:1px solid #ccc;border-right:1px solid #ccc;width:100%;appearance:textfield;-moz-appearance:textfield}#da-pdp-{{ section.id }} .da-quantity input::-webkit-inner-spin-button,#da-pdp-{{ section.id }} .da-quantity input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}#da-pdp-{{ section.id }} .da-atc{width:100%;height:48px;border:0;border-radius:4px;background:var(--da-accent);color:white;font-weight:700;letter-spacing:1px;font-size:11px}#da-pdp-{{ section.id }} .da-buy-now{margin-top:8px}#da-pdp-{{ section.id }} .da-error{color:#a82222;font-size:12px;margin:5px 0}
-#da-pdp-{{ section.id }} .da-builder{display:flex;align-items:center;gap:12px;position:relative;background:var(--da-soft);border:1px solid color-mix(in srgb,var(--da-accent) 35%,white);border-radius:4px;margin:16px 0 6px;padding:12px}#da-pdp-{{ section.id }} .da-new{position:absolute;top:-8px;left:9px;background:#333;color:white;border-radius:3px;font-size:9px;font-weight:700;padding:2px 6px;text-transform:uppercase}#da-pdp-{{ section.id }} .da-stack{width:105px;flex-shrink:0;display:flex;align-items:center;justify-content:center;isolation:isolate}#da-pdp-{{ section.id }} .da-stack img{width:54%;aspect-ratio:1;object-fit:cover;border-radius:50%;margin-right:-20%;mix-blend-mode:multiply}#da-pdp-{{ section.id }} .da-stack img:last-child{margin-right:0}#da-pdp-{{ section.id }} .da-builder h2{font-size:11px;font-weight:700;letter-spacing:.55px;text-transform:uppercase;color:var(--da-accent)}#da-pdp-{{ section.id }} .da-builder p{font-size:11px;margin:3px 0 6px}#da-pdp-{{ section.id }} .da-builder-btn{display:inline-block;border:1px solid var(--da-accent);background:white;border-radius:2px;color:var(--da-accent);padding:6px 11px;font-size:10px;font-weight:700;letter-spacing:.3px}
-#da-pdp-{{ section.id }} .da-bundle{border:1px solid color-mix(in srgb,var(--da-accent) 32%,white);border-radius:4px;padding:12px;margin-bottom:24px;scroll-margin-top:100px}#da-pdp-{{ section.id }} .da-bundle h2{font:normal 19px/1.3 Georgia,serif;margin-bottom:6px}#da-pdp-{{ section.id }} .da-bundle-row{display:grid;grid-template-columns:18px 54px minmax(0,1fr);gap:10px;align-items:center;border-bottom:1px solid #e5d9d9;padding:10px 0}#da-pdp-{{ section.id }} .da-bundle-row input{width:15px;height:15px;accent-color:var(--da-accent)}#da-pdp-{{ section.id }} .da-bundle-image img{width:54px;height:54px;object-fit:cover;border-radius:50%;display:block}#da-pdp-{{ section.id }} .da-bundle-info>a{font-size:10px;text-transform:uppercase;font-weight:600;letter-spacing:.2px;display:block;margin-bottom:4px}#da-pdp-{{ section.id }} .da-bundle-info>div{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:10px}#da-pdp-{{ section.id }} .da-bundle-info s{color:#888;font-size:9px}#da-pdp-{{ section.id }} .da-bundle-info select{max-width:100%;min-width:48px;font-size:10px;background:white;border:1px solid #ccc;padding:2px}#da-pdp-{{ section.id }} .da-bundle-total{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;margin:10px 0}#da-pdp-{{ section.id }} .da-bundle-total s{color:#888;font-size:10px}#da-pdp-{{ section.id }} .da-bundle-add{width:100%;height:36px;background:white;border:1px solid var(--da-accent);color:var(--da-accent);border-radius:3px;font-size:10px;font-weight:700;letter-spacing:.5px}#da-pdp-{{ section.id }} .da-bundle-saving{background:#e5efdc;color:var(--da-green);text-align:center;border-radius:18px;padding:6px;margin-top:8px;font-size:11px;font-weight:600}
-#da-pdp-{{ section.id }} .da-trust{background:var(--da-soft);border-radius:4px;padding:24px 15px;display:grid;gap:12px}#da-pdp-{{ section.id }} .da-trust>div{display:flex;align-items:center;gap:14px;font-size:10px;font-weight:600;letter-spacing:.4px;text-transform:uppercase}#da-pdp-{{ section.id }} .da-trust-icon{width:30px;height:30px;display:grid;place-items:center;color:var(--da-accent);flex-shrink:0}#da-pdp-{{ section.id }} .da-trust-icon svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}#da-pdp-{{ section.id }} .da-trust-icon img{width:100%;height:100%;object-fit:contain}#da-pdp-{{ section.id }} .da-note{text-align:center;color:#888;font-size:10px;margin:12px 0 20px}#da-pdp-{{ section.id }} .da-intro{margin:26px 0 22px}#da-pdp-{{ section.id }} .da-intro h2{font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:10px}#da-pdp-{{ section.id }} .da-rich{font-size:13px;line-height:1.75;overflow-wrap:anywhere}#da-pdp-{{ section.id }} .da-rich p{margin:0 0 10px}#da-pdp-{{ section.id }} .da-rich img{max-width:100%;height:auto}#da-pdp-{{ section.id }} .da-accordions details{border-top:1px solid #999}#da-pdp-{{ section.id }} .da-accordions details:last-child{border-bottom:1px solid #999}#da-pdp-{{ section.id }} .da-accordions summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;font-size:10px;letter-spacing:.5px;font-weight:700;text-transform:uppercase;padding:14px 0}#da-pdp-{{ section.id }} .da-accordions summary::-webkit-details-marker{display:none}#da-pdp-{{ section.id }} .da-accordions summary span::after{content:'+'}#da-pdp-{{ section.id }} .da-accordions details[open] summary span::after{content:'−'}#da-pdp-{{ section.id }} .da-accordions .da-rich{padding-bottom:12px}
-#da-pdp-{{ section.id }} .da-dialog{width:min(92vw,500px);max-height:90vh;border:0;border-radius:4px;padding:30px;background:var(--da-bg);color:var(--da-text);margin:auto}#da-pdp-{{ section.id }} .da-dialog::backdrop{background:#0008}#da-pdp-{{ section.id }} .da-dialog>button{position:absolute;right:10px;top:8px;font-size:25px;border:0;background:white;border-radius:50%;width:32px;height:32px;line-height:1}#da-pdp-{{ section.id }} .da-dialog h2{font-size:20px;margin-bottom:15px}#da-pdp-{{ section.id }} .da-dialog img{display:block;max-width:100%;height:auto}#da-pdp-{{ section.id }} .da-zoom-dialog{width:min(94vw,1050px);padding:10px}#da-pdp-{{ section.id }} .da-zoom-dialog img{max-height:85vh;width:auto;margin:auto;object-fit:contain}
-@media(max-width:989px) and (min-width:750px){#da-pdp-{{ section.id }} .da-layout{grid-template-columns:minmax(0,55%) minmax(0,1fr);gap:20px}#da-pdp-{{ section.id }} .da-fav-card{flex-basis:calc((100% - 16px)/3)}}
-@media(max-width:749px){#da-pdp-{{ section.id }}{padding-left:var(--da-mobile-pad);padding-right:var(--da-mobile-pad)}#da-pdp-{{ section.id }} .da-layout{display:block}#da-pdp-{{ section.id }} .da-gallery{margin-bottom:18px}#da-pdp-{{ section.id }} .da-media-grid{display:flex;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:4px}#da-pdp-{{ section.id }} .da-media-grid::-webkit-scrollbar{display:none}#da-pdp-{{ section.id }} .da-media-tile{flex:0 0 100%;scroll-snap-align:start}#da-pdp-{{ section.id }} .da-dots{display:flex;justify-content:center;gap:7px;padding:12px 0 0}#da-pdp-{{ section.id }} .da-dots button{width:8px;height:8px;background:#ddd;border:0;border-radius:50%;padding:0}#da-pdp-{{ section.id }} .da-dots button[aria-current=true]{background:var(--da-accent)}#da-pdp-{{ section.id }} .da-sticky{position:static}#da-pdp-{{ section.id }} .da-title{font-size:clamp(17px,var(--da-title),23px)}#da-pdp-{{ section.id }} .da-fav-card{flex-basis:calc((100% - 24px)/4)}#da-pdp-{{ section.id }} .da-atc{height:48px}#da-pdp-{{ section.id }} .da-trust{padding:18px 14px}#da-pdp-{{ section.id }} .da-option legend,#da-pdp-{{ section.id }} .da-label{font-size:11px}}
+  #da-pdp-{{ section.id }}{background:var(--da-bg);color:var(--da-text);font-family:inherit;font-size:var(--da-body);line-height:1.45;padding:var(--da-top) var(--da-pad) var(--da-bottom);--da-border:#d4d0d0}
+  #da-pdp-{{ section.id }} *,#da-pdp-{{ section.id }} *::before,#da-pdp-{{ section.id }} *::after{box-sizing:border-box}#da-pdp-{{ section.id }} [hidden]{display:none!important}#da-pdp-{{ section.id }} a{color:inherit;text-decoration:none}#da-pdp-{{ section.id }} button,#da-pdp-{{ section.id }} input,#da-pdp-{{ section.id }} select{font:inherit;color:inherit}#da-pdp-{{ section.id }} button{cursor:pointer}#da-pdp-{{ section.id }} button:disabled{cursor:not-allowed;opacity:.55}#da-pdp-{{ section.id }} h1,#da-pdp-{{ section.id }} h2,#da-pdp-{{ section.id }} p{margin:0}#da-pdp-{{ section.id }} button:focus-visible,#da-pdp-{{ section.id }} a:focus-visible,#da-pdp-{{ section.id }} input:focus-visible,#da-pdp-{{ section.id }} select:focus-visible,#da-pdp-{{ section.id }} summary:focus-visible{outline:2px solid var(--da-accent);outline-offset:2px}
+  #da-pdp-{{ section.id }} .da-layout{max-width:var(--da-max);margin:auto;display:grid;grid-template-columns:minmax(0,var(--da-left)) minmax(0,1fr);gap:var(--da-gap);align-items:start}#da-pdp-{{ section.id }} .da-gallery{position:relative;min-width:0}#da-pdp-{{ section.id }} .da-media-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--da-tile-gap)}#da-pdp-{{ section.id }} .da-media-tile{aspect-ratio:var(--da-ratio);overflow:hidden;background:#f4f4f4;border-radius:4px;min-width:0}#da-pdp-{{ section.id }} .da-media-tile>*,#da-pdp-{{ section.id }} .da-zoom img{width:100%;height:100%;display:block;object-fit:var(--da-fit)}#da-pdp-{{ section.id }} .da-zoom{padding:0;border:0;background:none;cursor:zoom-in}#da-pdp-{{ section.id }} .da-media-badges{position:absolute;top:10px;left:10px;z-index:2;display:flex;gap:8px;align-items:center;pointer-events:none}#da-pdp-{{ section.id }} .da-sale{display:inline-block;background:var(--da-green);color:white;padding:7px 9px;font-size:10px;font-weight:700;letter-spacing:.35px;line-height:1.2;border-radius:2px}#da-pdp-{{ section.id }} .da-outline-badge{border:1px solid var(--da-accent);border-radius:30px;padding:5px 12px;color:var(--da-accent);background:white;font-size:11px}#da-pdp-{{ section.id }} .da-dots{display:none}
+  #da-pdp-{{ section.id }} .da-info{min-width:0}#da-pdp-{{ section.id }} .da-sticky{position:sticky;top:var(--da-sticky)}#da-pdp-{{ section.id }} .da-reviews{display:flex;align-items:center;gap:5px;font-size:10px;line-height:1.4;margin-bottom:4px}#da-pdp-{{ section.id }} .da-reviews>span:last-child{color:var(--da-accent);text-decoration:underline}#da-pdp-{{ section.id }} .da-stars{letter-spacing:1px;font-size:13px;background:linear-gradient(90deg,var(--da-text) var(--rating-fill,100%),#d9d9d9 var(--rating-fill,100%));background-clip:text;-webkit-background-clip:text;color:transparent}#da-pdp-{{ section.id }} .da-title{font-family:inherit;font-size:var(--da-title);font-weight:600;line-height:1.3;letter-spacing:.55px;text-transform:uppercase;margin:0 0 5px}#da-pdp-{{ section.id }} .da-price{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;margin-bottom:9px}#da-pdp-{{ section.id }} .da-price strong,#da-pdp-{{ section.id }} .da-fav-copy strong{color:var(--da-green);font-weight:700}#da-pdp-{{ section.id }} .da-price s{color:#666}#da-pdp-{{ section.id }} .da-price>span{font-size:10px;background:#e5efdc;color:var(--da-green);padding:2px 6px;font-weight:700;text-transform:uppercase}
+  #da-pdp-{{ section.id }} .da-offer{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--da-green);color:white;border-radius:4px;padding:10px 12px;margin-bottom:21px;font-size:11px;line-height:1.4}#da-pdp-{{ section.id }} .da-offer-head{display:flex;align-items:center;gap:6px;margin-bottom:3px}#da-pdp-{{ section.id }} .da-offer-head>span{background:#e6efdd;color:var(--da-green);text-transform:uppercase;font-weight:700;padding:2px 6px;font-size:10px}#da-pdp-{{ section.id }} .da-offer-head strong{font-size:15px}#da-pdp-{{ section.id }} .da-offer button{background:none;border:0;color:white;white-space:nowrap;text-decoration:underline;padding:0;font-size:11px}#da-pdp-{{ section.id }} .da-countdown{margin-top:5px;font-size:10px}#da-pdp-{{ section.id }} .da-countdown b{background:#ffffff25;padding:2px 3px;border-radius:2px}
+  #da-pdp-{{ section.id }} .da-favorites{margin-bottom:24px}#da-pdp-{{ section.id }} .da-fav-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}#da-pdp-{{ section.id }} .da-fav-head h2,#da-pdp-{{ section.id }} .da-label,#da-pdp-{{ section.id }} .da-option legend{font-family:inherit;text-transform:uppercase;letter-spacing:.65px;font-size:10px;font-weight:600}#da-pdp-{{ section.id }} .da-fav-head a{border:1px solid var(--da-accent);color:var(--da-accent);padding:2px 9px;border-radius:20px;font-size:9px;letter-spacing:.4px;text-transform:uppercase;font-weight:700;white-space:nowrap}#da-pdp-{{ section.id }} .da-fav-wrap{position:relative}#da-pdp-{{ section.id }} .da-fav-track{display:flex;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:8px}#da-pdp-{{ section.id }} .da-fav-track::-webkit-scrollbar{display:none}#da-pdp-{{ section.id }} .da-fav-card{flex:0 0 calc((100% - 24px)/4);min-width:0;scroll-snap-align:start;border:1px solid var(--da-border);border-radius:4px;padding:4px;display:block;overflow:hidden}#da-pdp-{{ section.id }} .da-fav-image{position:relative;aspect-ratio:1;background:#f7f7f7;overflow:hidden}#da-pdp-{{ section.id }} .da-fav-image img{width:100%;height:100%;object-fit:cover;display:block}#da-pdp-{{ section.id }} .da-fav-image .da-sale{position:absolute;top:0;left:0;font-size:8px;padding:4px}#da-pdp-{{ section.id }} .da-fav-copy{padding:5px 1px;line-height:1.25;font-size:10px}#da-pdp-{{ section.id }} .da-fav-name{font-size:10px;font-weight:600;text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em;margin-bottom:4px}#da-pdp-{{ section.id }} .da-fav-copy s{font-size:8px;color:#777;margin-left:3px}#da-pdp-{{ section.id }} .da-fav-next{position:absolute;right:0;top:24%;width:24px;height:24px;border-radius:50%;border:1px solid #ddd;background:white;font-size:18px;line-height:1;padding:0}#da-pdp-{{ section.id }} .da-fav-nav{display:flex;align-items:center;gap:8px;margin-top:5px}#da-pdp-{{ section.id }} .da-fav-nav button{border:0;background:none;padding:0 4px;color:#777;font-size:18px;line-height:1}#da-pdp-{{ section.id }} .da-progress{height:8px;background:#eee;border-radius:20px;flex:1;position:relative}#da-pdp-{{ section.id }} .da-progress span{position:absolute;height:100%;border-radius:20px;background:#bbb;left:0;width:30%}
+  #da-pdp-{{ section.id }} .da-form{margin:0}#da-pdp-{{ section.id }} .da-native-select{width:100%;margin:5px 0 12px;padding:8px;background:white;border:1px solid var(--da-border)}#da-pdp-{{ section.id }}.da-ready .da-native-select{display:none}#da-pdp-{{ section.id }} .da-option{border:0;padding:0;margin:0 0 20px;min-width:0}#da-pdp-{{ section.id }} .da-option legend{padding:0;margin:0 0 10px}#da-pdp-{{ section.id }} .da-option legend button{border:0;background:none;color:var(--da-accent);padding:0;margin-left:10px;font-size:10px;text-decoration:underline;text-transform:none;letter-spacing:0}#da-pdp-{{ section.id }} .da-option-values{display:flex;flex-wrap:wrap;gap:7px}#da-pdp-{{ section.id }} .da-option-values label{position:relative;cursor:pointer}#da-pdp-{{ section.id }} .da-option-values input{position:absolute;opacity:0;width:1px;height:1px}#da-pdp-{{ section.id }} .da-option-values span{display:flex;align-items:center;justify-content:center;min-width:33px;min-height:33px;padding:5px 9px;border:1px solid #b9b9b9;border-radius:2px;font-size:12px}#da-pdp-{{ section.id }} .da-option-values input:checked+span{border-color:var(--da-text);box-shadow:inset 0 0 0 1px var(--da-text)}#da-pdp-{{ section.id }} .da-option-values input:focus-visible+span{outline:2px solid var(--da-accent);outline-offset:2px}#da-pdp-{{ section.id }} .da-option-values input[data-unavailable]+span{opacity:.5;text-decoration:line-through}#da-pdp-{{ section.id }} .da-label{display:block;margin-bottom:9px}#da-pdp-{{ section.id }} .da-quantity{display:grid;grid-template-columns:1fr 1fr 1fr;height:43px;border:1px solid #bfbfbf;border-radius:3px;overflow:hidden;margin-bottom:23px}#da-pdp-{{ section.id }} .da-quantity>*{min-width:0;background:transparent;border:0;text-align:center}#da-pdp-{{ section.id }} .da-quantity input{border-left:1px solid #ccc;border-right:1px solid #ccc;width:100%;appearance:textfield;-moz-appearance:textfield}#da-pdp-{{ section.id }} .da-quantity input::-webkit-inner-spin-button,#da-pdp-{{ section.id }} .da-quantity input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}#da-pdp-{{ section.id }} .da-atc{width:100%;height:48px;border:0;border-radius:4px;background:var(--da-accent);color:white;font-weight:700;letter-spacing:1px;font-size:11px}#da-pdp-{{ section.id }} .da-buy-now{margin-top:8px}#da-pdp-{{ section.id }} .da-error{color:#a82222;font-size:12px;margin:5px 0}
+  #da-pdp-{{ section.id }} .da-builder{display:flex;align-items:center;gap:12px;position:relative;background:var(--da-soft);border:1px solid color-mix(in srgb,var(--da-accent) 35%,white);border-radius:4px;margin:16px 0 6px;padding:12px}#da-pdp-{{ section.id }} .da-new{position:absolute;top:-8px;left:9px;background:#333;color:white;border-radius:3px;font-size:9px;font-weight:700;padding:2px 6px;text-transform:uppercase}#da-pdp-{{ section.id }} .da-stack{width:105px;flex-shrink:0;display:flex;align-items:center;justify-content:center;isolation:isolate}#da-pdp-{{ section.id }} .da-stack img{width:54%;aspect-ratio:1;object-fit:cover;border-radius:50%;margin-right:-20%;mix-blend-mode:multiply}#da-pdp-{{ section.id }} .da-stack img:last-child{margin-right:0}#da-pdp-{{ section.id }} .da-builder h2{font-size:11px;font-weight:700;letter-spacing:.55px;text-transform:uppercase;color:var(--da-accent)}#da-pdp-{{ section.id }} .da-builder p{font-size:11px;margin:3px 0 6px}#da-pdp-{{ section.id }} .da-builder-btn{display:inline-block;border:1px solid var(--da-accent);background:white;border-radius:2px;color:var(--da-accent);padding:6px 11px;font-size:10px;font-weight:700;letter-spacing:.3px}
+  #da-pdp-{{ section.id }} .da-bundle{border:1px solid color-mix(in srgb,var(--da-accent) 32%,white);border-radius:4px;padding:12px;margin-bottom:24px;scroll-margin-top:100px}#da-pdp-{{ section.id }} .da-bundle h2{font:normal 19px/1.3 Georgia,serif;margin-bottom:6px}#da-pdp-{{ section.id }} .da-bundle-row{display:grid;grid-template-columns:18px 54px minmax(0,1fr);gap:10px;align-items:center;border-bottom:1px solid #e5d9d9;padding:10px 0}#da-pdp-{{ section.id }} .da-bundle-row input{width:15px;height:15px;accent-color:var(--da-accent)}#da-pdp-{{ section.id }} .da-bundle-image img{width:54px;height:54px;object-fit:cover;border-radius:50%;display:block}#da-pdp-{{ section.id }} .da-bundle-info>a{font-size:10px;text-transform:uppercase;font-weight:600;letter-spacing:.2px;display:block;margin-bottom:4px}#da-pdp-{{ section.id }} .da-bundle-info>div{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:10px}#da-pdp-{{ section.id }} .da-bundle-info s{color:#888;font-size:9px}#da-pdp-{{ section.id }} .da-bundle-info select{max-width:100%;min-width:48px;font-size:10px;background:white;border:1px solid #ccc;padding:2px}#da-pdp-{{ section.id }} .da-bundle-total{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;margin:10px 0}#da-pdp-{{ section.id }} .da-bundle-total s{color:#888;font-size:10px}#da-pdp-{{ section.id }} .da-bundle-add{width:100%;height:36px;background:white;border:1px solid var(--da-accent);color:var(--da-accent);border-radius:3px;font-size:10px;font-weight:700;letter-spacing:.5px}#da-pdp-{{ section.id }} .da-bundle-saving{background:#e5efdc;color:var(--da-green);text-align:center;border-radius:18px;padding:6px;margin-top:8px;font-size:11px;font-weight:600}
+  #da-pdp-{{ section.id }} .da-trust{background:var(--da-soft);border-radius:4px;padding:24px 15px;display:grid;gap:12px}#da-pdp-{{ section.id }} .da-trust>div{display:flex;align-items:center;gap:14px;font-size:10px;font-weight:600;letter-spacing:.4px;text-transform:uppercase}#da-pdp-{{ section.id }} .da-trust-icon{width:30px;height:30px;display:grid;place-items:center;color:var(--da-accent);flex-shrink:0}#da-pdp-{{ section.id }} .da-trust-icon svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}#da-pdp-{{ section.id }} .da-trust-icon img{width:100%;height:100%;object-fit:contain}#da-pdp-{{ section.id }} .da-note{text-align:center;color:#888;font-size:10px;margin:12px 0 20px}#da-pdp-{{ section.id }} .da-intro{margin:26px 0 22px}#da-pdp-{{ section.id }} .da-intro h2{font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:10px}#da-pdp-{{ section.id }} .da-rich{font-size:13px;line-height:1.75;overflow-wrap:anywhere}#da-pdp-{{ section.id }} .da-rich p{margin:0 0 10px}#da-pdp-{{ section.id }} .da-rich img{max-width:100%;height:auto}#da-pdp-{{ section.id }} .da-accordions details{border-top:1px solid #999}#da-pdp-{{ section.id }} .da-accordions details:last-child{border-bottom:1px solid #999}#da-pdp-{{ section.id }} .da-accordions summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;font-size:10px;letter-spacing:.5px;font-weight:700;text-transform:uppercase;padding:14px 0}#da-pdp-{{ section.id }} .da-accordions summary::-webkit-details-marker{display:none}#da-pdp-{{ section.id }} .da-accordions summary span::after{content:'+'}#da-pdp-{{ section.id }} .da-accordions details[open] summary span::after{content:'−'}#da-pdp-{{ section.id }} .da-accordions .da-rich{padding-bottom:12px}
+  #da-pdp-{{ section.id }} .da-dialog{width:min(92vw,500px);max-height:90vh;border:0;border-radius:4px;padding:30px;background:var(--da-bg);color:var(--da-text);margin:auto}#da-pdp-{{ section.id }} .da-dialog::backdrop{background:#0008}#da-pdp-{{ section.id }} .da-dialog>button{position:absolute;right:10px;top:8px;font-size:25px;border:0;background:white;border-radius:50%;width:32px;height:32px;line-height:1}#da-pdp-{{ section.id }} .da-dialog h2{font-size:20px;margin-bottom:15px}#da-pdp-{{ section.id }} .da-dialog img{display:block;max-width:100%;height:auto}#da-pdp-{{ section.id }} .da-zoom-dialog{width:min(94vw,1050px);padding:10px}#da-pdp-{{ section.id }} .da-zoom-dialog img{max-height:85vh;width:auto;margin:auto;object-fit:contain}
+  @media(max-width:989px) and (min-width:750px){#da-pdp-{{ section.id }} .da-layout{grid-template-columns:minmax(0,55%) minmax(0,1fr);gap:20px}#da-pdp-{{ section.id }} .da-fav-card{flex-basis:calc((100% - 16px)/3)}}
+  @media(max-width:749px){#da-pdp-{{ section.id }}{padding-left:var(--da-mobile-pad);padding-right:var(--da-mobile-pad)}#da-pdp-{{ section.id }} .da-layout{display:block}#da-pdp-{{ section.id }} .da-gallery{margin-bottom:18px}#da-pdp-{{ section.id }} .da-media-grid{display:flex;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:4px}#da-pdp-{{ section.id }} .da-media-grid::-webkit-scrollbar{display:none}#da-pdp-{{ section.id }} .da-media-tile{flex:0 0 100%;scroll-snap-align:start}#da-pdp-{{ section.id }} .da-dots{display:flex;justify-content:center;gap:7px;padding:12px 0 0}#da-pdp-{{ section.id }} .da-dots button{width:8px;height:8px;background:#ddd;border:0;border-radius:50%;padding:0}#da-pdp-{{ section.id }} .da-dots button[aria-current=true]{background:var(--da-accent)}#da-pdp-{{ section.id }} .da-sticky{position:static}#da-pdp-{{ section.id }} .da-title{font-size:clamp(17px,var(--da-title),23px)}#da-pdp-{{ section.id }} .da-fav-card{flex-basis:calc((100% - 24px)/4)}#da-pdp-{{ section.id }} .da-atc{height:48px}#da-pdp-{{ section.id }} .da-trust{padding:18px 14px}#da-pdp-{{ section.id }} .da-option legend,#da-pdp-{{ section.id }} .da-label{font-size:11px}}
 </style>
 <script>
-(()=>{const root=document.getElementById('da-pdp-{{ section.id }}');if(!root||root.dataset.init||!root.querySelector('[data-variants]'))return;root.dataset.init='true';const $=(s,el=root)=>el.querySelector(s),$$=(s,el=root)=>Array.from(el.querySelectorAll(s));const variants=JSON.parse($('[data-variants]').textContent),cfg=JSON.parse($('[data-config]').textContent);const form=$('.da-form'),native=$('[data-variant-select]'),add=$('[data-add]');const base=cfg.root.endsWith('/')?cfg.root:cfg.root+'/';const money=n=>{let amount=(Number(n)||0)/100;try{return new Intl.NumberFormat(document.documentElement.lang||'en-IN',{style:'currency',currency:cfg.currency,minimumFractionDigits:2,maximumFractionDigits:2}).format(amount)}catch(e){return amount.toFixed(2)}};const show=(el,visible)=>{if(el)el.hidden=!visible};const set=(s,value)=>{const el=$(s);if(el)el.textContent=value};const fields=$$('[data-option-index]');const gallery=$('[data-media-grid]');let current=variants.find(x=>String(x.id)===native.value)||variants[0];
-function updateVariant(changeURL=false){const options=fields.map(f=>$('input:checked',f)?.value);const match=fields.length?variants.find(v=>v.options.every((x,i)=>x===options[i])):variants[0];current=match;const valid=!!match;add.disabled=!valid||!match.available;add.textContent=!valid?'UNAVAILABLE':match.available?'ADD TO CART':'SOLD OUT';native.disabled=!valid;const dynamicCheckout=$('.da-buy-now');if(dynamicCheckout)dynamicCheckout.hidden=!valid||!match.available;fields.forEach((field,i)=>$$('input',field).forEach(input=>{const exists=variants.some(v=>v.available&&v.options[i]===input.value&&v.options.slice(0,i).every((x,j)=>x===options[j]));input.toggleAttribute('data-unavailable',!exists)}));if(!valid)return;native.value=String(match.id);native.dispatchEvent(new Event('change',{bubbles:true}));const savings=Math.max(0,match.compare-match.price),pct=savings?Math.round(savings/match.compare*100):0;set('[data-price]',money(match.price));set('[data-compare]',money(match.compare));set('[data-save]','SAVE '+money(savings));set('[data-percent]',pct+'% OFF');set('[data-gallery-sale]',pct+'% OFF');['[data-compare]','[data-save]','[data-percent]','[data-gallery-sale]'].forEach(s=>show($(s),savings>0));if(changeURL&&location.pathname.includes('/products/')){const url=new URL(location.href);url.searchParams.set('variant',match.id);history.replaceState({},'',url)}if(changeURL&&match.media){const tile=$(`[data-media-id="${match.media}"]`);if(tile&&matchMedia('(max-width:749px)').matches)gallery.scrollTo({left:gallery.scrollLeft+tile.getBoundingClientRect().left-gallery.getBoundingClientRect().left,behavior:'smooth'})}}
-fields.forEach(f=>f.addEventListener('change',()=>updateVariant(true)));root.classList.add('da-ready');updateVariant();const qty=$('[name=quantity]',form);$('[data-qty-minus]').addEventListener('click',()=>qty.value=Math.max(1,(parseInt(qty.value)||1)-1));$('[data-qty-plus]').addEventListener('click',()=>qty.value=(parseInt(qty.value)||1)+1);qty.addEventListener('change',()=>qty.value=Math.max(1,parseInt(qty.value)||1));
-async function cartAdd(items,button,error){if(button.disabled)return;button.disabled=true;const old=button.textContent;button.textContent='ADDING...';show(error,false);try{const response=await fetch(base+'cart/add.js',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({items})});const result=await response.json();if(!response.ok)throw Error(result.description||result.message||'Unable to add products.');location.assign(cfg.cart)}catch(e){error.textContent=e.message;show(error,true);button.disabled=false;button.textContent=old}}
-form.addEventListener('submit',e=>{if(e.submitter&&e.submitter!==add)return;e.preventDefault();if(current?.available)cartAdd([{id:current.id,quantity:Math.max(1,parseInt(qty.value)||1)}],add,$('[data-main-error]'))});
-const track=$('[data-fav-track]');if(track){const progress=$('[data-fav-progress]');function scrollProgress(){const width=Math.min(1,track.clientWidth/Math.max(track.scrollWidth,1));progress.style.width=width*100+'%';progress.style.left=(track.scrollLeft/Math.max(track.scrollWidth,1))*100+'%';const overflow=track.scrollWidth>track.clientWidth+2;$$('[data-fav-next]').forEach(b=>b.hidden=!overflow);$('[data-fav-prev]').hidden=!overflow}$$('[data-fav-next]').forEach(b=>b.addEventListener('click',()=>track.scrollBy({left:track.clientWidth*.76,behavior:'smooth'})));$('[data-fav-prev]').addEventListener('click',()=>track.scrollBy({left:-track.clientWidth*.76,behavior:'smooth'}));track.addEventListener('scroll',scrollProgress,{passive:true});if(window.ResizeObserver)new ResizeObserver(scrollProgress).observe(track);scrollProgress()}
-const dots=$$('[data-dot]');dots.forEach((b,i)=>b.addEventListener('click',()=>{const tile=$$('[data-index]',gallery)[i];if(tile)gallery.scrollTo({left:gallery.scrollLeft+tile.getBoundingClientRect().left-gallery.getBoundingClientRect().left,behavior:'smooth'})}));gallery.addEventListener('scroll',()=>{if(!dots.length||!matchMedia('(max-width:749px)').matches)return;const tiles=$$('[data-index]',gallery);let idx=0,min=Infinity;tiles.forEach((tile,i)=>{const d=Math.abs(tile.getBoundingClientRect().left-gallery.getBoundingClientRect().left);if(d<min){min=d;idx=i}});dots.forEach((b,i)=>i===idx?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))},{passive:true});
-$$('[data-open]').forEach(b=>b.addEventListener('click',()=>$(`[data-dialog="${b.dataset.open}"]`)?.showModal()));$$('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));$$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));$$('[data-zoom]').forEach(b=>b.addEventListener('click',()=>{$('[data-zoom-image]').src=b.dataset.zoom;$('[data-dialog="zoom"]').showModal()}));
-const bundle=$('[data-bundle]');if(bundle){const rows=$$('[data-bundle-row]',bundle),btn=$('[data-bundle-add]',bundle);function totals(){let sum=0,compare=0,count=0;rows.forEach(row=>{const select=$('[data-bundle-variant]',row),opt=select.selectedOptions[0];if(!opt)return;const price=Number(opt.dataset.price),was=Math.max(price,Number(opt.dataset.compare));$('[data-bundle-price]',row).textContent=money(price);$('[data-bundle-compare]',row).textContent=money(was);show($('[data-bundle-compare]',row),was>price);if($('[data-bundle-check]',row).checked){sum+=price;compare+=was;count++}});set('[data-bundle-count]',count+' selected');set('[data-bundle-total]',money(sum));set('[data-bundle-total-compare]',money(compare));show($('[data-bundle-total-compare]'),compare>sum);set('[data-bundle-saving]','You save '+money(compare-sum));show($('[data-bundle-saving]'),compare>sum);btn.disabled=!count;bundle.hidden=!rows.length}bundle.addEventListener('change',totals);btn.addEventListener('click',()=>{const items=rows.filter(r=>$('[data-bundle-check]',r).checked).map(r=>({id:Number($('[data-bundle-variant]',r).value),quantity:1}));if(items.length)cartAdd(items,btn,$('[data-bundle-error]'))});totals();$('[data-builder-scroll]')?.addEventListener('click',()=>{if(!bundle.hidden)bundle.scrollIntoView({behavior:'smooth',block:'center'});else location.assign('{{ routes.all_products_collection_url }}')})}else{$('[data-builder-scroll]')?.addEventListener('click',()=>location.assign('{{ routes.all_products_collection_url }}'))}
-const timer=$('[data-countdown]');if(timer&&timer.dataset.end){const end=Date.parse(timer.dataset.end);if(Number.isFinite(end)){const tick=()=>{if(!root.isConnected)return false;const seconds=Math.max(0,Math.floor((end-Date.now())/1000));show(timer,seconds>0);if(!seconds)return false;set('[data-days]',String(Math.floor(seconds/86400)).padStart(2,'0'));set('[data-hours]',String(Math.floor(seconds/3600)%24).padStart(2,'0'));set('[data-minutes]',String(Math.floor(seconds/60)%60).padStart(2,'0'));set('[data-seconds]',String(seconds%60).padStart(2,'0'));return true};if(tick()){const interval=setInterval(()=>{if(!tick())clearInterval(interval)},1000)}}}
-})();
+  (() => {
+    const sectionId = '{{ section.id }}';
+    const initialize = () => {
+      const root = document.getElementById('da-pdp-' + sectionId);
+      if (!root || root.dataset.init || !root.querySelector('[data-variants]')) return;
+      root.dataset.init = 'true';
+      const $ = (s, el = root) => el.querySelector(s),
+        $$ = (s, el = root) => Array.from(el.querySelectorAll(s));
+      const variants = JSON.parse($('[data-variants]').textContent),
+        cfg = JSON.parse($('[data-config]').textContent);
+      const form = $('.da-form'),
+        native = $('[data-variant-select]'),
+        add = $('[data-add]');
+      const base = cfg.root.endsWith('/') ? cfg.root : cfg.root + '/';
+      const money = (n) => {
+        let amount = (Number(n) || 0) / 100;
+        try {
+          return new Intl.NumberFormat(document.documentElement.lang || 'en-IN', {
+            style: 'currency',
+            currency: cfg.currency,
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          }).format(amount);
+        } catch (e) {
+          return amount.toFixed(2);
+        }
+      };
+      const show = (el, visible) => {
+        if (el) el.hidden = !visible;
+      };
+      const set = (s, value) => {
+        const el = $(s);
+        if (el) el.textContent = value;
+      };
+      const fields = $$('[data-option-index]');
+      const gallery = $('[data-media-grid]');
+      let current = variants.find((x) => String(x.id) === (native?.value || '{{ v.id }}')) || variants[0];
+      function updateVariant(changeURL = false) {
+        const options = fields.map((f) => $('input:checked', f)?.value);
+        const match = fields.length
+          ? variants.find((v) => v.options.every((x, i) => x === options[i]))
+          : current || variants[0];
+        current = match;
+        const valid = !!match;
+        if (add) {
+          add.disabled = !valid || !match.available;
+          add.textContent = !valid
+            ? 'UNAVAILABLE'
+            : match.available
+            ? add.dataset.addLabel || 'ADD TO CART'
+            : add.dataset.soldLabel || 'SOLD OUT';
+        }
+        if (native) native.disabled = !valid;
+        const dynamicCheckout = $('.da-buy-now');
+        if (dynamicCheckout) dynamicCheckout.hidden = !valid || !match.available;
+        fields.forEach((field, i) =>
+          $$('input', field).forEach((input) => {
+            const exists = variants.some(
+              (v) =>
+                v.available && v.options[i] === input.value && v.options.slice(0, i).every((x, j) => x === options[j])
+            );
+            input.toggleAttribute('data-unavailable', !exists);
+          })
+        );
+        if (!valid) return;
+        if (native) {
+          native.value = String(match.id);
+          native.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        const savings = Math.max(0, match.compare - match.price),
+          pct = savings ? Math.round((savings / match.compare) * 100) : 0;
+        set('.da-price [data-price]', money(match.price));
+        set('.da-price [data-compare]', money(match.compare));
+        set('.da-price [data-save]', 'SAVE ' + money(savings));
+        set('.da-price [data-percent]', pct + '% OFF');
+        set('[data-gallery-sale]', pct + '% OFF');
+        [
+          '.da-price [data-compare]',
+          '.da-price [data-save]',
+          '.da-price [data-percent]',
+          '[data-gallery-sale]',
+        ].forEach((s) => show($(s), savings > 0));
+        if (changeURL && location.pathname.includes('/products/')) {
+          const url = new URL(location.href);
+          url.searchParams.set('variant', match.id);
+          history.replaceState({}, '', url);
+        }
+        if (changeURL && match.media) {
+          const tile = $(`[data-media-id="${match.media}"]`);
+          if (gallery && tile && matchMedia('(max-width:749px)').matches)
+            gallery.scrollTo({
+              left: gallery.scrollLeft + tile.getBoundingClientRect().left - gallery.getBoundingClientRect().left,
+              behavior: 'smooth',
+            });
+        }
+      }
+      fields.forEach((f) => f.addEventListener('change', () => updateVariant(true)));
+      root.classList.add('da-ready');
+      updateVariant();
+      const qty = $('.da-quantity input[name=quantity]');
+      if (qty) {
+        $('[data-qty-minus]')?.addEventListener(
+          'click',
+          () => (qty.value = Math.max(1, (parseInt(qty.value) || 1) - 1))
+        );
+        $('[data-qty-plus]')?.addEventListener('click', () => (qty.value = (parseInt(qty.value) || 1) + 1));
+        qty.addEventListener('change', () => (qty.value = Math.max(1, parseInt(qty.value) || 1)));
+      }
+      async function cartAdd(items, button, error) {
+        if (button.disabled) return;
+        button.disabled = true;
+        const old = button.textContent;
+        button.textContent = 'ADDING...';
+        show(error, false);
+        try {
+          const response = await fetch(base + 'cart/add.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ items }),
+          });
+          const result = await response.json();
+          if (!response.ok) throw Error(result.description || result.message || 'Unable to add products.');
+          location.assign(cfg.cart);
+        } catch (e) {
+          if (error) error.textContent = e.message;
+          show(error, true);
+          button.disabled = false;
+          button.textContent = old;
+        }
+      }
+      form?.addEventListener('submit', (e) => {
+        if (e.submitter && e.submitter !== add) return;
+        e.preventDefault();
+        if (current?.available)
+          cartAdd([{ id: current.id, quantity: Math.max(1, parseInt(qty?.value) || 1) }], add, $('[data-main-error]'));
+      });
+      const track = $('[data-fav-track]');
+      if (track) {
+        const progress = $('[data-fav-progress]');
+        function scrollProgress() {
+          const width = Math.min(1, track.clientWidth / Math.max(track.scrollWidth, 1));
+          progress.style.width = width * 100 + '%';
+          progress.style.left = (track.scrollLeft / Math.max(track.scrollWidth, 1)) * 100 + '%';
+          const overflow = track.scrollWidth > track.clientWidth + 2;
+          $$('[data-fav-next]').forEach((b) => (b.hidden = !overflow));
+          $('[data-fav-prev]').hidden = !overflow;
+        }
+        $$('[data-fav-next]').forEach((b) =>
+          b.addEventListener('click', () => track.scrollBy({ left: track.clientWidth * 0.76, behavior: 'smooth' }))
+        );
+        $('[data-fav-prev]').addEventListener('click', () =>
+          track.scrollBy({ left: -track.clientWidth * 0.76, behavior: 'smooth' })
+        );
+        track.addEventListener('scroll', scrollProgress, { passive: true });
+        if (window.ResizeObserver) new ResizeObserver(scrollProgress).observe(track);
+        scrollProgress();
+      }
+      const dots = $$('[data-dot]');
+      dots.forEach((b, i) =>
+        b.addEventListener('click', () => {
+          const tile = $$('[data-index]', gallery)[i];
+          if (tile)
+            gallery.scrollTo({
+              left: gallery.scrollLeft + tile.getBoundingClientRect().left - gallery.getBoundingClientRect().left,
+              behavior: 'smooth',
+            });
+        })
+      );
+      gallery?.addEventListener(
+        'scroll',
+        () => {
+          if (!dots.length || !matchMedia('(max-width:749px)').matches) return;
+          const tiles = $$('[data-index]', gallery);
+          let idx = 0,
+            min = Infinity;
+          tiles.forEach((tile, i) => {
+            const d = Math.abs(tile.getBoundingClientRect().left - gallery.getBoundingClientRect().left);
+            if (d < min) {
+              min = d;
+              idx = i;
+            }
+          });
+          dots.forEach((b, i) =>
+            i === idx ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')
+          );
+        },
+        { passive: true }
+      );
+      $$('[data-open]').forEach((b) =>
+        b.addEventListener('click', () => $(`[data-dialog="${b.dataset.open}"]`)?.showModal())
+      );
+      $$('[data-close]').forEach((b) => b.addEventListener('click', () => b.closest('dialog').close()));
+      $$('dialog').forEach((d) =>
+        d.addEventListener('click', (e) => {
+          if (e.target === d) d.close();
+        })
+      );
+      $$('[data-zoom]').forEach((b) =>
+        b.addEventListener('click', () => {
+          $('[data-zoom-image]').src = b.dataset.zoom;
+          $('[data-dialog="zoom"]').showModal();
+        })
+      );
+      const bundle = $('[data-bundle]');
+      if (bundle) {
+        const rows = $$('[data-bundle-row]', bundle),
+          btn = $('[data-bundle-add]', bundle);
+        function totals() {
+          let sum = 0,
+            compare = 0,
+            count = 0;
+          rows.forEach((row) => {
+            const select = $('[data-bundle-variant]', row),
+              opt = select.selectedOptions[0];
+            if (!opt) return;
+            const price = Number(opt.dataset.price),
+              was = Math.max(price, Number(opt.dataset.compare));
+            $('[data-bundle-price]', row).textContent = money(price);
+            $('[data-bundle-compare]', row).textContent = money(was);
+            show($('[data-bundle-compare]', row), was > price);
+            if ($('[data-bundle-check]', row).checked) {
+              sum += price;
+              compare += was;
+              count++;
+            }
+          });
+          set('[data-bundle-count]', count + ' selected');
+          set('[data-bundle-total]', money(sum));
+          set('[data-bundle-total-compare]', money(compare));
+          show($('[data-bundle-total-compare]'), compare > sum);
+          set('[data-bundle-saving]', 'You save ' + money(compare - sum));
+          show($('[data-bundle-saving]'), compare > sum);
+          btn.disabled = !count;
+          bundle.hidden = !rows.length;
+        }
+        bundle.addEventListener('change', totals);
+        btn.addEventListener('click', () => {
+          const items = rows
+            .filter((r) => $('[data-bundle-check]', r).checked)
+            .map((r) => ({ id: Number($('[data-bundle-variant]', r).value), quantity: 1 }));
+          if (items.length) cartAdd(items, btn, $('[data-bundle-error]'));
+        });
+        totals();
+        $('[data-builder-scroll]')?.addEventListener('click', () => {
+          if (!bundle.hidden) bundle.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          else location.assign('{{ routes.all_products_collection_url }}');
+        });
+      } else {
+        $('[data-builder-scroll]')?.addEventListener('click', () =>
+          location.assign('{{ routes.all_products_collection_url }}')
+        );
+      }
+      const timer = $('[data-countdown]');
+      if (timer && timer.dataset.end) {
+        const end = Date.parse(timer.dataset.end);
+        if (Number.isFinite(end)) {
+          const tick = () => {
+            if (!root.isConnected) return false;
+            const seconds = Math.max(0, Math.floor((end - Date.now()) / 1000));
+            show(timer, seconds > 0);
+            if (!seconds) return false;
+            set('[data-days]', String(Math.floor(seconds / 86400)).padStart(2, '0'));
+            set('[data-hours]', String(Math.floor(seconds / 3600) % 24).padStart(2, '0'));
+            set('[data-minutes]', String(Math.floor(seconds / 60) % 60).padStart(2, '0'));
+            set('[data-seconds]', String(seconds % 60).padStart(2, '0'));
+            return true;
+          };
+          if (tick()) {
+            const interval = setInterval(() => {
+              if (!tick()) clearInterval(interval);
+            }, 1000);
+          }
+        }
+      }
+    };
+    initialize();
+    if (window.Shopify && Shopify.designMode) {
+      window.__daPdpEditor = window.__daPdpEditor || {};
+      if (window.__daPdpEditor[sectionId])
+        document.removeEventListener('shopify:section:load', window.__daPdpEditor[sectionId]);
+      const onLoad = (event) => {
+        if (event.detail.sectionId === sectionId) initialize();
+      };
+      window.__daPdpEditor[sectionId] = onLoad;
+      document.addEventListener('shopify:section:load', onLoad);
+    }
+  })();
 </script>
 {% schema %}
 {
-  "name": "Divine Aura PDP hero",
+  "name": "Divine Aura PDP blocks",
   "tag": "section",
   "class": "section-da-pdp",
   "enabled_on": {
-    "templates": [
-      "product"
-    ]
+    "templates": ["product"]
   },
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "block_layout",
+      "label": "Use reorderable blocks",
+      "default": false,
+      "info": "New sections enable this automatically. For existing sections, add the new content blocks or re-add the section using its preset. Turn off only to use the original layout when no new content blocks exist."
+    },
     {
       "type": "product",
       "id": "preview_product",
@@ -537,6 +1692,344 @@ const timer=$('[data-countdown]');if(timer&&timer.dataset.end){const end=Date.pa
   ],
   "blocks": [
     {
+      "type": "gallery",
+      "name": "Product gallery",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "gallery_badge",
+          "label": "Optional gallery badge"
+        },
+        {
+          "type": "range",
+          "id": "image_gap",
+          "label": "Gallery image gap",
+          "min": 2,
+          "max": 16,
+          "step": 1,
+          "default": 8,
+          "unit": "px"
+        },
+        {
+          "type": "select",
+          "id": "image_ratio",
+          "label": "Image ratio",
+          "options": [
+            {
+              "value": "1 / 1",
+              "label": "Square"
+            },
+            {
+              "value": "4 / 5",
+              "label": "Portrait"
+            },
+            {
+              "value": "3 / 4",
+              "label": "Tall portrait"
+            }
+          ],
+          "default": "1 / 1"
+        },
+        {
+          "type": "select",
+          "id": "image_fit",
+          "label": "Image fit",
+          "options": [
+            {
+              "value": "cover",
+              "label": "Cover"
+            },
+            {
+              "value": "contain",
+              "label": "Contain"
+            }
+          ],
+          "default": "cover"
+        }
+      ]
+    },
+    {
+      "type": "reviews",
+      "name": "Reviews",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "reviews_anchor",
+          "label": "Review link",
+          "default": "#judgeme_product_reviews"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "name": "Product title",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "range",
+          "id": "title_size",
+          "label": "Product title size",
+          "min": 14,
+          "max": 32,
+          "step": 1,
+          "default": 18,
+          "unit": "px"
+        }
+      ]
+    },
+    {
+      "type": "price",
+      "name": "Price",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_compare",
+          "label": "Show compare-at price",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_saving",
+          "label": "Show amount saved",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_percent",
+          "label": "Show percentage saved",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "offer",
+      "name": "Offer banner",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "offer_label",
+          "label": "Offer label",
+          "default": "NEW"
+        },
+        {
+          "type": "text",
+          "id": "offer_title",
+          "label": "Offer title",
+          "default": "Discover Divine Aura"
+        },
+        {
+          "type": "text",
+          "id": "offer_subtitle",
+          "label": "Offer subtitle",
+          "default": "Find a meaningful piece for every intention."
+        },
+        {
+          "type": "text",
+          "id": "offer_end",
+          "label": "Countdown end (ISO 8601, e.g. 2027-01-01T23:59:59+05:30)"
+        },
+        {
+          "type": "richtext",
+          "id": "offer_details",
+          "label": "Offer details",
+          "default": "<p>Explore our collection of crystal jewellery and meaningful gifts.</p>"
+        }
+      ]
+    },
+    {
+      "type": "favorites",
+      "name": "Customer favorites",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "favorites_title",
+          "label": "Heading",
+          "default": "Customer favorites"
+        },
+        {
+          "type": "text",
+          "id": "favorites_link",
+          "label": "Link label",
+          "default": "All bracelets"
+        },
+        {
+          "type": "collection",
+          "id": "favorite_collection",
+          "label": "Collection"
+        },
+        {
+          "type": "product_list",
+          "id": "favorite_products",
+          "label": "Select specific products",
+          "limit": 12
+        },
+        {
+          "type": "range",
+          "id": "favorites_limit",
+          "label": "Maximum products",
+          "min": 4,
+          "max": 12,
+          "step": 1,
+          "default": 8
+        }
+      ]
+    },
+    {
+      "type": "variant_picker",
+      "name": "Variant picker",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_size_guide",
+          "label": "Show size guide",
+          "default": true
+        },
+        {
+          "type": "image_picker",
+          "id": "size_guide_image",
+          "label": "Size guide image"
+        },
+        {
+          "type": "richtext",
+          "id": "size_guide_text",
+          "label": "Size guide content",
+          "default": "<p>Measure around your wrist with a flexible measuring tape and choose the size that matches your wrist measurement.</p>"
+        }
+      ]
+    },
+    {
+      "type": "quantity",
+      "name": "Quantity selector",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "quantity_label",
+          "label": "Quantity label",
+          "default": "QUANTITY"
+        },
+        {
+          "type": "range",
+          "id": "initial_quantity",
+          "label": "Default quantity",
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "default": 1
+        }
+      ]
+    },
+    {
+      "type": "buy_buttons",
+      "name": "Buy buttons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_buy_now",
+          "label": "Show dynamic checkout button",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "add_label",
+          "label": "Add to cart label",
+          "default": "ADD TO CART"
+        },
+        {
+          "type": "text",
+          "id": "sold_out_label",
+          "label": "Sold out label",
+          "default": "SOLD OUT"
+        }
+      ]
+    },
+    {
+      "type": "builder",
+      "name": "Build your own set",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "builder_badge",
+          "label": "Badge",
+          "default": "NEW"
+        },
+        {
+          "type": "text",
+          "id": "builder_title",
+          "label": "Title",
+          "default": "Build your own set"
+        },
+        {
+          "type": "text",
+          "id": "builder_subtitle",
+          "label": "Subtitle",
+          "default": "Pair your favorite crystals"
+        },
+        {
+          "type": "url",
+          "id": "builder_link",
+          "label": "Bundle builder page"
+        },
+        {
+          "type": "product_list",
+          "id": "builder_products",
+          "label": "Stack preview products (optional)",
+          "limit": 2
+        }
+      ]
+    },
+    {
+      "type": "bundle",
+      "name": "Frequently bought with",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "bundle_title",
+          "label": "Bundle heading",
+          "default": "Frequently bought with"
+        },
+        {
+          "type": "product_list",
+          "id": "bundle_products",
+          "label": "Select bundle products",
+          "limit": 3
+        }
+      ]
+    },
+    {
+      "type": "note",
+      "name": "Small note",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "note",
+          "label": "Optional note below trust badges"
+        }
+      ]
+    },
+    {
+      "type": "description",
+      "name": "Product description",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "description_heading",
+          "label": "Description heading (blank uses product title)"
+        }
+      ]
+    },
+    {
       "type": "@app"
     },
     {
@@ -619,11 +2112,44 @@ const timer=$('[data-countdown]');if(timer&&timer.dataset.end){const end=Date.pa
       ]
     }
   ],
-  "max_blocks": 20,
+  "max_blocks": 40,
   "presets": [
     {
-      "name": "Divine Aura PDP hero",
+      "name": "Divine Aura PDP blocks",
       "blocks": [
+        {
+          "type": "gallery"
+        },
+        {
+          "type": "reviews"
+        },
+        {
+          "type": "title"
+        },
+        {
+          "type": "price"
+        },
+        {
+          "type": "offer"
+        },
+        {
+          "type": "favorites"
+        },
+        {
+          "type": "variant_picker"
+        },
+        {
+          "type": "quantity"
+        },
+        {
+          "type": "buy_buttons"
+        },
+        {
+          "type": "builder"
+        },
+        {
+          "type": "bundle"
+        },
         {
           "type": "trust",
           "settings": {
@@ -660,6 +2186,12 @@ const timer=$('[data-countdown]');if(timer&&timer.dataset.end){const end=Date.pa
           }
         },
         {
+          "type": "note"
+        },
+        {
+          "type": "description"
+        },
+        {
           "type": "accordion",
           "settings": {
             "heading": "Description",
@@ -691,7 +2223,10 @@ const timer=$('[data-countdown]');if(timer&&timer.dataset.end){const end=Date.pa
             "content": "<p>Please refer to our store return policy for the applicable terms.</p>"
           }
         }
-      ]
+      ],
+      "settings": {
+        "block_layout": true
+      }
     }
   ]
 }
