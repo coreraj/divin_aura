@@ -1,0 +1,753 @@
+{{ 'divin-aura-hero-slider.css' | asset_url | stylesheet_tag }}
+{%- unless request.design_mode -%}
+  <script src="{{ 'divin-aura-hero-slider.js' | asset_url }}" defer="defer"></script>
+{%- endunless -%}
+
+{%- liquid
+  assign s = section.settings
+  assign desktop_ratio = s.desktop_ratio | divided_by: 100.0
+  assign mobile_ratio = s.mobile_ratio | divided_by: 100.0
+  assign desktop_width = s.desktop_width
+  assign widths = '360,540,750,960,1200,1440,1800,2160,2560'
+  capture image_sizes
+    if s.use_custom_width
+      echo '(max-width: 767px) calc(100vw - '
+      echo s.mobile_margin | times: 2
+      echo 'px), min('
+      echo desktop_width
+      echo 'vw, '
+      echo s.max_width
+      echo 'px)'
+    else
+      echo '(max-width: 360px) calc(100vw - 16px), (max-width: 767px) calc(100vw - 24px), (max-width: 850px) calc(100vw - 36px), min(1392px, calc(100vw - 48px))'
+    endif
+  endcapture
+-%}
+
+{%- style -%}
+  {%- if s.custom_fonts -%}
+    {{ s.heading_font | font_face: font_display: 'swap' }}
+    {{ s.cta_font | font_face: font_display: 'swap' }}
+  {%- endif -%}
+  #DAMidBanner-{{ section.id }} {
+    --da-desktop-width: {{ desktop_width }}%;
+    --da-max: {% if s.use_custom_width %}{{ s.max_width }}px{% else %}1392px{% endif %};
+    --da-ratio: {{ desktop_ratio }};
+    --da-mobile-ratio: {{ mobile_ratio }};
+    --da-mobile-margin: {{ s.mobile_margin }}px;
+    --da-mobile-height: {% if s.mobile_height > 0 %}{{ s.mobile_height }}px{% else %}auto{% endif %};
+    --da-desktop-radius: {{ s.radius }}px;
+    --da-mobile-radius: {{ s.mobile_radius }}px;
+    --da-mobile-band: {{ s.mobile_band }}px;
+    --da-desktop-band: {{ s.band }}px;
+    --da-rim: {{ s.rim_color }};
+    --da-rim-width: {{ s.rim_width }}px;
+    --da-glow: {{ s.glow | divided_by: 100.0 }};
+    --da-cta-color: {{ s.cta_color }};
+    --da-cta-fill: {{ s.cta_fill }};
+    --da-cta-gradient: {% if s.cta_gradient != blank %}{{ s.cta_gradient }}{% else %}none{% endif %};
+    --da-cta-border: {{ s.cta_border }};
+    --da-cta-border-width: {{ s.cta_border_width }}px;
+    --da-cta-desktop-size: {{ s.cta_size }}px;
+    --da-cta-mobile-size: {{ s.cta_mobile_size }}px;
+    --da-cta-weight: {{ s.cta_weight }};
+    --da-cta-desktop-x: {{ s.cta_padding_x }}px;
+    --da-cta-y: {{ s.cta_padding_y }}px;
+    --da-cta-mobile-x: {{ s.cta_mobile_padding }}px;
+    --da-cta-radius: {{ s.cta_radius }}px;
+    --da-cta-width: {{ s.cta_width }}px;
+    --da-cta-offset: {{ s.cta_offset }}px;
+    --da-cta-align: {{ s.cta_alignment }}%;
+    --da-heading-size: {{ s.heading_size }}px;
+    --da-mobile-heading-size: {{ s.mobile_heading_size }}px;
+    --da-description-size: {{ s.description_size }}px;
+    --da-copy-color: {{ s.copy_color }};
+    --da-desktop-top: {{ s.padding_top }}px;
+    --da-desktop-bottom: {{ s.padding_bottom }}px;
+    --da-mobile-top: {{ s.mobile_padding_top }}px;
+    --da-mobile-bottom: {{ s.mobile_padding_bottom }}px;
+    --da-cut-depth: 0px;
+    --da-cut-inset: 0px;
+    background: transparent !important;
+    {% if s.custom_fonts %}
+      --da-heading-font: {{ s.heading_font.family }}, {{ s.heading_font.fallback_families }};
+      --da-heading-weight: {{ s.heading_font.weight }};
+      --da-cta-font: {{ s.cta_font.family }}, {{ s.cta_font.fallback_families }};
+    {% endif %}
+  }
+  #DAMidBanner-{{ section.id }} .da-hero__banner {
+    left: auto;
+    right: auto;
+    min-width: 0;
+    margin-inline: auto;
+  }
+  {% unless s.use_custom_width %}
+    #DAMidBanner-{{ section.id }} {
+      --da-gutter: 24px;
+      --da-width: calc(100% - var(--da-gutter) - var(--da-gutter));
+    }
+    @media (max-width: 850px) {
+      #DAMidBanner-{{ section.id }} { --da-gutter: 18px; }
+    }
+    @media (max-width: 767px) {
+      #DAMidBanner-{{ section.id }} { --da-gutter: 12px; }
+    }
+    @media (max-width: 360px) {
+      #DAMidBanner-{{ section.id }} { --da-gutter: 8px; }
+    }
+  {% endunless %}
+  #DAMidBanner-{{ section.id }} .da-hero__banner,
+  #DAMidBanner-{{ section.id }} .da-hero__dots {
+    max-width: var(--da-max);
+  }
+{%- endstyle -%}
+
+{%- if section.blocks.size > 0 or request.design_mode -%}
+  <divin-aura-hero
+    id="DAMidBanner-{{ section.id }}"
+    class="da-hero da-hero--mid-banner"
+    data-da-hero
+    {% if request.design_mode %}
+      data-da-script="{{ 'divin-aura-hero-slider.js' | asset_url }}"
+    {% endif %}
+    data-autoplay="{{ s.autoplay }}"
+    data-interval="{{ s.interval | times: 1000 }}"
+    data-speed="{{ s.speed }}"
+    data-transition="{{ s.transition }}"
+    role="region"
+    aria-roledescription="carousel"
+    aria-label="{{ s.accessible_label | default: 'Featured banners' | escape }}"
+  >
+    <div class="da-hero__banner">
+      <div class="da-hero__frame">
+        <div class="da-hero__viewport" data-da-viewport>
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign b = block.settings
+              assign desktop_image = b.desktop_image | default: b.mobile_image
+              assign alt = b.image_alt | default: desktop_image.alt
+              assign cta_url = b.cta_url | default: b.banner_url
+              assign cta_label = ''
+              if s.cta_visible and b.show_cta and cta_url != blank
+                assign cta_label = b.cta_label
+              endif
+              if alt == blank and b.banner_url != blank
+                assign alt = b.heading | default: b.cta_label | default: 'View banner'
+              endif
+              assign loading = 'lazy'
+              assign priority = 'low'
+            -%}
+            <div
+              class="da-hero__slide"
+              data-da-slide
+              data-block-id="{{ block.id }}"
+              data-cta-label="{{ cta_label | escape }}"
+              data-cta-url="{{ cta_url | escape }}"
+              style="--da-fit: {{ b.fit }}; --da-position: {{ b.position }}; --da-mobile-position: {{ b.mobile_position }}; --da-shade: {{ b.overlay_opacity | divided_by: 100.0 }}"
+              role="group"
+              aria-roledescription="slide"
+              aria-label="{{ forloop.index }} of {{ forloop.length }}"
+              {% unless forloop.first %}
+                hidden inert
+              {% endunless %}
+              {{ block.shopify_attributes }}
+            >
+              {% if b.banner_url != blank %}
+                <a
+                  class="da-hero__media"
+                  href="{{ b.banner_url }}"
+                  aria-label="{{ alt | default: b.heading | default: 'View banner' | escape }}"
+                  draggable="false"
+                >
+              {% else %}
+                <div class="da-hero__media">
+              {% endif %}
+              {% if desktop_image != blank %}
+                <picture>
+                  {% if b.mobile_image != blank and b.desktop_image != blank %}
+                    {%- liquid
+                      assign mobile_widths = '360,540,750,960,1200' | split: ','
+                      assign mobile_native = b.mobile_image.width | at_most: 1440
+                      capture mobile_srcset
+                        for candidate in mobile_widths
+                          assign candidate_width = candidate | plus: 0
+                          if candidate_width >= mobile_native
+                            break
+                          endif
+                          echo b.mobile_image | image_url: width: candidate_width
+                          echo ' '
+                          echo candidate_width
+                          echo 'w, '
+                        endfor
+                        echo b.mobile_image | image_url: width: mobile_native
+                        echo ' '
+                        echo mobile_native
+                        echo 'w'
+                      endcapture
+                    -%}
+                    <source
+                      media="(max-width: 767px)"
+                      sizes="{{ image_sizes | strip | escape }}"
+                      srcset="{{ mobile_srcset | escape }}"
+                    >
+                  {% endif %}
+                  {{
+                    desktop_image
+                    | image_url: width: 2560
+                    | image_tag:
+                      widths: widths,
+                      sizes: image_sizes,
+                      alt: alt,
+                      loading: loading,
+                      fetchpriority: priority,
+                      decoding: 'async',
+                      draggable: 'false'
+                  }}
+                </picture>
+              {% else %}
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'da-hero__placeholder' }}
+              {% endif %}
+              {% if b.banner_url != blank %}</a>{% else %}</div>{% endif %}
+              {%- if b.heading != blank or b.description != blank or b.overlay_opacity > 0 -%}
+                <div class="da-hero__overlay">
+                  {% if b.heading != blank %}
+                    <h2>{{ b.heading | escape }}</h2>
+                  {% endif %}
+                  {% if b.description != blank %}
+                    <p>{{ b.description | escape | newline_to_br }}</p>
+                  {% endif %}
+                </div>
+              {%- endif -%}
+            </div>
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'da-hero__placeholder' }}
+          {%- endfor -%}
+        </div>
+        {% if section.blocks.size > 1 and s.show_arrows %}
+          <button
+            type="button"
+            class="da-hero__arrow da-hero__arrow--previous"
+            data-da-step="-1"
+            aria-label="Previous slide"
+          >
+            ‹
+          </button>
+          <button type="button" class="da-hero__arrow da-hero__arrow--next" data-da-step="1" aria-label="Next slide">
+            ›
+          </button>
+        {% endif %}
+      </div>
+
+      {%- if s.cta_visible -%}
+        {%- assign first = section.blocks.first.settings -%}
+        {%- assign first_url = first.cta_url | default: first.banner_url -%}
+        <a
+          class="da-hero__cta"
+          data-da-cta
+          {% if first_url != blank %}
+            href="{{ first_url }}"
+          {% endif -%}
+          {% unless first.show_cta and first.cta_label != blank and first_url != blank %}
+            hidden
+          {% endunless %}
+        >
+          <span data-da-cta-label>{{ first.cta_label | escape }}</span>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M5 12h14m-6-6 6 6-6 6"/>
+          </svg>
+        </a>
+      {%- endif -%}
+    </div>
+
+    {% if section.blocks.size > 1 and s.show_dots %}
+      <div class="da-hero__dots" role="group" aria-label="Choose slide">
+        {% for block in section.blocks %}
+          <button
+            type="button"
+            data-da-dot="{{ forloop.index0 }}"
+            aria-label="Go to slide {{ forloop.index }}"
+            {% if forloop.first %}
+              aria-current="true"
+            {% endif %}
+          ></button>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </divin-aura-hero>
+{%- endif -%}
+
+{% javascript %}
+  if (window.Shopify?.designMode) {
+    let loading;
+    const loadMidBanner = (scope) => {
+      const hero = scope.querySelector('[data-da-script]');
+      if (!hero || loading || customElements.get('divin-aura-hero')) return;
+      loading = import(hero.dataset.daScript).catch((error) => {
+        loading = null;
+        console.error('Divin Aura Mid Banner could not load.', error);
+      });
+    };
+    loadMidBanner(document);
+    document.addEventListener('shopify:section:load', (event) => loadMidBanner(event.target));
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Divin Aura Mid Banner",
+  "max_blocks": 15,
+  "settings": [
+    { "type": "header", "content": "General layout" },
+    { "type": "text", "id": "accessible_label", "label": "Accessible carousel label", "default": "Featured banners" },
+    { "type": "header", "content": "Desktop layout" },
+    {
+      "type": "checkbox",
+      "id": "use_custom_width",
+      "label": "Use custom banner width",
+      "default": false,
+      "info": "Off: match the other sections (1392px maximum with responsive side gutters). On: use the desktop width, maximum width and mobile side margin settings."
+    },
+    {
+      "type": "range",
+      "id": "desktop_width",
+      "label": "Banner width",
+      "min": 40,
+      "max": 100,
+      "step": 1,
+      "default": 68,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Maximum banner width",
+      "min": 800,
+      "max": 2400,
+      "step": 20,
+      "default": 1600,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "desktop_ratio",
+      "label": "Desktop image ratio × 100",
+      "min": 120,
+      "max": 320,
+      "step": 2,
+      "default": 254
+    },
+    { "type": "header", "content": "Mobile layout" },
+    {
+      "type": "range",
+      "id": "mobile_margin",
+      "label": "Side margins",
+      "min": 0,
+      "max": 48,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_ratio",
+      "label": "Image ratio × 100",
+      "min": 60,
+      "max": 200,
+      "step": 2,
+      "default": 124
+    },
+    {
+      "type": "range",
+      "id": "mobile_height",
+      "label": "Fixed image height (0 uses ratio)",
+      "min": 0,
+      "max": 640,
+      "step": 10,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 36,
+      "step": 1,
+      "default": 18,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_band",
+      "label": "Lower band height",
+      "min": 0,
+      "max": 36,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    { "type": "header", "content": "Banner styling" },
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "Desktop corner radius",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "band",
+      "label": "Desktop lower band height",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "default": 24,
+      "unit": "px"
+    },
+    { "type": "color", "id": "rim_color", "label": "Banner border color", "default": "#b38151" },
+    {
+      "type": "range",
+      "id": "rim_width",
+      "label": "Banner border thickness",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "glow",
+      "label": "Glow and shadow strength",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 24,
+      "unit": "%"
+    },
+    { "type": "header", "content": "Slider functionality" },
+    { "type": "checkbox", "id": "autoplay", "label": "Autoplay slides", "default": true },
+    {
+      "type": "range",
+      "id": "interval",
+      "label": "Autoplay interval",
+      "min": 2,
+      "max": 15,
+      "step": 1,
+      "default": 5,
+      "unit": "s"
+    },
+    {
+      "type": "select",
+      "id": "transition",
+      "label": "Transition",
+      "options": [
+        { "value": "slide", "label": "Horizontal slide" },
+        { "value": "fade", "label": "Fade" }
+      ],
+      "default": "slide"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Transition duration",
+      "min": 0,
+      "max": 1200,
+      "step": 20,
+      "default": 440,
+      "unit": "ms"
+    },
+    { "type": "checkbox", "id": "show_arrows", "label": "Show arrows", "default": false },
+    { "type": "checkbox", "id": "show_dots", "label": "Show pagination dots", "default": false },
+    { "type": "header", "content": "CTA button styling" },
+    { "type": "checkbox", "id": "cta_visible", "label": "Show floating button", "default": true },
+    { "type": "color", "id": "cta_color", "label": "Button text color", "default": "#4c1117" },
+    { "type": "color", "id": "cta_fill", "label": "Button background color", "default": "#e7b144" },
+    {
+      "type": "color_background",
+      "id": "cta_gradient",
+      "label": "Button gradient",
+      "default": "linear-gradient(180deg, #ffe794 0%, #e6ae3d 100%)"
+    },
+    { "type": "color", "id": "cta_border", "label": "Button border color", "default": "#fff4ce" },
+    {
+      "type": "range",
+      "id": "cta_border_width",
+      "label": "Button border thickness",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "default": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "cta_padding_x",
+      "label": "Desktop horizontal padding",
+      "min": 8,
+      "max": 48,
+      "step": 1,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "cta_mobile_padding",
+      "label": "Mobile horizontal padding",
+      "min": 8,
+      "max": 32,
+      "step": 1,
+      "default": 19,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "cta_padding_y",
+      "label": "Vertical padding",
+      "min": 4,
+      "max": 24,
+      "step": 1,
+      "default": 13,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "cta_radius",
+      "label": "Button corner radius",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "cta_width",
+      "label": "Minimum button width",
+      "min": 0,
+      "max": 320,
+      "step": 4,
+      "default": 200,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "cta_offset",
+      "label": "Vertical offset from banner edge",
+      "min": -20,
+      "max": 30,
+      "step": 1,
+      "default": -2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "cta_alignment",
+      "label": "Horizontal position",
+      "min": 25,
+      "max": 75,
+      "step": 1,
+      "default": 50,
+      "unit": "%"
+    },
+    { "type": "header", "content": "Typography" },
+    { "type": "checkbox", "id": "custom_fonts", "label": "Override theme fonts", "default": false },
+    { "type": "font_picker", "id": "heading_font", "label": "Overlay heading font", "default": "assistant_n4" },
+    { "type": "font_picker", "id": "cta_font", "label": "Button font", "default": "assistant_n7" },
+    { "type": "color", "id": "copy_color", "label": "Overlay text color", "default": "#ffffff" },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Desktop heading size",
+      "min": 20,
+      "max": 88,
+      "step": 1,
+      "default": 64,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_size",
+      "label": "Mobile heading size",
+      "min": 16,
+      "max": 42,
+      "step": 1,
+      "default": 30,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "label": "Description size",
+      "min": 12,
+      "max": 36,
+      "step": 1,
+      "default": 30,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "cta_size",
+      "label": "Desktop button text size",
+      "min": 12,
+      "max": 26,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "cta_mobile_size",
+      "label": "Mobile button text size",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "cta_weight",
+      "label": "Button font weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semibold" },
+        { "value": "700", "label": "Bold" },
+        { "value": "800", "label": "Extra bold" }
+      ],
+      "default": "700"
+    },
+    { "type": "header", "content": "Section spacing" },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Desktop top padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Desktop bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "default": 36,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Mobile top padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Mobile bottom padding",
+      "min": 0,
+      "max": 140,
+      "step": 2,
+      "default": 28,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "image_picker", "id": "desktop_image", "label": "Desktop banner image" },
+        { "type": "image_picker", "id": "mobile_image", "label": "Mobile banner image" },
+        { "type": "text", "id": "image_alt", "label": "Image alt text" },
+        { "type": "url", "id": "banner_url", "label": "Banner destination" },
+        { "type": "checkbox", "id": "show_cta", "label": "Show button", "default": true },
+        { "type": "text", "id": "cta_label", "label": "Button label" },
+        {
+          "type": "url",
+          "id": "cta_url",
+          "label": "Button destination",
+          "info": "Uses the banner destination when left blank."
+        },
+        { "type": "text", "id": "heading", "label": "Overlay heading" },
+        { "type": "textarea", "id": "description", "label": "Overlay description" },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+          "label": "Overlay shading",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 0,
+          "unit": "%"
+        },
+        {
+          "type": "select",
+          "id": "fit",
+          "label": "Image fit",
+          "options": [
+            { "value": "cover", "label": "Cover" },
+            { "value": "contain", "label": "Contain" }
+          ],
+          "default": "cover"
+        },
+        {
+          "type": "select",
+          "id": "position",
+          "label": "Desktop image position",
+          "options": [
+            { "value": "center", "label": "Center" },
+            { "value": "top", "label": "Top" },
+            { "value": "bottom", "label": "Bottom" },
+            { "value": "left", "label": "Left" },
+            { "value": "right", "label": "Right" },
+            { "value": "left top", "label": "Top left" },
+            { "value": "right top", "label": "Top right" },
+            { "value": "left bottom", "label": "Bottom left" },
+            { "value": "right bottom", "label": "Bottom right" }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "select",
+          "id": "mobile_position",
+          "label": "Mobile image position",
+          "options": [
+            { "value": "center", "label": "Center" },
+            { "value": "top", "label": "Top" },
+            { "value": "bottom", "label": "Bottom" },
+            { "value": "left", "label": "Left" },
+            { "value": "right", "label": "Right" },
+            { "value": "left top", "label": "Top left" },
+            { "value": "right top", "label": "Top right" },
+            { "value": "left bottom", "label": "Bottom left" },
+            { "value": "right bottom", "label": "Bottom right" }
+          ],
+          "default": "center"
+        }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Divin Aura Mid Banner", "blocks": [{ "type": "slide" }] }]
+}
+{% endschema %}
