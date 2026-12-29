@@ -201,11 +201,26 @@
             "rashi_columns": 2
           },
           "blocks": {}
+        },
+        "shop_by_rashi": {
+          "type": "rh_rashi_menu",
+          "settings": {
+            "enabled": true,
+            "target_link": "Shop by Rashi",
+            "position": 4,
+            "panel_width": 720,
+            "eyebrow": "Vedic Zodiac Alignment",
+            "heading": "Shop by Rashi",
+            "view_all_label": "Explore All",
+            "view_all_url": "/collections/all",
+            "rashi_collections": []
+          }
         }
       },
       "block_order": [
         "rh_compact_menu_ijzDqy",
-        "gemstones"
+        "gemstones",
+        "shop_by_rashi"
       ],
       "custom_css": [
         "a.rh-consult {display: none;}"

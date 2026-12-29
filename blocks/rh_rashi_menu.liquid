@@ -2,7 +2,7 @@
   assign b = block.settings
   assign target_clean = b.target_link | strip | downcase
   assign position_num = b.position | plus: 0
-  assign signs = 'Aries|Mesh|♈︎,Taurus|Vrishabh|♉︎,Gemini|Mithun|♊︎,Cancer|Kark|♋︎,Leo|Simha|♌︎,Virgo|Kanya|♍︎,Libra|Tula|♎︎,Scorpio|Vrishchik|♏︎,Sagittarius|Dhanu|♐︎,Capricorn|Makar|♑︎,Aquarius|Kumbh|♒︎,Pisces|Meen|♓︎' | split: ','
+  assign signs = 'Aries|Mesh|&#x2648;&#xFE0E;,Taurus|Vrishabh|&#x2649;&#xFE0E;,Gemini|Mithun|&#x264A;&#xFE0E;,Cancer|Kark|&#x264B;&#xFE0E;,Leo|Simha|&#x264C;&#xFE0E;,Virgo|Kanya|&#x264D;&#xFE0E;,Libra|Tula|&#x264E;&#xFE0E;,Scorpio|Vrishchik|&#x264F;&#xFE0E;,Sagittarius|Dhanu|&#x2650;&#xFE0E;,Capricorn|Makar|&#x2651;&#xFE0E;,Aquarius|Kumbh|&#x2652;&#xFE0E;,Pisces|Meen|&#x2653;&#xFE0E;' | split: ','
   assign use_colls = false
   if b.rashi_collections != blank and b.rashi_collections.count > 0
     assign use_colls = true
@@ -151,7 +151,7 @@
     },
     {
       "type": "header",
-      "content": "Individual Rashi links (used when collection list is empty)"
+      "content": "Individual Rashi links"
     },
     { "type": "url", "id": "rashi1_url", "label": "1. Aries (Mesh) link" },
     { "type": "url", "id": "rashi2_url", "label": "2. Taurus (Vrishabh) link" },
