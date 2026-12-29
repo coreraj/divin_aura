@@ -877,6 +877,17 @@
     "divineaura_collection_tabs_TVU86a": {
       "type": "divineaura-collection-tabs",
       "blocks": {
+        "tab_ag7Qzc": {
+          "type": "tab",
+          "settings": {
+            "label": "{{ block.settings.collection.title }}",
+            "collection": "tumbles-palm-stones",
+            "products": [],
+            "product_limit": 0,
+            "link_label": "",
+            "link": ""
+          }
+        },
         "tab_LeJE6w": {
           "type": "tab",
           "settings": {
@@ -891,118 +902,74 @@
         "tab_H3Ripy": {
           "type": "tab",
           "settings": {
-            "label": "Bestsellers",
-            "collection": "",
+            "label": "{{ block.settings.collection.title }}",
+            "collection": "crystal-bracelets",
             "products": [],
             "product_limit": 0,
             "link_label": "",
             "link": ""
           }
         },
-        "tab_xGErQN": {
+        "tab_WQ8TcD": {
           "type": "tab",
           "settings": {
-            "label": "Rudraksha",
-            "collection": "",
+            "label": "{{ block.settings.collection.title }}",
+            "collection": "oval-faceted-bracelets",
             "products": [],
             "product_limit": 0,
             "link_label": "",
             "link": ""
           }
         },
-        "tab_i99fLc": {
+        "tab_HKgrCV": {
           "type": "tab",
           "settings": {
-            "label": "Bracelets",
-            "collection": "",
+            "label": "{{ block.settings.collection.title }}",
+            "collection": "pendants-anklets",
             "products": [],
             "product_limit": 0,
             "link_label": "",
             "link": ""
           }
         },
-        "tab_F36V7y": {
+        "tab_AWQhii": {
           "type": "tab",
           "settings": {
-            "label": "Zodiac",
-            "collection": "",
+            "label": "{{ block.settings.collection.title }}",
+            "collection": "premium-lifestyle-products",
             "products": [],
             "product_limit": 0,
             "link_label": "",
             "link": ""
           }
         },
-        "tab_ehqaiA": {
+        "tab_H6EPUf": {
           "type": "tab",
           "settings": {
-            "label": "Gemstones",
-            "collection": "",
+            "label": "{{ block.settings.collection.title }}",
+            "collection": "pyramids-towers",
             "products": [],
             "product_limit": 0,
             "link_label": "",
             "link": ""
           }
         },
-        "tab_qWchtD": {
+        "tab_BAKxUJ": {
           "type": "tab",
           "settings": {
-            "label": "Malas",
-            "collection": "",
+            "label": "{{ block.settings.collection.title }}",
+            "collection": "zodiac-rashi-bracelets",
             "products": [],
             "product_limit": 0,
             "link_label": "",
             "link": ""
           }
         },
-        "tab_kwCCg9": {
+        "tab_UQVX9a": {
           "type": "tab",
           "settings": {
-            "label": "Kavach",
-            "collection": "",
-            "products": [],
-            "product_limit": 0,
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "tab_cTFJkw": {
-          "type": "tab",
-          "settings": {
-            "label": "Jewellery",
-            "collection": "",
-            "products": [],
-            "product_limit": 0,
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "tab_RXYpT9": {
-          "type": "tab",
-          "settings": {
-            "label": "Pendants",
-            "collection": "",
-            "products": [],
-            "product_limit": 0,
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "tab_bybiAG": {
-          "type": "tab",
-          "settings": {
-            "label": "Yantras",
-            "collection": "",
-            "products": [],
-            "product_limit": 0,
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "tab_TVdNFx": {
-          "type": "tab",
-          "settings": {
-            "label": "Puja & Decor",
-            "collection": "",
+            "label": "{{ block.settings.collection.title }}",
+            "collection": "raw-crystals-clusters-geodes",
             "products": [],
             "product_limit": 0,
             "link_label": "",
@@ -1011,18 +978,15 @@
         }
       },
       "block_order": [
+        "tab_ag7Qzc",
         "tab_LeJE6w",
         "tab_H3Ripy",
-        "tab_xGErQN",
-        "tab_i99fLc",
-        "tab_F36V7y",
-        "tab_ehqaiA",
-        "tab_qWchtD",
-        "tab_kwCCg9",
-        "tab_cTFJkw",
-        "tab_RXYpT9",
-        "tab_bybiAG",
-        "tab_TVdNFx"
+        "tab_WQ8TcD",
+        "tab_HKgrCV",
+        "tab_AWQhii",
+        "tab_H6EPUf",
+        "tab_BAKxUJ",
+        "tab_UQVX9a"
       ],
       "name": "DivineAura shop tabs",
       "settings": {
