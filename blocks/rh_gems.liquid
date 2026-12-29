@@ -1,0 +1,61 @@
+{% if block.settings.enabled %}
+  <section class="rh-mega-col rh-gems" {{ block.shopify_attributes }}>
+    
+    <h3>{{ block.settings.title | escape }}</h3>
+    <div class="rh-gem-grid{% if block.settings.menu.links != blank %} rh-menu-items{% endif %}" style="--rh-cols:{{ block.settings.columns }}">
+      {% for item in block.settings.menu.links %}
+        {% assign title = item.title %}
+        {% assign url = item.url %}
+        {% render 'reference-text-links', item: item, title: title, url: url %}
+      {% endfor %}
+      {% content_for 'blocks' %}
+    </div>
+  </section>
+{% endif %}
+{% schema %}
+{
+  "name": "Gemstone items",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Show block",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Shop by Natural Gemstone"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Columns",
+      "default": 2,
+      "min": 1,
+      "max": 5,
+      "step": 1
+    }
+  ],
+  "blocks": [
+    {
+      "type": "rh_item"
+    },
+    {
+      "type": "rh_gem_set"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gemstone items"
+    }
+  ]
+}
+{% endschema %}

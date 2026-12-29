@@ -1,0 +1,190 @@
+{% if block.settings.enabled %}
+  <div class="rh-gem-set" {{ block.shopify_attributes }}>
+    {% for index in (1..5) %}
+      {% liquid
+        assign title_id = 'title' | append: index
+        assign url_id = 'url' | append: index
+        assign title = block.settings[title_id]
+        assign url = block.settings[url_id]
+        assign image_id = 'image' | append: index
+        assign subtitle_id = 'subtitle' | append: index
+        assign source_id = 'source' | append: index
+        assign picture = block.settings[image_id]
+        assign subtitle = block.settings[subtitle_id]
+        assign source = block.settings[source_id]
+      %}
+      {% if title != blank and url != blank %}
+        {% render 'reference-text-links', title: title, subtitle: subtitle, url: url, picture: picture, source: source %}
+      {% endif %}
+    {% endfor %}
+  </div>
+{% endif %}
+{% schema %}
+{
+  "name": "Gemstone group",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Show block",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Group name"
+    },
+    {
+      "type": "header",
+      "content": "Fallback item 1"
+    },
+    {
+      "type": "text",
+      "id": "title1",
+      "label": "Item title"
+    },
+    {
+      "type": "url",
+      "id": "url1",
+      "label": "Destination"
+    },
+    {
+      "type": "text",
+      "id": "subtitle1",
+      "label": "Subtitle"
+    },
+    {
+      "type": "image_picker",
+      "id": "image1",
+      "label": "Image override"
+    },
+    {
+      "type": "text",
+      "id": "source1",
+      "label": "Original image URL or asset"
+    },
+    {
+      "type": "header",
+      "content": "Fallback item 2"
+    },
+    {
+      "type": "text",
+      "id": "title2",
+      "label": "Item title"
+    },
+    {
+      "type": "url",
+      "id": "url2",
+      "label": "Destination"
+    },
+    {
+      "type": "text",
+      "id": "subtitle2",
+      "label": "Subtitle"
+    },
+    {
+      "type": "image_picker",
+      "id": "image2",
+      "label": "Image override"
+    },
+    {
+      "type": "text",
+      "id": "source2",
+      "label": "Original image URL or asset"
+    },
+    {
+      "type": "header",
+      "content": "Fallback item 3"
+    },
+    {
+      "type": "text",
+      "id": "title3",
+      "label": "Item title"
+    },
+    {
+      "type": "url",
+      "id": "url3",
+      "label": "Destination"
+    },
+    {
+      "type": "text",
+      "id": "subtitle3",
+      "label": "Subtitle"
+    },
+    {
+      "type": "image_picker",
+      "id": "image3",
+      "label": "Image override"
+    },
+    {
+      "type": "text",
+      "id": "source3",
+      "label": "Original image URL or asset"
+    },
+    {
+      "type": "header",
+      "content": "Fallback item 4"
+    },
+    {
+      "type": "text",
+      "id": "title4",
+      "label": "Item title"
+    },
+    {
+      "type": "url",
+      "id": "url4",
+      "label": "Destination"
+    },
+    {
+      "type": "text",
+      "id": "subtitle4",
+      "label": "Subtitle"
+    },
+    {
+      "type": "image_picker",
+      "id": "image4",
+      "label": "Image override"
+    },
+    {
+      "type": "text",
+      "id": "source4",
+      "label": "Original image URL or asset"
+    },
+    {
+      "type": "header",
+      "content": "Fallback item 5"
+    },
+    {
+      "type": "text",
+      "id": "title5",
+      "label": "Item title"
+    },
+    {
+      "type": "url",
+      "id": "url5",
+      "label": "Destination"
+    },
+    {
+      "type": "text",
+      "id": "subtitle5",
+      "label": "Subtitle"
+    },
+    {
+      "type": "image_picker",
+      "id": "image5",
+      "label": "Image override"
+    },
+    {
+      "type": "text",
+      "id": "source5",
+      "label": "Original image URL or asset"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gemstone group"
+    }
+  ]
+}
+{% endschema %}

@@ -521,6 +521,8 @@ class MenuDrawer extends HTMLElement {
 
   onFocusOut() {
     setTimeout(() => {
+      const panel = document.activeElement?.closest('[data-rh-drawer-panel]');
+      if (panel && panel.closest('[data-reference-header]')?.contains(this)) return;
       if (this.mainDetailsToggle.hasAttribute('open') && !this.mainDetailsToggle.contains(document.activeElement))
         this.closeMenuDrawer();
     });

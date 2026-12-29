@@ -1,0 +1,55 @@
+{% if block.settings.enabled %}
+  {% assign resource = block.settings.product | default: block.settings.collection %}
+  {% assign title = block.settings.title | default: resource.title %}
+  {% assign url = block.settings.url | default: resource.url %}
+  {% render 'reference-text-links', title: title, subtitle: block.settings.subtitle, url: url, picture: block.settings.image, resource: resource, attributes: block.shopify_attributes %}
+{% endif %}
+{% schema %}
+{
+  "name": "Gemstone item",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Show block",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Item title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle"
+    },
+    {
+      "type": "url",
+      "id": "url",
+      "label": "Destination"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image override"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gemstone item"
+    }
+  ]
+}
+{% endschema %}

@@ -1,1 +1,761 @@
-{"type":"header","name":"Header","sections":{"header":{"type":"header","blocks":{"goldrings":{"type":"reference_mega","settings":{"trigger":"Gold Rings","gem_title":"Shop by Natural Gemstone","gem_menu":"","columns":"2","style_title":"By Design & Metal","budget_tag":"Budget Selection","price_title":"Shop by Price","feature_badge":"18kt Gold","feature_tag":"Natural Diamond","feature_title":"Diamond Rings","feature_desc":"Natural diamonds crafted in 18kt Hallmark gold.","feature_cta":"Explore Diamond Rings →","feature_url":"\/collections\/diamond-rings","promo_badge":"Live HD Preview","promo_title":"Talk to a Gemstone Expert","promo_desc":"See your gemstone ring live on a one-on-one video call before you buy.","promo_cta":"Book Video Call","promo_url":"\/pages\/consultation","trust_tag":"Our Promise","trust_title":"100% Certified Natural","trust_items":"Brand Certified\nFree Resizing\n7-Day Easy Return\n30-Day Exchange","show_promo":true,"show_trust":true,"sample_gems":"Blue Sapphire|Neelam|\/collections\/blue-sapphire-gold-rings|https:\/\/myragems.com\/cdn\/shop\/t\/92\/assets\/mvm-gold-ring-blue-sapphire.webp?v=131027825873668179581796301173\nEmerald|Panna|\/collections\/emerald-gold-rings|https:\/\/myragems.com\/cdn\/shop\/t\/92\/assets\/mvm-gold-ring-emerald.webp?v=167595617747865623161796301171\nCoral|Moonga|\/collections\/coral-gold-rings|https:\/\/myragems.com\/cdn\/shop\/t\/92\/assets\/mvm-gold-ring-coral.webp?v=29692739764078809991796301173\nYellow Sapphire|Pukhraj|\/collections\/yellow-sapphire-gold-rings|https:\/\/myragems.com\/cdn\/shop\/t\/92\/assets\/mvm-gold-ring-yellow-sapphire.webp?v=52419234010635012451796301171\nPearl|Moti|\/collections\/pearl-gold-rings|https:\/\/myragems.com\/cdn\/shop\/t\/92\/assets\/mvm-gold-ring-pearl.webp?v=17275324445468539781796301171\nRuby|Manik|\/collections\/ruby-gold-rings|https:\/\/myragems.com\/cdn\/shop\/t\/92\/assets\/mvm-gold-ring-ruby.webp?v=158257710748332894451796301171\nNavratna|Navgrah|\/collections\/navratna-gold-rings|https:\/\/myragems.com\/cdn\/shop\/t\/92\/assets\/mvm-gold-ring-navratna.webp?v=169414474929266988441796301173\nHessonite|Gomed|\/collections\/hessonite-gold-rings|https:\/\/myragems.com\/cdn\/shop\/t\/92\/assets\/mvm-gold-ring-hessonite.webp?v=119923064502627874351796301173\nOpal|Doodhiya|\/collections\/opal-gold-rings|https:\/\/myragems.com\/cdn\/shop\/t\/92\/assets\/mvm-gold-ring-opal.webp?v=144403062243181450051796301171\nWhite Sapphire|Safed Pukhraj|\/collections\/white-sapphire-gold-rings|https:\/\/myragems.com\/cdn\/shop\/t\/92\/assets\/mvm-gold-ring-white-sapphire.webp?v=67972719740257186021796301171","sample_styles":"All Gold Rings (18kt)|\/collections\/gold-rings\nDiamond Gold Rings|\/collections\/diamond-rings\nMen's Gold Gemstone Rings|\/collections\/gold-rings?filter.p.m.custom.target_gender=Male\nWomen's Gold Gemstone Rings|\/collections\/gold-rings?filter.p.m.custom.target_gender=Female","sample_prices":"₹50k - ₹1L|\/collections\/gold-rings?filter.v.price.gte=50000&filter.v.price.lte=100000\n₹1L - ₹1.5L|\/collections\/gold-rings?filter.v.price.gte=100000&filter.v.price.lte=150000\n₹1.5L - ₹2L|\/collections\/gold-rings?filter.v.price.gte=150000&filter.v.price.lte=200000\n₹2L - ₹2.5L|\/collections\/gold-rings?filter.v.price.gte=200000&filter.v.price.lte=250000\n₹2.5L - ₹3L|\/collections\/gold-rings?filter.v.price.gte=250000&filter.v.price.lte=300000\nAbove ₹3L|\/collections\/gold-rings?filter.v.price.gte=300000","sample_feature":"https:\/\/myragems.com\/cdn\/shop\/t\/92\/assets\/mvm-gold-ring-diamond.webp?v=8651439863190140071796301173","sample_promo":"https:\/\/myragems.com\/cdn\/shop\/files\/myra-blue-sapphire-ring-in-925-silver-close-up-1220n4.webp?v=1786175220&width=500","feature_enabled":true}},"silverrings":{"type":"reference_mega","settings":{"trigger":"Silver Rings","gem_title":"Shop by Natural Gemstone","gem_menu":"","columns":"3","style_title":"By Design & Metal","budget_tag":"Budget Selection","price_title":"Shop by Price","feature_badge":"18kt Gold","feature_tag":"Natural Diamond","feature_title":"Diamond Rings","feature_desc":"Natural diamonds crafted in 18kt Hallmark gold.","feature_cta":"Explore Diamond Rings →","feature_url":"","promo_badge":"Live HD Preview","promo_title":"Talk to a Gemstone Expert","promo_desc":"See your gemstone ring live on a one-on-one video call before you buy.","promo_cta":"Book Video Call","promo_url":"\/pages\/consultation","trust_tag":"Our Promise","trust_title":"100% Certified Natural","trust_items":"Brand Certified\nFree Resizing\n7-Day Easy Return\n30-Day Exchange","show_promo":true,"show_trust":true,"sample_gems":"Blue Sapphire|Neelam|\/collections\/blue-sapphire-silver-rings|reference-silver-1.png\nEmerald|Panna|\/collections\/emerald-silver-rings|reference-silver-2.png\nCoral|Moonga|\/collections\/coral-silver-rings|reference-silver-3.png\nYellow Sapphire|Pukhraj|\/collections\/yellow-sapphire-silver-rings|reference-silver-4.png\nPearl|Moti|\/collections\/pearl-silver-rings|reference-silver-5.png\nRuby|Manik|\/collections\/ruby-silver-rings|reference-silver-6.png\nNavratna|Navgrah|\/collections\/navratna-silver-rings|reference-silver-7.png\nOpal|Doodhiya|\/collections\/opal-silver-rings|reference-silver-8.png\nAmethyst|Jamuniya|\/collections\/amethyst-silver-rings|reference-silver-9.png\nCat’s Eye|Lehsunia|\/collections\/cats-eye-silver-rings|reference-silver-10.png\nHessonite|Gomed|\/collections\/hessonite-silver-rings|reference-silver-11.png\nCitrine|Sunhela|\/collections\/citrine-silver-rings|reference-silver-12.png\nGolden Topaz|Sunahara Pukhraj|\/collections\/golden-topaz-silver-rings|reference-silver-13.png\nTurquoise|Firoza|\/collections\/turquoise-silver-rings|reference-silver-14.png\nOther Gemstone Rings|Special Collection|\/collections\/other-gemstone-rings-silver-rings|reference-silver-15.png","sample_styles":"All 925 Silver Rings|\/collections\/silver-rings\nMen’s Gemstone Rings|\/collections\/silver-rings?filter.p.m.custom.target_gender=Male\nWomen’s Gemstone Rings|\/collections\/silver-rings?filter.p.m.custom.target_gender=Female\nOther Gemstone Rings|\/collections\/silver-rings","sample_prices":"Under ₹15k|\/collections\/silver-rings?filter.v.price.gte=0&filter.v.price.lte=15000\n₹15k - ₹25k|\/collections\/silver-rings?filter.v.price.gte=15000&filter.v.price.lte=25000\n₹25k - ₹40k|\/collections\/silver-rings?filter.v.price.gte=25000&filter.v.price.lte=40000\n₹40k - ₹60k|\/collections\/silver-rings?filter.v.price.gte=40000&filter.v.price.lte=60000\n₹60k - ₹1L|\/collections\/silver-rings?filter.v.price.gte=60000&filter.v.price.lte=100000\nAbove ₹1L|\/collections\/silver-rings?filter.v.price.gte=100000&filter.v.price.lte=99999999","sample_feature":"","sample_promo":"https:\/\/myragems.com\/cdn\/shop\/files\/myra-blue-sapphire-ring-in-925-silver-close-up-1220n4.webp?v=1786175220&width=500","feature_enabled":false}},"utilitylinks":{"type":"utility_links","settings":{"menu":""}},"servicelinks":{"type":"service_links","settings":{"menu":""}},"goldstyle":{"type":"style_links","settings":{"trigger":"Gold Rings","menu":""}},"goldprice":{"type":"price_links","settings":{"trigger":"Gold Rings","menu":""}},"silverstyle":{"type":"style_links","settings":{"trigger":"Silver Rings","menu":""}},"silverprice":{"type":"price_links","settings":{"trigger":"Silver Rings","menu":""}}},"block_order":["goldrings","silverrings","utilitylinks","servicelinks","goldstyle","goldprice","silverstyle","silverprice"],"custom_css":["a.rh-consult {display: none;}"],"settings":{"reference_layout":true,"reference_demo":true,"reference_nav":"Rudraksha|\/collections\/natural-rudraksha\nBracelets & Malas|\/collections\/bracelets\nGemstones|\/collections\/gemstones\nRashi & Remedies|\/collections\/all\nCollections|\/collections\/all\nGifts|\/collections\/gift\nPuja & Vastu|\/collections\/all\nJewellery|\/collections\/all\nVault|\/collections\/gemstone-vault\nSale|\/collections\/all","reference_utility":"By Astro Arun Pandit|\/pages\/about-us\nCheck Certificate|\/pages\/check-certificate\nFree Delivery Across India|\/pages\/shipping-policy\nInternational Delivery Terms|\/pages\/custom-duty-taxes\nCustomer Reviews|\/pages\/customer-reviews","reference_service":"Track Order|\/pages\/track-order\nHelp|\/pages\/faqs","reference_brand":"GEMSMANTRA","show_utility":true,"utility_fallback":"Real · Authentic · Trusted","phone":"+91 8**** ******","phone_caption":"Contact our team for product guidance","consultation_label":"Gemstone Consultation","consultation_url":"\/pages\/consultation","reference_logo":"shopify:\/\/shop_images\/logo_text_Edited.png","use_global_logo_width":false,"reference_logo_width":220,"brand_tagline":"Real · Authentic · Trusted","use_custom_header_width":false,"reference_width":1520,"mega_width":1380,"row_height":74,"top_height":35,"nav_height":54,"nav_size":13,"reference_accent":"#681b24","reference_gold":"#a8753e","top_text_color":"#f5dfce","hover_menu":true,"sale_label":"Sale","search_placeholder":"Search “Yellow Sapphire”","logo_position":"middle-center","mobile_logo_position":"center","menu":"main-menu","menu_type_desktop":"mega","sticky_header_type":"on-scroll-up","show_line_separator":true,"color_scheme":"scheme-2","menu_color_scheme":"scheme-2","enable_country_selector":true,"enable_language_selector":true,"margin_bottom":0,"padding_top":0,"padding_bottom":0}}},"order":["header"]}
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "header": {
+      "type": "header",
+      "blocks": {
+        "gemstones": {
+          "type": "rh_menu",
+          "settings": {
+            "title": "Gemstones",
+            "position": 3
+          },
+          "blocks": {
+            "gemstonesgoldrings": {
+              "type": "rh_tab",
+              "settings": {
+                "title": "Gold Rings"
+              },
+              "blocks": {
+                "gemstonesgoldringsgems": {
+                  "type": "rh_gems",
+                  "settings": {
+                    "title": "Shop by Natural Gemstone",
+                    "columns": 2
+                  },
+                  "blocks": {
+                    "gemstonesgoldringsgemsset0": {
+                      "type": "rh_gem_set",
+                      "settings": {
+                        "title": "Blue Sapphire – Pearl",
+                        "title1": "Blue Sapphire",
+                        "url1": "/collections/blue-sapphire-gold-rings",
+                        "source1": "https://myragems.com/cdn/shop/t/92/assets/mvm-gold-ring-blue-sapphire.webp?v=131027825873668179581796301173",
+                        "subtitle1": "Neelam",
+                        "title2": "Emerald",
+                        "url2": "/collections/emerald-gold-rings",
+                        "source2": "https://myragems.com/cdn/shop/t/92/assets/mvm-gold-ring-emerald.webp?v=167595617747865623161796301171",
+                        "subtitle2": "Panna",
+                        "title3": "Coral",
+                        "url3": "/collections/coral-gold-rings",
+                        "source3": "https://myragems.com/cdn/shop/t/92/assets/mvm-gold-ring-coral.webp?v=29692739764078809991796301173",
+                        "subtitle3": "Moonga",
+                        "title4": "Yellow Sapphire",
+                        "url4": "/collections/yellow-sapphire-gold-rings",
+                        "source4": "https://myragems.com/cdn/shop/t/92/assets/mvm-gold-ring-yellow-sapphire.webp?v=52419234010635012451796301171",
+                        "subtitle4": "Pukhraj",
+                        "title5": "Pearl",
+                        "url5": "/collections/pearl-gold-rings",
+                        "source5": "https://myragems.com/cdn/shop/t/92/assets/mvm-gold-ring-pearl.webp?v=17275324445468539781796301171",
+                        "subtitle5": "Moti"
+                      }
+                    },
+                    "gemstonesgoldringsgemsset1": {
+                      "type": "rh_gem_set",
+                      "settings": {
+                        "title": "Ruby – White Sapphire",
+                        "title1": "Ruby",
+                        "url1": "/collections/ruby-gold-rings",
+                        "source1": "https://myragems.com/cdn/shop/t/92/assets/mvm-gold-ring-ruby.webp?v=158257710748332894451796301171",
+                        "subtitle1": "Manik",
+                        "title2": "Navratna",
+                        "url2": "/collections/navratna-gold-rings",
+                        "source2": "https://myragems.com/cdn/shop/t/92/assets/mvm-gold-ring-navratna.webp?v=169414474929266988441796301173",
+                        "subtitle2": "Navgrah",
+                        "title3": "Hessonite",
+                        "url3": "/collections/hessonite-gold-rings",
+                        "source3": "https://myragems.com/cdn/shop/t/92/assets/mvm-gold-ring-hessonite.webp?v=119923064502627874351796301173",
+                        "subtitle3": "Gomed",
+                        "title4": "Opal",
+                        "url4": "/collections/opal-gold-rings",
+                        "source4": "https://myragems.com/cdn/shop/t/92/assets/mvm-gold-ring-opal.webp?v=144403062243181450051796301171",
+                        "subtitle4": "Doodhiya",
+                        "title5": "White Sapphire",
+                        "url5": "/collections/white-sapphire-gold-rings",
+                        "source5": "https://myragems.com/cdn/shop/t/92/assets/mvm-gold-ring-white-sapphire.webp?v=67972719740257186021796301171",
+                        "subtitle5": "Safed Pukhraj"
+                      }
+                    }
+                  },
+                  "block_order": [
+                    "gemstonesgoldringsgemsset0",
+                    "gemstonesgoldringsgemsset1"
+                  ]
+                },
+                "gemstonesgoldringsstyles": {
+                  "type": "rh_design",
+                  "settings": {
+                    "title": "By Design & Metal",
+                    "title1": "All Gold Rings (18kt)",
+                    "url1": "/collections/gold-rings",
+                    "title2": "Diamond Gold Rings",
+                    "url2": "/collections/diamond-rings",
+                    "title3": "Men's Gold Gemstone Rings",
+                    "url3": "/collections/gold-rings?filter.p.m.custom.target_gender=Male",
+                    "title4": "Women's Gold Gemstone Rings",
+                    "url4": "/collections/gold-rings?filter.p.m.custom.target_gender=Female"
+                  }
+                },
+                "gemstonesgoldringsprices": {
+                  "type": "rh_prices",
+                  "settings": {
+                    "title": "Shop by Price",
+                    "badge": "Budget Selection",
+                    "title1": "₹50k - ₹1L",
+                    "url1": "/collections/gold-rings?filter.v.price.gte=50000&filter.v.price.lte=100000",
+                    "title2": "₹1L - ₹1.5L",
+                    "url2": "/collections/gold-rings?filter.v.price.gte=100000&filter.v.price.lte=150000",
+                    "title3": "₹1.5L - ₹2L",
+                    "url3": "/collections/gold-rings?filter.v.price.gte=150000&filter.v.price.lte=200000",
+                    "title4": "₹2L - ₹2.5L",
+                    "url4": "/collections/gold-rings?filter.v.price.gte=200000&filter.v.price.lte=250000",
+                    "title5": "₹2.5L - ₹3L",
+                    "url5": "/collections/gold-rings?filter.v.price.gte=250000&filter.v.price.lte=300000",
+                    "title6": "Above ₹3L",
+                    "url6": "/collections/gold-rings?filter.v.price.gte=300000"
+                  }
+                },
+                "gemstonesgoldringsfeature": {
+                  "type": "rh_feature",
+                  "settings": {
+                    "feature_badge": "18kt Gold",
+                    "feature_tag": "Natural Diamond",
+                    "feature_title": "Diamond Rings",
+                    "feature_desc": "Natural diamonds crafted in 18kt Hallmark gold.",
+                    "feature_cta": "Explore Diamond Rings →",
+                    "feature_url": "/collections/diamond-rings",
+                    "sample_feature": "https://myragems.com/cdn/shop/t/92/assets/mvm-gold-ring-diamond.webp?v=8651439863190140071796301173",
+                    "enabled": true
+                  }
+                },
+                "gemstonesgoldringspromo": {
+                  "type": "rh_promo",
+                  "settings": {
+                    "promo_badge": "Live HD Preview",
+                    "promo_title": "Talk to a Gemstone Expert",
+                    "promo_desc": "See your gemstone ring live on a one-on-one video call before you buy.",
+                    "promo_cta": "Book Video Call",
+                    "promo_url": "/pages/consultation",
+                    "sample_promo": "https://myragems.com/cdn/shop/files/myra-blue-sapphire-ring-in-925-silver-close-up-1220n4.webp?v=1786175220&width=500"
+                  }
+                },
+                "gemstonesgoldringstrust": {
+                  "type": "rh_trust",
+                  "settings": {
+                    "trust_tag": "Our Promise",
+                    "trust_title": "100% Certified Natural",
+                    "trust_items": "Brand Certified\nFree Resizing\n7-Day Easy Return\n30-Day Exchange"
+                  }
+                }
+              },
+              "block_order": [
+                "gemstonesgoldringsgems",
+                "gemstonesgoldringsstyles",
+                "gemstonesgoldringsprices",
+                "gemstonesgoldringsfeature",
+                "gemstonesgoldringspromo",
+                "gemstonesgoldringstrust"
+              ]
+            },
+            "gemstonessilverrings": {
+              "type": "rh_tab",
+              "settings": {
+                "title": "Silver Rings"
+              },
+              "blocks": {
+                "gemstonessilverringsgems": {
+                  "type": "rh_gems",
+                  "settings": {
+                    "title": "Shop by Natural Gemstone",
+                    "columns": 3
+                  },
+                  "blocks": {
+                    "gemstonessilverringsgemsset0": {
+                      "type": "rh_gem_set",
+                      "settings": {
+                        "title": "Blue Sapphire – Pearl",
+                        "title1": "Blue Sapphire",
+                        "url1": "/collections/blue-sapphire-silver-rings",
+                        "source1": "reference-silver-1.png",
+                        "subtitle1": "Neelam",
+                        "title2": "Emerald",
+                        "url2": "/collections/emerald-silver-rings",
+                        "source2": "reference-silver-2.png",
+                        "subtitle2": "Panna",
+                        "title3": "Coral",
+                        "url3": "/collections/coral-silver-rings",
+                        "source3": "reference-silver-3.png",
+                        "subtitle3": "Moonga",
+                        "title4": "Yellow Sapphire",
+                        "url4": "/collections/yellow-sapphire-silver-rings",
+                        "source4": "reference-silver-4.png",
+                        "subtitle4": "Pukhraj",
+                        "title5": "Pearl",
+                        "url5": "/collections/pearl-silver-rings",
+                        "source5": "reference-silver-5.png",
+                        "subtitle5": "Moti"
+                      }
+                    },
+                    "gemstonessilverringsgemsset1": {
+                      "type": "rh_gem_set",
+                      "settings": {
+                        "title": "Ruby – Cat’s Eye",
+                        "title1": "Ruby",
+                        "url1": "/collections/ruby-silver-rings",
+                        "source1": "reference-silver-6.png",
+                        "subtitle1": "Manik",
+                        "title2": "Navratna",
+                        "url2": "/collections/navratna-silver-rings",
+                        "source2": "reference-silver-7.png",
+                        "subtitle2": "Navgrah",
+                        "title3": "Opal",
+                        "url3": "/collections/opal-silver-rings",
+                        "source3": "reference-silver-8.png",
+                        "subtitle3": "Doodhiya",
+                        "title4": "Amethyst",
+                        "url4": "/collections/amethyst-silver-rings",
+                        "source4": "reference-silver-9.png",
+                        "subtitle4": "Jamuniya",
+                        "title5": "Cat’s Eye",
+                        "url5": "/collections/cats-eye-silver-rings",
+                        "source5": "reference-silver-10.png",
+                        "subtitle5": "Lehsunia"
+                      }
+                    },
+                    "gemstonessilverringsgemsset2": {
+                      "type": "rh_gem_set",
+                      "settings": {
+                        "title": "Hessonite – Other Gemstone Rings",
+                        "title1": "Hessonite",
+                        "url1": "/collections/hessonite-silver-rings",
+                        "source1": "reference-silver-11.png",
+                        "subtitle1": "Gomed",
+                        "title2": "Citrine",
+                        "url2": "/collections/citrine-silver-rings",
+                        "source2": "reference-silver-12.png",
+                        "subtitle2": "Sunhela",
+                        "title3": "Golden Topaz",
+                        "url3": "/collections/golden-topaz-silver-rings",
+                        "source3": "reference-silver-13.png",
+                        "subtitle3": "Sunahara Pukhraj",
+                        "title4": "Turquoise",
+                        "url4": "/collections/turquoise-silver-rings",
+                        "source4": "reference-silver-14.png",
+                        "subtitle4": "Firoza",
+                        "title5": "Other Gemstone Rings",
+                        "url5": "/collections/other-gemstone-rings-silver-rings",
+                        "source5": "reference-silver-15.png",
+                        "subtitle5": "Special Collection"
+                      }
+                    }
+                  },
+                  "block_order": [
+                    "gemstonessilverringsgemsset0",
+                    "gemstonessilverringsgemsset1",
+                    "gemstonessilverringsgemsset2"
+                  ]
+                },
+                "gemstonessilverringsstyles": {
+                  "type": "rh_design",
+                  "settings": {
+                    "title": "By Design & Metal",
+                    "title1": "All 925 Silver Rings",
+                    "url1": "/collections/silver-rings",
+                    "title2": "Men’s Gemstone Rings",
+                    "url2": "/collections/silver-rings?filter.p.m.custom.target_gender=Male",
+                    "title3": "Women’s Gemstone Rings",
+                    "url3": "/collections/silver-rings?filter.p.m.custom.target_gender=Female",
+                    "title4": "Other Gemstone Rings",
+                    "url4": "/collections/silver-rings"
+                  }
+                },
+                "gemstonessilverringsprices": {
+                  "type": "rh_prices",
+                  "settings": {
+                    "title": "Shop by Price",
+                    "badge": "Budget Selection",
+                    "title1": "Under ₹15k",
+                    "url1": "/collections/silver-rings?filter.v.price.gte=0&filter.v.price.lte=15000",
+                    "title2": "₹15k - ₹25k",
+                    "url2": "/collections/silver-rings?filter.v.price.gte=15000&filter.v.price.lte=25000",
+                    "title3": "₹25k - ₹40k",
+                    "url3": "/collections/silver-rings?filter.v.price.gte=25000&filter.v.price.lte=40000",
+                    "title4": "₹40k - ₹60k",
+                    "url4": "/collections/silver-rings?filter.v.price.gte=40000&filter.v.price.lte=60000",
+                    "title5": "₹60k - ₹1L",
+                    "url5": "/collections/silver-rings?filter.v.price.gte=60000&filter.v.price.lte=100000",
+                    "title6": "Above ₹1L",
+                    "url6": "/collections/silver-rings?filter.v.price.gte=100000&filter.v.price.lte=99999999"
+                  }
+                },
+                "gemstonessilverringsfeature": {
+                  "type": "rh_feature",
+                  "settings": {
+                    "feature_badge": "18kt Gold",
+                    "feature_tag": "Natural Diamond",
+                    "feature_title": "Diamond Rings",
+                    "feature_desc": "Natural diamonds crafted in 18kt Hallmark gold.",
+                    "feature_cta": "Explore Diamond Rings →",
+                    "enabled": false
+                  }
+                },
+                "gemstonessilverringspromo": {
+                  "type": "rh_promo",
+                  "settings": {
+                    "promo_badge": "Live HD Preview",
+                    "promo_title": "Talk to a Gemstone Expert",
+                    "promo_desc": "See your gemstone ring live on a one-on-one video call before you buy.",
+                    "promo_cta": "Book Video Call",
+                    "promo_url": "/pages/consultation",
+                    "sample_promo": "https://myragems.com/cdn/shop/files/myra-blue-sapphire-ring-in-925-silver-close-up-1220n4.webp?v=1786175220&width=500"
+                  }
+                },
+                "gemstonessilverringstrust": {
+                  "type": "rh_trust",
+                  "settings": {
+                    "trust_tag": "Our Promise",
+                    "trust_title": "100% Certified Natural",
+                    "trust_items": "Brand Certified\nFree Resizing\n7-Day Easy Return\n30-Day Exchange"
+                  }
+                }
+              },
+              "block_order": [
+                "gemstonessilverringsgems",
+                "gemstonessilverringsstyles",
+                "gemstonessilverringsprices",
+                "gemstonessilverringsfeature",
+                "gemstonessilverringspromo",
+                "gemstonessilverringstrust"
+              ]
+            }
+          },
+          "block_order": [
+            "gemstonesgoldrings",
+            "gemstonessilverrings"
+          ]
+        },
+        "jewellery": {
+          "type": "rh_menu",
+          "settings": {
+            "title": "Jewellery",
+            "position": 8
+          },
+          "blocks": {
+            "jewellerygoldrings": {
+              "type": "rh_tab",
+              "settings": {
+                "title": "Gold Rings"
+              },
+              "blocks": {
+                "jewellerygoldringsgems": {
+                  "type": "rh_gems",
+                  "settings": {
+                    "title": "Shop by Natural Gemstone",
+                    "columns": 2
+                  },
+                  "blocks": {
+                    "jewellerygoldringsgemsset0": {
+                      "type": "rh_gem_set",
+                      "settings": {
+                        "title": "Blue Sapphire – Pearl",
+                        "title1": "Blue Sapphire",
+                        "url1": "/collections/blue-sapphire-gold-rings",
+                        "source1": "https://myragems.com/cdn/shop/t/92/assets/mvm-gold-ring-blue-sapphire.webp?v=131027825873668179581796301173",
+                        "subtitle1": "Neelam",
+                        "title2": "Emerald",
+                        "url2": "/collections/emerald-gold-rings",
+                        "source2": "https://myragems.com/cdn/shop/t/92/assets/mvm-gold-ring-emerald.webp?v=167595617747865623161796301171",
+                        "subtitle2": "Panna",
+                        "title3": "Coral",
+                        "url3": "/collections/coral-gold-rings",
+                        "source3": "https://myragems.com/cdn/shop/t/92/assets/mvm-gold-ring-coral.webp?v=29692739764078809991796301173",
+                        "subtitle3": "Moonga",
+                        "title4": "Yellow Sapphire",
+                        "url4": "/collections/yellow-sapphire-gold-rings",
+                        "source4": "https://myragems.com/cdn/shop/t/92/assets/mvm-gold-ring-yellow-sapphire.webp?v=52419234010635012451796301171",
+                        "subtitle4": "Pukhraj",
+                        "title5": "Pearl",
+                        "url5": "/collections/pearl-gold-rings",
+                        "source5": "https://myragems.com/cdn/shop/t/92/assets/mvm-gold-ring-pearl.webp?v=17275324445468539781796301171",
+                        "subtitle5": "Moti"
+                      }
+                    },
+                    "jewellerygoldringsgemsset1": {
+                      "type": "rh_gem_set",
+                      "settings": {
+                        "title": "Ruby – White Sapphire",
+                        "title1": "Ruby",
+                        "url1": "/collections/ruby-gold-rings",
+                        "source1": "https://myragems.com/cdn/shop/t/92/assets/mvm-gold-ring-ruby.webp?v=158257710748332894451796301171",
+                        "subtitle1": "Manik",
+                        "title2": "Navratna",
+                        "url2": "/collections/navratna-gold-rings",
+                        "source2": "https://myragems.com/cdn/shop/t/92/assets/mvm-gold-ring-navratna.webp?v=169414474929266988441796301173",
+                        "subtitle2": "Navgrah",
+                        "title3": "Hessonite",
+                        "url3": "/collections/hessonite-gold-rings",
+                        "source3": "https://myragems.com/cdn/shop/t/92/assets/mvm-gold-ring-hessonite.webp?v=119923064502627874351796301173",
+                        "subtitle3": "Gomed",
+                        "title4": "Opal",
+                        "url4": "/collections/opal-gold-rings",
+                        "source4": "https://myragems.com/cdn/shop/t/92/assets/mvm-gold-ring-opal.webp?v=144403062243181450051796301171",
+                        "subtitle4": "Doodhiya",
+                        "title5": "White Sapphire",
+                        "url5": "/collections/white-sapphire-gold-rings",
+                        "source5": "https://myragems.com/cdn/shop/t/92/assets/mvm-gold-ring-white-sapphire.webp?v=67972719740257186021796301171",
+                        "subtitle5": "Safed Pukhraj"
+                      }
+                    }
+                  },
+                  "block_order": [
+                    "jewellerygoldringsgemsset0",
+                    "jewellerygoldringsgemsset1"
+                  ]
+                },
+                "jewellerygoldringsstyles": {
+                  "type": "rh_design",
+                  "settings": {
+                    "title": "By Design & Metal",
+                    "title1": "All Gold Rings (18kt)",
+                    "url1": "/collections/gold-rings",
+                    "title2": "Diamond Gold Rings",
+                    "url2": "/collections/diamond-rings",
+                    "title3": "Men's Gold Gemstone Rings",
+                    "url3": "/collections/gold-rings?filter.p.m.custom.target_gender=Male",
+                    "title4": "Women's Gold Gemstone Rings",
+                    "url4": "/collections/gold-rings?filter.p.m.custom.target_gender=Female"
+                  }
+                },
+                "jewellerygoldringsprices": {
+                  "type": "rh_prices",
+                  "settings": {
+                    "title": "Shop by Price",
+                    "badge": "Budget Selection",
+                    "title1": "₹50k - ₹1L",
+                    "url1": "/collections/gold-rings?filter.v.price.gte=50000&filter.v.price.lte=100000",
+                    "title2": "₹1L - ₹1.5L",
+                    "url2": "/collections/gold-rings?filter.v.price.gte=100000&filter.v.price.lte=150000",
+                    "title3": "₹1.5L - ₹2L",
+                    "url3": "/collections/gold-rings?filter.v.price.gte=150000&filter.v.price.lte=200000",
+                    "title4": "₹2L - ₹2.5L",
+                    "url4": "/collections/gold-rings?filter.v.price.gte=200000&filter.v.price.lte=250000",
+                    "title5": "₹2.5L - ₹3L",
+                    "url5": "/collections/gold-rings?filter.v.price.gte=250000&filter.v.price.lte=300000",
+                    "title6": "Above ₹3L",
+                    "url6": "/collections/gold-rings?filter.v.price.gte=300000"
+                  }
+                },
+                "jewellerygoldringsfeature": {
+                  "type": "rh_feature",
+                  "settings": {
+                    "feature_badge": "18kt Gold",
+                    "feature_tag": "Natural Diamond",
+                    "feature_title": "Diamond Rings",
+                    "feature_desc": "Natural diamonds crafted in 18kt Hallmark gold.",
+                    "feature_cta": "Explore Diamond Rings →",
+                    "feature_url": "/collections/diamond-rings",
+                    "sample_feature": "https://myragems.com/cdn/shop/t/92/assets/mvm-gold-ring-diamond.webp?v=8651439863190140071796301173",
+                    "enabled": true
+                  }
+                },
+                "jewellerygoldringspromo": {
+                  "type": "rh_promo",
+                  "settings": {
+                    "promo_badge": "Live HD Preview",
+                    "promo_title": "Talk to a Gemstone Expert",
+                    "promo_desc": "See your gemstone ring live on a one-on-one video call before you buy.",
+                    "promo_cta": "Book Video Call",
+                    "promo_url": "/pages/consultation",
+                    "sample_promo": "https://myragems.com/cdn/shop/files/myra-blue-sapphire-ring-in-925-silver-close-up-1220n4.webp?v=1786175220&width=500"
+                  }
+                },
+                "jewellerygoldringstrust": {
+                  "type": "rh_trust",
+                  "settings": {
+                    "trust_tag": "Our Promise",
+                    "trust_title": "100% Certified Natural",
+                    "trust_items": "Brand Certified\nFree Resizing\n7-Day Easy Return\n30-Day Exchange"
+                  }
+                }
+              },
+              "block_order": [
+                "jewellerygoldringsgems",
+                "jewellerygoldringsstyles",
+                "jewellerygoldringsprices",
+                "jewellerygoldringsfeature",
+                "jewellerygoldringspromo",
+                "jewellerygoldringstrust"
+              ]
+            },
+            "jewellerysilverrings": {
+              "type": "rh_tab",
+              "settings": {
+                "title": "Silver Rings"
+              },
+              "blocks": {
+                "jewellerysilverringsgems": {
+                  "type": "rh_gems",
+                  "settings": {
+                    "title": "Shop by Natural Gemstone",
+                    "columns": 3
+                  },
+                  "blocks": {
+                    "jewellerysilverringsgemsset0": {
+                      "type": "rh_gem_set",
+                      "settings": {
+                        "title": "Blue Sapphire – Pearl",
+                        "title1": "Blue Sapphire",
+                        "url1": "/collections/blue-sapphire-silver-rings",
+                        "source1": "reference-silver-1.png",
+                        "subtitle1": "Neelam",
+                        "title2": "Emerald",
+                        "url2": "/collections/emerald-silver-rings",
+                        "source2": "reference-silver-2.png",
+                        "subtitle2": "Panna",
+                        "title3": "Coral",
+                        "url3": "/collections/coral-silver-rings",
+                        "source3": "reference-silver-3.png",
+                        "subtitle3": "Moonga",
+                        "title4": "Yellow Sapphire",
+                        "url4": "/collections/yellow-sapphire-silver-rings",
+                        "source4": "reference-silver-4.png",
+                        "subtitle4": "Pukhraj",
+                        "title5": "Pearl",
+                        "url5": "/collections/pearl-silver-rings",
+                        "source5": "reference-silver-5.png",
+                        "subtitle5": "Moti"
+                      }
+                    },
+                    "jewellerysilverringsgemsset1": {
+                      "type": "rh_gem_set",
+                      "settings": {
+                        "title": "Ruby – Cat’s Eye",
+                        "title1": "Ruby",
+                        "url1": "/collections/ruby-silver-rings",
+                        "source1": "reference-silver-6.png",
+                        "subtitle1": "Manik",
+                        "title2": "Navratna",
+                        "url2": "/collections/navratna-silver-rings",
+                        "source2": "reference-silver-7.png",
+                        "subtitle2": "Navgrah",
+                        "title3": "Opal",
+                        "url3": "/collections/opal-silver-rings",
+                        "source3": "reference-silver-8.png",
+                        "subtitle3": "Doodhiya",
+                        "title4": "Amethyst",
+                        "url4": "/collections/amethyst-silver-rings",
+                        "source4": "reference-silver-9.png",
+                        "subtitle4": "Jamuniya",
+                        "title5": "Cat’s Eye",
+                        "url5": "/collections/cats-eye-silver-rings",
+                        "source5": "reference-silver-10.png",
+                        "subtitle5": "Lehsunia"
+                      }
+                    },
+                    "jewellerysilverringsgemsset2": {
+                      "type": "rh_gem_set",
+                      "settings": {
+                        "title": "Hessonite – Other Gemstone Rings",
+                        "title1": "Hessonite",
+                        "url1": "/collections/hessonite-silver-rings",
+                        "source1": "reference-silver-11.png",
+                        "subtitle1": "Gomed",
+                        "title2": "Citrine",
+                        "url2": "/collections/citrine-silver-rings",
+                        "source2": "reference-silver-12.png",
+                        "subtitle2": "Sunhela",
+                        "title3": "Golden Topaz",
+                        "url3": "/collections/golden-topaz-silver-rings",
+                        "source3": "reference-silver-13.png",
+                        "subtitle3": "Sunahara Pukhraj",
+                        "title4": "Turquoise",
+                        "url4": "/collections/turquoise-silver-rings",
+                        "source4": "reference-silver-14.png",
+                        "subtitle4": "Firoza",
+                        "title5": "Other Gemstone Rings",
+                        "url5": "/collections/other-gemstone-rings-silver-rings",
+                        "source5": "reference-silver-15.png",
+                        "subtitle5": "Special Collection"
+                      }
+                    }
+                  },
+                  "block_order": [
+                    "jewellerysilverringsgemsset0",
+                    "jewellerysilverringsgemsset1",
+                    "jewellerysilverringsgemsset2"
+                  ]
+                },
+                "jewellerysilverringsstyles": {
+                  "type": "rh_design",
+                  "settings": {
+                    "title": "By Design & Metal",
+                    "title1": "All 925 Silver Rings",
+                    "url1": "/collections/silver-rings",
+                    "title2": "Men’s Gemstone Rings",
+                    "url2": "/collections/silver-rings?filter.p.m.custom.target_gender=Male",
+                    "title3": "Women’s Gemstone Rings",
+                    "url3": "/collections/silver-rings?filter.p.m.custom.target_gender=Female",
+                    "title4": "Other Gemstone Rings",
+                    "url4": "/collections/silver-rings"
+                  }
+                },
+                "jewellerysilverringsprices": {
+                  "type": "rh_prices",
+                  "settings": {
+                    "title": "Shop by Price",
+                    "badge": "Budget Selection",
+                    "title1": "Under ₹15k",
+                    "url1": "/collections/silver-rings?filter.v.price.gte=0&filter.v.price.lte=15000",
+                    "title2": "₹15k - ₹25k",
+                    "url2": "/collections/silver-rings?filter.v.price.gte=15000&filter.v.price.lte=25000",
+                    "title3": "₹25k - ₹40k",
+                    "url3": "/collections/silver-rings?filter.v.price.gte=25000&filter.v.price.lte=40000",
+                    "title4": "₹40k - ₹60k",
+                    "url4": "/collections/silver-rings?filter.v.price.gte=40000&filter.v.price.lte=60000",
+                    "title5": "₹60k - ₹1L",
+                    "url5": "/collections/silver-rings?filter.v.price.gte=60000&filter.v.price.lte=100000",
+                    "title6": "Above ₹1L",
+                    "url6": "/collections/silver-rings?filter.v.price.gte=100000&filter.v.price.lte=99999999"
+                  }
+                },
+                "jewellerysilverringsfeature": {
+                  "type": "rh_feature",
+                  "settings": {
+                    "feature_badge": "18kt Gold",
+                    "feature_tag": "Natural Diamond",
+                    "feature_title": "Diamond Rings",
+                    "feature_desc": "Natural diamonds crafted in 18kt Hallmark gold.",
+                    "feature_cta": "Explore Diamond Rings →",
+                    "enabled": false
+                  }
+                },
+                "jewellerysilverringspromo": {
+                  "type": "rh_promo",
+                  "settings": {
+                    "promo_badge": "Live HD Preview",
+                    "promo_title": "Talk to a Gemstone Expert",
+                    "promo_desc": "See your gemstone ring live on a one-on-one video call before you buy.",
+                    "promo_cta": "Book Video Call",
+                    "promo_url": "/pages/consultation",
+                    "sample_promo": "https://myragems.com/cdn/shop/files/myra-blue-sapphire-ring-in-925-silver-close-up-1220n4.webp?v=1786175220&width=500"
+                  }
+                },
+                "jewellerysilverringstrust": {
+                  "type": "rh_trust",
+                  "settings": {
+                    "trust_tag": "Our Promise",
+                    "trust_title": "100% Certified Natural",
+                    "trust_items": "Brand Certified\nFree Resizing\n7-Day Easy Return\n30-Day Exchange"
+                  }
+                }
+              },
+              "block_order": [
+                "jewellerysilverringsgems",
+                "jewellerysilverringsstyles",
+                "jewellerysilverringsprices",
+                "jewellerysilverringsfeature",
+                "jewellerysilverringspromo",
+                "jewellerysilverringstrust"
+              ]
+            }
+          },
+          "block_order": [
+            "jewellerygoldrings",
+            "jewellerysilverrings"
+          ]
+        },
+        "toplinks": {
+          "type": "rh_top_links",
+          "settings": {
+            "utility0title": "By Astro Arun Pandit",
+            "utility0url": "/pages/about-us",
+            "utility1title": "Check Certificate",
+            "utility1url": "/pages/check-certificate",
+            "utility2title": "Free Delivery Across India",
+            "utility2url": "/pages/shipping-policy",
+            "utility3title": "International Delivery Terms",
+            "utility3url": "/pages/custom-duty-taxes",
+            "utility4title": "Customer Reviews",
+            "utility4url": "/pages/customer-reviews",
+            "service0title": "Track Order",
+            "service0url": "/pages/track-order",
+            "service1title": "Help",
+            "service1url": "/pages/faqs",
+            "main0title": "Rudraksha",
+            "main0url": "/collections/natural-rudraksha",
+            "main1title": "Bracelets & Malas",
+            "main1url": "/collections/bracelets",
+            "main2title": "Gemstones",
+            "main2url": "/collections/gemstones",
+            "main3title": "Rashi & Remedies",
+            "main3url": "/collections/all",
+            "main4title": "Collections",
+            "main4url": "/collections/all",
+            "main5title": "Gifts",
+            "main5url": "/collections/gift",
+            "main6title": "Puja & Vastu",
+            "main6url": "/collections/all",
+            "main7title": "Jewellery",
+            "main7url": "/collections/all",
+            "main8title": "Vault",
+            "main8url": "/collections/gemstone-vault",
+            "main9title": "Sale",
+            "main9url": "/collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "gemstones",
+        "jewellery",
+        "toplinks"
+      ],
+      "custom_css": [
+        "a.rh-consult {display: none;}"
+      ],
+      "settings": {
+        "reference_layout": true,
+        "reference_brand": "GEMSMANTRA",
+        "show_utility": true,
+        "utility_fallback": "Real · Authentic · Trusted",
+        "phone": "+91 8**** ******",
+        "phone_caption": "Contact our team for product guidance",
+        "consultation_label": "Gemstone Consultation",
+        "consultation_url": "/pages/consultation",
+        "reference_logo": "shopify://shop_images/logo_text_Edited.png",
+        "use_global_logo_width": false,
+        "reference_logo_width": 220,
+        "brand_tagline": "Real · Authentic · Trusted",
+        "use_custom_header_width": false,
+        "reference_width": 1520,
+        "mega_width": 1380,
+        "row_height": 74,
+        "top_height": 35,
+        "nav_height": 54,
+        "nav_size": 13,
+        "reference_accent": "#681b24",
+        "reference_gold": "#a8753e",
+        "top_text_color": "#f5dfce",
+        "hover_menu": true,
+        "sale_label": "Sale",
+        "search_placeholder": "Search “Yellow Sapphire”",
+        "logo_position": "middle-center",
+        "mobile_logo_position": "center",
+        "menu": "",
+        "menu_type_desktop": "mega",
+        "sticky_header_type": "on-scroll-up",
+        "show_line_separator": true,
+        "color_scheme": "scheme-2",
+        "menu_color_scheme": "scheme-2",
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "margin_bottom": 0,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "header"
+  ]
+}

@@ -1,0 +1,39 @@
+{% assign b = block.settings %}
+
+{% if b.enabled %}
+  <div class="rh-trust" {{ block.shopify_attributes }}><small>{{ b.trust_tag | escape }}</small><h4>{{ b.trust_title | escape }}</h4><ul role="list">{% assign trust_lines = b.trust_items | newline_to_br | split: '<br />' %}{% for line in trust_lines %}{% assign clean = line | strip %}{% if clean != blank %}<li><span aria-hidden="true">✓</span>{{ clean | escape }}</li>{% endif %}{% endfor %}</ul></div>
+{% endif %}
+{% schema %}
+{
+  "name": "Trust card",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Show block",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "trust_title",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "trust_tag",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "textarea",
+      "id": "trust_items",
+      "label": "Trust points, one per line"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust card"
+    }
+  ]
+}
+{% endschema %}

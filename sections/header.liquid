@@ -169,6 +169,8 @@
     padding-inline: 0;
   }
   #shopify-section-{{ section.id }} .rh .rh-panel-tabs { flex-wrap: wrap; }
+  #shopify-section-{{ section.id }} .rh .rh-tab > [data-rh-pane] { width: 100%; }
+  #shopify-section-{{ section.id }} .rh [data-rh-drawer-panel] .rh-panel-tabs { width: 100%; }
   @media screen and (min-width: 990px) {
     #shopify-section-{{ section.id }} .rh .rh-top-links {
       min-width: 0;
@@ -235,8 +237,8 @@
       assign language_selector = true
     endif
   -%}
+  {% capture reference_apps %}{% content_for 'blocks' %}{% endcapture %}
   {% if section.settings.reference_layout %}
-    {% capture reference_apps %}{% for block in section.blocks %}{% if block.type == '@app' %}{% render block %}{% endif %}{% endfor %}{% endcapture %}
     {% render 'reference-header',
       section: section,
       country_selector: country_selector,
@@ -373,12 +375,7 @@
           </shopify-account>
         {%- endif -%}
 
-        {%- for block in section.blocks -%}
-          {%- case block.type -%}
-            {%- when '@app' -%}
-              {% render block %}
-          {%- endcase -%}
-        {%- endfor -%}
+        {{ reference_apps }}
 
         <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart link focus-inset" id="cart-icon-bubble">
           {% if cart == empty %}
@@ -591,28 +588,14 @@
       "default": true
     },
     {
-      "type": "checkbox",
-      "id": "reference_demo",
-      "label": "Use reference navigation preview",
-      "default": true
+      "type": "link_list",
+      "id": "utility_menu",
+      "label": "Top bar navigation"
     },
     {
-      "type": "textarea",
-      "id": "reference_nav",
-      "label": "Reference navigation (label | URL)",
-      "default": "Rudraksha|/collections/natural-rudraksha\nBracelets & Malas|/collections/bracelets\nGemstones|/collections/gemstones\nRashi & Remedies|/collections/all\nCollections|/collections/all\nGifts|/collections/gift\nPuja & Vastu|/collections/all\nJewellery|/collections/all\nVault|/collections/gemstone-vault\nSale|/collections/all"
-    },
-    {
-      "type": "textarea",
-      "id": "reference_utility",
-      "label": "Reference top links (label | URL)",
-      "default": "By Astro Arun Pandit|/pages/about-us\nCheck Certificate|/pages/check-certificate\nFree Delivery Across India|/pages/shipping-policy\nInternational Delivery Terms|/pages/custom-duty-taxes\nCustomer Reviews|/pages/customer-reviews"
-    },
-    {
-      "type": "textarea",
-      "id": "reference_service",
-      "label": "Reference service links (label | URL)",
-      "default": "Track Order|/pages/track-order\nHelp|/pages/faqs"
+      "type": "link_list",
+      "id": "service_menu",
+      "label": "Service links"
     },
     {
       "type": "text",
@@ -965,292 +948,54 @@
   ],
   "blocks": [
     {
+      "type": "rh_menu"
+    },
+    {
+      "type": "rh_top_links"
+    },
+    {
       "type": "@app"
-    },
-    {
-      "type": "reference_mega",
-      "name": "Reference mega menu",
-      "settings": [
-        {
-          "type": "text",
-          "id": "trigger",
-          "label": "Match top-level menu title",
-          "default": "Gold Rings"
-        },
-        {
-          "type": "text",
-          "id": "gem_title",
-          "label": "Gemstone heading",
-          "default": "Shop by Natural Gemstone"
-        },
-        {
-          "type": "link_list",
-          "id": "gem_menu",
-          "label": "Gemstone links (title | subtitle)"
-        },
-        {
-          "type": "select",
-          "id": "columns",
-          "label": "Gemstone columns",
-          "options": [
-            {
-              "value": "2",
-              "label": "2"
-            },
-            {
-              "value": "3",
-              "label": "3"
-            }
-          ],
-          "default": "3"
-        },
-        {
-          "type": "text",
-          "id": "style_title",
-          "label": "Style heading",
-          "default": "By Design & Metal"
-        },
-        {
-          "type": "text",
-          "id": "budget_tag",
-          "label": "Budget eyebrow",
-          "default": "Budget Selection"
-        },
-        {
-          "type": "text",
-          "id": "price_title",
-          "label": "Price heading",
-          "default": "Shop by Price"
-        },
-        {
-          "type": "image_picker",
-          "id": "feature_image",
-          "label": "Feature image"
-        },
-        {
-          "type": "text",
-          "id": "feature_badge",
-          "label": "Feature badge",
-          "default": "18kt Gold"
-        },
-        {
-          "type": "text",
-          "id": "feature_tag",
-          "label": "Feature eyebrow",
-          "default": "Natural Diamond"
-        },
-        {
-          "type": "text",
-          "id": "feature_title",
-          "label": "Feature title",
-          "default": "Diamond Rings"
-        },
-        {
-          "type": "textarea",
-          "id": "feature_desc",
-          "label": "Feature description",
-          "default": "Natural diamonds crafted in 18kt Hallmark gold."
-        },
-        {
-          "type": "text",
-          "id": "feature_cta",
-          "label": "Feature button",
-          "default": "Explore Diamond Rings →"
-        },
-        {
-          "type": "url",
-          "id": "feature_url",
-          "label": "Feature link"
-        },
-        {
-          "type": "image_picker",
-          "id": "promo_image",
-          "label": "Consultation card image"
-        },
-        {
-          "type": "text",
-          "id": "promo_badge",
-          "label": "Consultation badge",
-          "default": "Live HD Preview"
-        },
-        {
-          "type": "text",
-          "id": "promo_title",
-          "label": "Consultation title",
-          "default": "Talk to a Gemstone Expert"
-        },
-        {
-          "type": "textarea",
-          "id": "promo_desc",
-          "label": "Consultation description",
-          "default": "See your gemstone ring live on a one-on-one video call before you buy."
-        },
-        {
-          "type": "text",
-          "id": "promo_cta",
-          "label": "Consultation button",
-          "default": "Book Video Call"
-        },
-        {
-          "type": "url",
-          "id": "promo_url",
-          "label": "Consultation link"
-        },
-        {
-          "type": "text",
-          "id": "trust_tag",
-          "label": "Trust eyebrow",
-          "default": "Our Promise"
-        },
-        {
-          "type": "text",
-          "id": "trust_title",
-          "label": "Trust heading"
-        },
-        {
-          "type": "textarea",
-          "id": "trust_items",
-          "label": "Trust lines (one per line)"
-        },
-        {
-          "type": "checkbox",
-          "id": "show_promo",
-          "label": "Show consultation card",
-          "default": false
-        },
-        {
-          "type": "checkbox",
-          "id": "show_trust",
-          "label": "Show trust card",
-          "default": false
-        },
-        {
-          "type": "textarea",
-          "id": "sample_gems",
-          "label": "Fallback gemstones (title | subtitle | URL | image URL)"
-        },
-        {
-          "type": "textarea",
-          "id": "sample_styles",
-          "label": "Fallback designs (title | URL)"
-        },
-        {
-          "type": "textarea",
-          "id": "sample_prices",
-          "label": "Fallback prices (title | URL)"
-        },
-        {
-          "type": "text",
-          "id": "sample_feature",
-          "label": "Fallback feature image URL"
-        },
-        {
-          "type": "text",
-          "id": "sample_promo",
-          "label": "Fallback consultation image URL"
-        },
-        {
-          "type": "checkbox",
-          "id": "feature_enabled",
-          "label": "Show feature card",
-          "default": false
-        }
-      ]
-    },
-    {
-      "type": "gem_image",
-      "name": "Gemstone image override",
-      "settings": [
-        {
-          "type": "text",
-          "id": "parent",
-          "label": "Match top-level menu title",
-          "default": "Gold Rings"
-        },
-        {
-          "type": "text",
-          "id": "title",
-          "label": "Match gemstone title",
-          "default": "Blue Sapphire"
-        },
-        {
-          "type": "image_picker",
-          "id": "image",
-          "label": "Gemstone image"
-        },
-        {
-          "type": "text",
-          "id": "subtitle",
-          "label": "Optional subtitle"
-        }
-      ]
-    },
-    {
-      "type": "utility_links",
-      "name": "Top bar links",
-      "settings": [
-        {
-          "type": "link_list",
-          "id": "menu",
-          "label": "Navigation menu"
-        }
-      ],
-      "limit": 1
-    },
-    {
-      "type": "service_links",
-      "name": "Top bar service links",
-      "settings": [
-        {
-          "type": "link_list",
-          "id": "menu",
-          "label": "Navigation menu"
-        }
-      ],
-      "limit": 1
-    },
-    {
-      "type": "style_links",
-      "name": "Mega menu design links",
-      "settings": [
-        {
-          "type": "text",
-          "id": "trigger",
-          "label": "Match top-level menu title",
-          "default": "Gold Rings"
-        },
-        {
-          "type": "link_list",
-          "id": "menu",
-          "label": "Navigation menu"
-        }
-      ]
-    },
-    {
-      "type": "price_links",
-      "name": "Mega menu price links",
-      "settings": [
-        {
-          "type": "text",
-          "id": "trigger",
-          "label": "Match top-level menu title",
-          "default": "Gold Rings"
-        },
-        {
-          "type": "link_list",
-          "id": "menu",
-          "label": "Navigation menu"
-        }
-      ]
     }
   ],
   "enabled_on": {
-    "groups": ["header"]
+    "groups": [
+      "header"
+    ]
   },
   "limit": 1,
   "presets": [
     {
-      "name": "Header"
+      "name": "Header",
+      "blocks": [
+        {
+          "type": "rh_menu",
+          "blocks": [
+            {
+              "type": "rh_tab",
+              "blocks": [
+                {
+                  "type": "rh_gems"
+                },
+                {
+                  "type": "rh_design"
+                },
+                {
+                  "type": "rh_prices"
+                },
+                {
+                  "type": "rh_feature"
+                },
+                {
+                  "type": "rh_promo"
+                },
+                {
+                  "type": "rh_trust"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,73 @@
+{% assign b = block.settings %}
+{% liquid
+  assign resource = b.product | default: b.collection
+  assign picture = b.promo_image | default: resource.featured_image | default: resource.image | default: resource.products.first.featured_image
+  assign destination = b.promo_url | default: resource.url
+%}
+{% if b.enabled and destination != blank %}
+  <a class="rh-promo" {{ block.shopify_attributes }} href="{{ destination | escape }}">{% if picture != blank %}{{ picture | image_url: width: 700 | image_tag: loading: 'lazy', class: 'rh-promo-bg' }}{% elsif b.sample_promo != blank %}<img class="rh-promo-bg" src="{{ b.sample_promo | escape }}" width="500" height="500" alt="" loading="lazy">{% endif %}<div class="rh-promo-copy"><span class="rh-live"><i></i>{{ b.promo_badge | escape }}</span><h4>{{ b.promo_title | default: resource.title | escape }}</h4><p>{{ b.promo_desc | escape }}</p><strong>▣ {{ b.promo_cta | escape }} →</strong></div></a>
+{% endif %}
+{% schema %}
+{
+  "name": "Consultation card",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Show block",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "promo_title",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "promo_badge",
+      "label": "Badge"
+    },
+    {
+      "type": "textarea",
+      "id": "promo_desc",
+      "label": "Description"
+    },
+    {
+      "type": "text",
+      "id": "promo_cta",
+      "label": "CTA text"
+    },
+    {
+      "type": "url",
+      "id": "promo_url",
+      "label": "CTA link"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "image_picker",
+      "id": "promo_image",
+      "label": "Promotional image"
+    },
+    {
+      "type": "text",
+      "id": "sample_promo",
+      "label": "Original image URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Consultation card"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,110 @@
+{% liquid
+  assign position = block.settings.position | default: 0
+  assign count = section.settings.menu.links.size
+  if section.settings.menu.links == blank
+    assign count = 0
+    assign fallback = section.blocks | where: 'type', 'rh_top_links' | first
+    for index in (0..9)
+      assign title_id = 'main' | append: index | append: 'title'
+      if fallback.settings[title_id] != blank
+        assign count = count | plus: 1
+      endif
+    endfor
+  endif
+  assign active = false
+  if block.settings.enabled and position > 0 and position <= count
+    for item in section.blocks
+      if item.type == 'rh_menu' and item.settings.enabled and item.settings.position == position
+        if item.id == block.id
+          assign active = true
+        endif
+        break
+      endif
+    endfor
+  endif
+%}
+{% if active and section.settings.reference_layout %}
+  <div id="RhPanel-{{ block.id }}" class="rh-panel mega-menu__content gradient color-{{ section.settings.menu_color_scheme }}" hidden tabindex="-1" {{ block.shopify_attributes }}>
+    <button type="button" class="rh-back menu-drawer__close-button link link--text focus-inset" data-rh-back>
+      <span class="svg-wrapper">{{ 'icon-arrow.svg' | inline_asset_content }}</span>
+      {{ block.settings.title | escape }}
+    </button>
+    <div class="rh-panel-tabs">
+      {% content_for 'blocks' %}
+    </div>
+    {% if block.settings.menu.links != blank %}
+      <div class="rh-panel-inner rh-basic-panel">
+        {% render 'reference-mega-panel', links: block.settings.menu.links %}
+      </div>
+    {% endif %}
+  </div>
+{% elsif request.design_mode %}
+  <span hidden {{ block.shopify_attributes }}></span>
+{% endif %}
+{% schema %}
+{
+  "name": "Mega menu",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Show block",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Editor name",
+      "default": "Mega menu"
+    },
+    {
+      "type": "number",
+      "id": "position",
+      "label": "Navigation link position",
+      "info": "Count from 1. If two enabled menus use the same position, the first in the editor wins.",
+      "default": 1
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Additional navigation"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "rh_tab"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Mega menu",
+      "blocks": [
+        {
+          "type": "rh_tab",
+          "blocks": [
+            {
+              "type": "rh_gems"
+            },
+            {
+              "type": "rh_design"
+            },
+            {
+              "type": "rh_prices"
+            },
+            {
+              "type": "rh_feature"
+            },
+            {
+              "type": "rh_promo"
+            },
+            {
+              "type": "rh_trust"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

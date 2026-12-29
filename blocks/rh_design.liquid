@@ -1,0 +1,110 @@
+{% if block.settings.enabled %}
+  <section class="rh-mega-col rh-style" {{ block.shopify_attributes }}>
+    <h3>{{ block.settings.title | escape }}</h3>
+    <div class="rh-style-list">
+      {% for item in block.settings.menu.links %}
+        {% assign title = item.title %}
+        {% assign url = item.url %}
+        <a href="{{ url | escape }}"><span aria-hidden="true">◇</span>{{ title | escape }}<small aria-hidden="true">→</small></a>
+      {% else %}
+        {% for index in (1..4) %}
+          {% liquid
+            assign title_id = 'title' | append: index
+            assign url_id = 'url' | append: index
+            assign title = block.settings[title_id]
+            assign url = block.settings[url_id]
+                  %}
+          {% if title != blank and url != blank %}
+            <a href="{{ url | escape }}"><span aria-hidden="true">◇</span>{{ title | escape }}<small aria-hidden="true">→</small></a>
+          {% endif %}
+        {% endfor %}
+      {% endfor %}
+      </div>
+  </section>
+{% endif %}
+{% schema %}
+{
+  "name": "Design & metal links",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Show block",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "By Design & Metal"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu"
+    },
+    {
+      "type": "header",
+      "content": "Fallback item 1"
+    },
+    {
+      "type": "text",
+      "id": "title1",
+      "label": "Item title"
+    },
+    {
+      "type": "url",
+      "id": "url1",
+      "label": "Destination"
+    },
+    {
+      "type": "header",
+      "content": "Fallback item 2"
+    },
+    {
+      "type": "text",
+      "id": "title2",
+      "label": "Item title"
+    },
+    {
+      "type": "url",
+      "id": "url2",
+      "label": "Destination"
+    },
+    {
+      "type": "header",
+      "content": "Fallback item 3"
+    },
+    {
+      "type": "text",
+      "id": "title3",
+      "label": "Item title"
+    },
+    {
+      "type": "url",
+      "id": "url3",
+      "label": "Destination"
+    },
+    {
+      "type": "header",
+      "content": "Fallback item 4"
+    },
+    {
+      "type": "text",
+      "id": "title4",
+      "label": "Item title"
+    },
+    {
+      "type": "url",
+      "id": "url4",
+      "label": "Destination"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Design & metal links"
+    }
+  ]
+}
+{% endschema %}
