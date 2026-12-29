@@ -598,6 +598,218 @@
         "add_label": "ADD"
       }
     },
+    "shop_by_intention_J8tRCY": {
+      "type": "shop-by-intention",
+      "blocks": {
+        "category_DqecJt": {
+          "type": "category",
+          "disabled": true,
+          "settings": {
+            "collection": "zodiac-rashi-bracelets",
+            "image": "shopify://shop_images/zodiac_Rashi.png",
+            "title": "{{ block.settings.collection.title }}",
+            "price_text": "",
+            "auto_price": false,
+            "link": ""
+          }
+        },
+        "category_aGA7qE": {
+          "type": "category",
+          "disabled": true,
+          "settings": {
+            "collection": "intention-bracelets",
+            "image": "shopify://shop_images/Intention.png",
+            "title": "{{ block.settings.collection.title }}",
+            "price_text": "",
+            "auto_price": false,
+            "link": ""
+          }
+        },
+        "category_yCNJgJ": {
+          "type": "category",
+          "disabled": true,
+          "settings": {
+            "collection": "oval-faceted-bracelets",
+            "image": "shopify://shop_images/Oval.png",
+            "title": "{{ block.settings.collection.title }}",
+            "price_text": "",
+            "auto_price": false,
+            "link": ""
+          }
+        },
+        "category_zyhPkq": {
+          "type": "category",
+          "disabled": true,
+          "settings": {
+            "collection": "crystal-bracelets",
+            "image": "shopify://shop_images/Crystal.png",
+            "title": "{{ block.settings.collection.title }}",
+            "price_text": "",
+            "auto_price": false,
+            "link": ""
+          }
+        },
+        "category_LrtWbB": {
+          "type": "category",
+          "settings": {
+            "collection": "charging-spiritual-tools",
+            "image": "shopify://shop_images/charging_tool.png",
+            "title": "{{ block.settings.collection.title }}",
+            "price_text": "",
+            "auto_price": false,
+            "link": ""
+          }
+        },
+        "category_YGAmjj": {
+          "type": "category",
+          "settings": {
+            "collection": "crystal-trees",
+            "image": "shopify://shop_images/Tree.png",
+            "title": "{{ block.settings.collection.title }}",
+            "price_text": "",
+            "auto_price": false,
+            "link": ""
+          }
+        },
+        "category_wzhnTX": {
+          "type": "category",
+          "settings": {
+            "collection": "gift-hampers-intention-kits",
+            "title": "{{ block.settings.collection.title }}",
+            "price_text": "",
+            "auto_price": false,
+            "link": ""
+          }
+        },
+        "category_qgPMKb": {
+          "type": "category",
+          "settings": {
+            "collection": "pendants-anklets",
+            "image": "shopify://shop_images/Pendant.png",
+            "title": "{{ block.settings.collection.title }}",
+            "price_text": "",
+            "auto_price": false,
+            "link": ""
+          }
+        },
+        "category_ME4fQm": {
+          "type": "category",
+          "disabled": true,
+          "settings": {
+            "collection": "premium-lifestyle-products",
+            "title": "{{ block.settings.collection.title }}",
+            "price_text": "",
+            "auto_price": false,
+            "link": ""
+          }
+        },
+        "category_8UYDiW": {
+          "type": "category",
+          "disabled": true,
+          "settings": {
+            "collection": "pyramids-towers",
+            "title": "{{ block.settings.collection.title }}",
+            "price_text": "",
+            "auto_price": false,
+            "link": ""
+          }
+        },
+        "category_QQTX9p": {
+          "type": "category",
+          "disabled": true,
+          "settings": {
+            "collection": "raw-crystals-clusters-geodes",
+            "title": "{{ block.settings.collection.title }}",
+            "price_text": "",
+            "auto_price": false,
+            "link": ""
+          }
+        },
+        "category_cpgewy": {
+          "type": "category",
+          "disabled": true,
+          "settings": {
+            "collection": "spiritual-idols-figurines",
+            "title": "{{ block.settings.collection.title }}",
+            "price_text": "",
+            "auto_price": false,
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "category_DqecJt",
+        "category_aGA7qE",
+        "category_yCNJgJ",
+        "category_zyhPkq",
+        "category_LrtWbB",
+        "category_YGAmjj",
+        "category_wzhnTX",
+        "category_qgPMKb",
+        "category_ME4fQm",
+        "category_8UYDiW",
+        "category_QQTX9p",
+        "category_cpgewy"
+      ],
+      "name": "Shop by intention",
+      "settings": {
+        "kicker": "SHOP BY",
+        "heading": "Bracelets",
+        "show_chip": false,
+        "chip_text": "Free delivery across India",
+        "chip_link": "",
+        "from_label": "From",
+        "use_custom_width": false,
+        "grid_width": 1050,
+        "padding_top": 16,
+        "padding_bottom": 22,
+        "mobile_padding_top": 24,
+        "mobile_padding_bottom": 24,
+        "inner_padding_top": 16,
+        "inner_padding_bottom": 16,
+        "columns_desktop": 4,
+        "columns_mobile": "4",
+        "tile_gap": 20,
+        "mobile_gap": 8,
+        "panel_radius": 24,
+        "image_size": 150,
+        "image_size_mobile": 90,
+        "image_border_width": 2,
+        "image_bottom_radius": 12,
+        "image_fit": "cover",
+        "outer_bg": "#fffaf5",
+        "gradient_top": "#c77a50",
+        "gradient_middle": "#80292d",
+        "gradient_bottom": "#50151b",
+        "panel_bg": "#fcf8ed",
+        "heading_color": "#ffffff",
+        "text_color": "#211714",
+        "price_color": "#8b2637",
+        "image_border": "#e7ce8a",
+        "decoration_color": "#fff1c9",
+        "chip_bg": "#f7a575",
+        "match_divineaura_typography": true,
+        "heading_font": "assistant_n7",
+        "body_font": "assistant_n4",
+        "heading_size": 50,
+        "heading_mobile": 32,
+        "heading_weight": "700",
+        "heading_spacing": 0,
+        "kicker_size": 13,
+        "kicker_spacing": 4,
+        "label_size": 16,
+        "label_mobile": 13,
+        "label_weight": "700",
+        "price_size": 13,
+        "price_mobile": 11,
+        "chip_size": 13,
+        "show_decorations": true,
+        "animate": true,
+        "show_products": false,
+        "products": [],
+        "add_label": "ADD"
+      }
+    },
     "divineaura_product_cards_VLAnUk": {
       "type": "divineaura-product-cards",
       "name": "DivineAura product cards",
@@ -1426,6 +1638,7 @@
     "astrology_trust_strip_r976UF",
     "divineaura_shop_by_rashi_i79gWf",
     "shop_by_intention_trT3Yz",
+    "shop_by_intention_J8tRCY",
     "divineaura_product_cards_VLAnUk",
     "divineaura_collection_tabs_TVU86a",
     "gemstone_education_AHaNW8",
