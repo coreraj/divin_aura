@@ -205,8 +205,8 @@
               {% when 'title' %}
                 <h1 class="da-title" {{ block.shopify_attributes }}>{{ p.title | escape }}</h1>
               {% when 'price' %}
-                <div class="da-price" {{ block.shopify_attributes }} aria-live="polite">
-                  <strong data-price>{{ v.price | money }}</strong>
+                <div class="da-price price" id="price-{{ section.id }}" data-da-price-root {{ block.shopify_attributes }} aria-live="polite">
+                  <strong data-price class="price-item price-item--sale price-item--regular" data-product-price>{{ v.price | money }}</strong>
                   {% if block.settings.show_compare -%}
                     <s
                       data-compare
@@ -364,7 +364,7 @@
                       type="number"
                       min="1"
                       step="1"
-                      name="quantity"
+                      name="quantity" form="{{ form_id }}"
                       form="{{ form_id }}"
                       value="{{ block.settings.initial_quantity }}"
                       inputmode="numeric"
@@ -374,8 +374,8 @@
                 </div>
               {% when 'buy_buttons' %}
                 <div {{ block.shopify_attributes }}>
-                  {% form 'product', p, id: form_id, class: 'da-form' %}
-                    <select name="id" data-variant-select class="da-native-select" aria-label="Product variant">
+                  {% form 'product', p, id: form_id, class: 'da-form product-form', data-type: 'add-to-cart-form' %}
+                    <select name="id" data-variant-select class="da-native-select product-variant-id" aria-label="Product variant">
                       {% for variant in p.variants %}
                         <option
                           value="{{ variant.id }}"
@@ -389,7 +389,7 @@
                     </select>
                     <button
                       type="submit"
-                      class="da-atc"
+                      class="da-atc product-form__submit"
                       name="add"
                       data-add
                       data-add-label="{{ block.settings.add_label | escape }}"
@@ -603,8 +603,8 @@
             {%- if block.type == '@app' %}{% render block %}{% endif -%}
           {%- endfor %}
           <h1 class="da-title">{{ p.title | escape }}</h1>
-          <div class="da-price" aria-live="polite">
-            <strong data-price>{{ v.price | money }}</strong
+          <div class="da-price price" id="price-{{ section.id }}" data-da-price-root aria-live="polite">
+            <strong data-price class="price-item price-item--sale price-item--regular" data-product-price>{{ v.price | money }}</strong
             ><s
               data-compare
               {% unless price_saving > 0 %}
@@ -703,8 +703,8 @@
               </div>
             </div>
           {% endif %}
-          {% form 'product', p, id: form_id, class: 'da-form' %}
-            <select name="id" data-variant-select class="da-native-select" aria-label="Product variant">
+          {% form 'product', p, id: form_id, class: 'da-form product-form', data-type: 'add-to-cart-form' %}
+            <select name="id" data-variant-select class="da-native-select product-variant-id" aria-label="Product variant">
               {% for variant in p.variants %}
                 <option
                   value="{{ variant.id }}"
@@ -760,7 +760,7 @@
                 type="number"
                 min="1"
                 step="1"
-                name="quantity"
+                name="quantity" form="{{ form_id }}"
                 value="1"
                 inputmode="numeric"
 
@@ -768,7 +768,7 @@
             </div>
             <button
               type="submit"
-              class="da-atc"
+              class="da-atc product-form__submit"
               name="add"
               data-add
               {% unless v.available %}
@@ -1061,7 +1061,7 @@
         if (!valid) return;
         if (native) {
           native.value = String(match.id);
-          native.dispatchEvent(new Event('change', { bubbles: true }));
+          
         }
         const savings = Math.max(0, match.compare - match.price),
           pct = savings ? Math.round((savings / match.compare) * 100) : 0;
@@ -1070,6 +1070,8 @@
         set('.da-price [data-save]', 'SAVE ' + money(savings));
         set('.da-price [data-percent]', pct + '% OFF');
         set('[data-gallery-sale]', pct + '% OFF');
+      if (window.DAPriceBridge) window.DAPriceBridge.setVariant(root, match);
+      if (native) native.dispatchEvent(new Event('change', { bubbles: true }));
         [
           '.da-price [data-compare]',
           '.da-price [data-save]',
@@ -1102,7 +1104,7 @@
         $('[data-qty-plus]')?.addEventListener('click', () => (qty.value = (parseInt(qty.value) || 1) + 1));
         qty.addEventListener('change', () => (qty.value = Math.max(1, parseInt(qty.value) || 1)));
       }
-      async function cartAdd(items, button, error) {
+      async function cartAdd(items, button, error, sourceForm = null) {
         if (button.disabled) return;
         button.disabled = true;
         const old = button.textContent;
@@ -1111,12 +1113,12 @@
         try {
           const response = await fetch(base + 'cart/add.js', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ items }),
+            headers: sourceForm ? { Accept: 'application/json' } : { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: sourceForm ? new FormData(sourceForm) : JSON.stringify({ items }),
           });
           const result = await response.json();
-          if (!response.ok) throw Error(result.description || result.message || 'Unable to add products.');
-          location.assign(cfg.cart);
+          if (!response.ok || result.status >= 400) throw Error(result.description || result.message || 'Unable to add products.');
+          window.DACart?.refresh(true); button.disabled = false; button.textContent = old;
         } catch (e) {
           if (error) error.textContent = e.message;
           show(error, true);
@@ -1124,11 +1126,16 @@
           button.textContent = old;
         }
       }
-      form?.addEventListener('submit', (e) => {
-        if (e.submitter && e.submitter !== add) return;
+      const onMainSubmit = (e) => {
+        if (!root.isConnected) { document.removeEventListener('submit', onMainSubmit); return; }
+        if (e.target !== form || e.defaultPrevented || (e.submitter && e.submitter !== add)) return;
         e.preventDefault();
-        if (current?.available)
-          cartAdd([{ id: current.id, quantity: Math.max(1, parseInt(qty?.value) || 1) }], add, $('[data-main-error]'));
+        if (current?.available && add && !add.disabled) cartAdd([], add, $('[data-main-error]'), form);
+      };
+      if (form) document.addEventListener('submit', onMainSubmit);
+      // Maintain native quantity-change events for product option apps.
+      root.addEventListener('click', (e) => {
+        if (qty && e.target.closest('[data-qty-minus],[data-qty-plus]')) qty.dispatchEvent(new Event('change', { bubbles: true }));
       });
       const track = $('[data-fav-track]');
       if (track) {

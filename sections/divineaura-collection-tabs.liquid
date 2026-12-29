@@ -3,6 +3,11 @@
   Configure collections or handpicked products in each tab block.
 {% endcomment %}
 {%- liquid
+  assign desktop_alignment = section.settings.heading_alignment | default: 'center'
+  assign mobile_alignment = section.settings.heading_alignment_mobile | default: 'inherit'
+  if mobile_alignment == 'inherit'
+    assign mobile_alignment = desktop_alignment
+  endif
   assign initial_id = ''
   for block in section.blocks
     if block.settings.collection != blank or block.settings.products != blank or request.design_mode
@@ -31,22 +36,27 @@
     --dt-mobile: {{ section.settings.mobile_columns }};
     --dt-gap: {{ section.settings.desktop_gap }}px;
     --dt-mobile-gap: {{ section.settings.mobile_gap }}px;
-    display:block; background:var(--dt-bg); color:var(--dt-ink);
+    --dt-gutter: 24px;
+    --dt-content-width: {% if section.settings.use_custom_width %}{{ section.settings.max_width }}px{% else %}1392px{% endif %};
+    --dt-highlight: {{ section.settings.heading_highlight_color | default: '#fbe3e3' }};
+    --dt-highlight-height: {{ section.settings.heading_highlight_height | default: 30 }}%;
+    display:block; width:100%; min-width:0; box-sizing:border-box; background:var(--dt-bg); color:var(--dt-ink);
     font-family:var(--font-body-family,var(--text-font-family,Arial,sans-serif));
     font-size:15px; line-height:1.4;
     padding:{{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
   }
   #DaTabs-{{ section.id }} *, #DaTabs-{{ section.id }} *::before, #DaTabs-{{ section.id }} *::after {box-sizing:border-box;}
   #DaTabs-{{ section.id }} [hidden] {display:none!important;}
-  #DaTabs-{{ section.id }} .dt-wrap {width:100%;max-width:{{ section.settings.max_width }}px;margin:0 auto;padding:0 48px;min-width:0;}
-  #DaTabs-{{ section.id }} .dt-head {text-align:center;margin:0 0 22px;}
+  #DaTabs-{{ section.id }} .dt-wrap {width:calc(100% - var(--dt-gutter) - var(--dt-gutter));max-width:var(--dt-content-width);margin:0 auto;padding:0;min-width:0;}
+  #DaTabs-{{ section.id }} .dt-head {text-align:{{ desktop_alignment }};margin:0 0 22px;min-width:0;overflow-wrap:anywhere;}
   #DaTabs-{{ section.id }} .dt-eye {font-size:12px;line-height:1.3;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--dt-accent);margin:0 0 12px;}
-  #DaTabs-{{ section.id }} .dt-title {font-family:var(--font-heading-family,var(--heading-font-family,Georgia,serif));font-weight:500;font-size:{{ section.settings.heading_size }}px;line-height:1.18;color:var(--dt-heading);margin:0;letter-spacing:0;}
-  #DaTabs-{{ section.id }} .dt-intro {max-width:620px;margin:10px auto 0;color:var(--dt-muted);font-size:14px;}
+  #DaTabs-{{ section.id }} .dt-title {font:400 clamp(28px,4vw,44px)/1.1 Georgia,serif;letter-spacing:-.035em;color:var(--dt-heading);margin:0 0 9px;}
+  #DaTabs-{{ section.id }} .dt-title-highlight {padding-inline:.16em;margin-inline:-.16em;background-image:linear-gradient(var(--dt-highlight),var(--dt-highlight));background-repeat:no-repeat;background-size:100% var(--dt-highlight-height);background-position:left bottom;-webkit-box-decoration-break:clone;box-decoration-break:clone;}
+  #DaTabs-{{ section.id }} .dt-intro {max-width:620px;margin:0 auto;margin-inline:{% case desktop_alignment %}{% when 'left' %}0 auto{% when 'right' %}auto 0{% else %}auto{% endcase %};color:var(--dt-muted);font:400 13px/1.45 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;text-align:inherit;}
   #DaTabs-{{ section.id }} .dt-intro p {margin:0;}
   #DaTabs-{{ section.id }} .dt-nav {max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 0 32px;scroll-padding-inline:8px;}
   #DaTabs-{{ section.id }} .dt-nav::-webkit-scrollbar,#DaTabs-{{ section.id }} .dt-grid::-webkit-scrollbar {display:none;}
-  #DaTabs-{{ section.id }} .dt-tabs {display:flex;gap:30px;width:max-content;max-width:none;margin:0 auto;padding:0 4px;border-bottom:1px solid var(--dt-line);}
+  #DaTabs-{{ section.id }} .dt-tabs {display:flex;gap:30px;width:max-content;max-width:none;margin:0 auto;margin-inline:{% case desktop_alignment %}{% when 'left' %}0 auto{% when 'right' %}auto 0{% else %}auto{% endcase %};padding:0 4px;border-bottom:1px solid var(--dt-line);}
   #DaTabs-{{ section.id }} .dt-tab {appearance:none;flex:none;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;box-shadow:none;min-height:44px;padding:0 1px;margin:0 0 -1px;color:var(--dt-muted);font:inherit;font-size:14.5px;white-space:nowrap;cursor:pointer;letter-spacing:0;transition:color .2s,border-color .2s;}
   #DaTabs-{{ section.id }} .dt-tab[aria-selected=true] {color:var(--dt-accent);border-bottom-color:var(--dt-accent);font-weight:600;}
   #DaTabs-{{ section.id }} .dt-tab:hover {color:var(--dt-accent);}
@@ -57,15 +67,16 @@
   #DaTabs-{{ section.id }} .dt-all {display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;max-width:100%;padding:10px 26px;border:1px solid var(--dt-accent);border-radius:100px;background:transparent;color:var(--dt-accent);font-size:13px;font-weight:600;line-height:1.3;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s;}
   #DaTabs-{{ section.id }} .dt-empty {padding:22px 0;text-align:center;color:var(--dt-muted);margin:0;font-size:14px;}
   @media(hover:hover) {#DaTabs-{{ section.id }} .dt-all:hover {background:var(--dt-accent);color:var(--dt-button-text);}}
-  @media(max-width:1099px) {#DaTabs-{{ section.id }} .dt-wrap {padding-inline:24px;}#DaTabs-{{ section.id }} .dt-grid {grid-template-columns:repeat(var(--dt-tablet),minmax(0,1fr));}#DaTabs-{{ section.id }} .dt-tabs {gap:24px;}}
+  @media(max-width:1099px) {#DaTabs-{{ section.id }} .dt-grid {grid-template-columns:repeat(var(--dt-tablet),minmax(0,1fr));}#DaTabs-{{ section.id }} .dt-tabs {gap:24px;}}
+  @media(max-width:850px) {#DaTabs-{{ section.id }} {--dt-gutter:18px;}}
   @media(max-width:767px) {
     #DaTabs-{{ section.id }} {padding:{{ section.settings.mobile_padding_top }}px 0 {{ section.settings.mobile_padding_bottom }}px;}
-    #DaTabs-{{ section.id }} .dt-wrap {padding-inline:16px;}
-    #DaTabs-{{ section.id }} .dt-head {margin-bottom:14px;}
-    #DaTabs-{{ section.id }} .dt-title {font-size:{{ section.settings.mobile_heading_size }}px;}
+    #DaTabs-{{ section.id }} {--dt-gutter:12px;}
+    #DaTabs-{{ section.id }} .dt-head {margin-bottom:14px;text-align:{{ mobile_alignment }};}
+    #DaTabs-{{ section.id }} .dt-intro {margin-inline:{% case mobile_alignment %}{% when 'left' %}0 auto{% when 'right' %}auto 0{% else %}auto{% endcase %};}
     #DaTabs-{{ section.id }} .dt-eye {font-size:10px;margin-bottom:8px;}
     #DaTabs-{{ section.id }} .dt-nav {margin:0 0 18px;}
-    #DaTabs-{{ section.id }} .dt-tabs {gap:22px;}
+    #DaTabs-{{ section.id }} .dt-tabs {gap:22px;margin-inline:{% case mobile_alignment %}{% when 'left' %}0 auto{% when 'right' %}auto 0{% else %}auto{% endcase %};}
     #DaTabs-{{ section.id }} .dt-tab {min-height:40px;font-size:13px;}
     #DaTabs-{{ section.id }} .dt-grid {grid-template-columns:repeat(var(--dt-mobile),minmax(0,1fr));gap:18px var(--dt-mobile-gap);}
     #DaTabs-{{ section.id }} .dt-foot {margin-top:20px;}
@@ -129,17 +140,25 @@
     #DaTabs-{{ section.id }} .dt-mrp, #DaTabs-{{ section.id }} .dt-save {font-size:10px;}
     #DaTabs-{{ section.id }} .dt-btn {min-height:36px;font-size:11px;gap:5px;}
   }
-  @media(max-width:360px) {#DaTabs-{{ section.id }} .dt-body {padding-inline:4px;} #DaTabs-{{ section.id }} .dt-name {font-size:15px;} #DaTabs-{{ section.id }} .dt-badge {font-size:9px;}}
+  @media(max-width:360px) {#DaTabs-{{ section.id }} {--dt-gutter:8px;} #DaTabs-{{ section.id }} .dt-body {padding-inline:4px;} #DaTabs-{{ section.id }} .dt-name {font-size:15px;} #DaTabs-{{ section.id }} .dt-badge {font-size:9px;}}
   @container (max-width:230px) {#DaTabs-{{ section.id }} .dt-prices {gap:3px;} #DaTabs-{{ section.id }} .dt-price {font-size:clamp(13px,9.8cqw,19px);} #DaTabs-{{ section.id }} .dt-mrp {font-size:clamp(8px,6cqw,11px);} #DaTabs-{{ section.id }} .dt-save {font-size:clamp(8px,5.9cqw,10px);}}
   @container (max-width:150px) {#DaTabs-{{ section.id }} .dt-price {font-size:clamp(12px,9.7cqw,15px);} #DaTabs-{{ section.id }} .dt-mrp, #DaTabs-{{ section.id }} .dt-save {font-size:clamp(8px,5.8cqw,9px);}}
 
+
+  /* Section header typography — DivineAura product cards reference.
+     Existing colours, alignment, width and section spacing are preserved. */
+  #DaTabs-{{ section.id }} .dt-eye {font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
+  #DaTabs-{{ section.id }} .dt-intro p {font:inherit;letter-spacing:inherit;margin:0;}
+  @media(max-width:650px) {
+    #DaTabs-{{ section.id }} .dt-intro {font-size:11px;}
+  }
 </style>
 {%- if initial_id != blank -%}
 <divineaura-collection-tabs-v2 id="DaTabs-{{ section.id }}" class="{% if section.settings.desktop_layout == 'swipe' %}dt-swipe-desktop {% endif %}{% if section.settings.mobile_layout == 'swipe' %}dt-swipe-mobile{% endif %}" data-cart-add="{{ routes.cart_add_url }}.js" data-cart="{{ routes.cart_url }}" data-root="{{ routes.root_url }}" data-action="{{ section.settings.purchase_action }}" data-shop="{{ shop.permanent_domain | escape }}">
   <div class="dt-wrap">
     <header class="dt-head">
       {%- if section.settings.show_eyebrow and section.settings.eyebrow != blank -%}<p class="dt-eye">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
-      {%- if section.settings.heading != blank -%}<h2 class="dt-title">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+      {%- if section.settings.heading != blank -%}<h2 class="dt-title">{% if section.settings.show_heading_highlight %}<span class="dt-title-highlight">{{ section.settings.heading | escape }}</span>{% else %}{{ section.settings.heading | escape }}{% endif %}</h2>{%- endif -%}
       {%- if section.settings.description != blank -%}<div class="dt-intro">{{ section.settings.description }}</div>{%- endif -%}
     </header>
     <div class="dt-nav">
@@ -369,7 +388,7 @@
             throw new Error(typeof data.description === 'string' ? data.description : 'Unable to add this item. Please try again.');
           }
           const root = (this.dataset.root || '/').replace(/\/?$/, '/');
-          window.location.assign(this.dataset.action === 'buy' ? root + 'checkout' : this.dataset.cart);
+          if (this.dataset.action === 'buy') { window.location.assign(root + 'checkout'); } else { window.DACart?.refresh(true); this.pending = false; button.disabled = false; button.removeAttribute('aria-busy'); label.textContent = original; }
         } catch (err) {
           error.textContent = err.message || 'Unable to add this item. Please try again.'; error.hidden = false;
           this.pending = false; button.disabled = false; button.removeAttribute('aria-busy'); label.textContent = original;
@@ -391,6 +410,11 @@
       "label": "Heading",
       "default": "Bestsellers"
     },
+    {"type": "select", "id": "heading_alignment", "label": "Heading, subheading and tabs — desktop", "options": [{"value": "left", "label": "Left"}, {"value": "center", "label": "Center"}, {"value": "right", "label": "Right"}], "default": "center"},
+    {"type": "select", "id": "heading_alignment_mobile", "label": "Heading, subheading and tabs — mobile", "options": [{"value": "inherit", "label": "Same as desktop"}, {"value": "left", "label": "Left"}, {"value": "center", "label": "Center"}, {"value": "right", "label": "Right"}], "default": "inherit"},
+    { "type": "checkbox", "id": "show_heading_highlight", "label": "Show heading highlight underline", "default": true },
+    { "type": "color", "id": "heading_highlight_color", "label": "Heading highlight color", "default": "#fbe3e3" },
+    { "type": "range", "id": "heading_highlight_height", "label": "Heading highlight thickness", "min": 10, "max": 50, "step": 5, "unit": "%", "default": 30 },
     {
       "type": "checkbox",
       "id": "show_eyebrow",
@@ -407,26 +431,6 @@
       "type": "richtext",
       "id": "description",
       "label": "Description"
-    },
-    {
-      "type": "range",
-      "id": "heading_size",
-      "label": "Desktop heading size",
-      "min": 24,
-      "max": 60,
-      "step": 2,
-      "default": 40,
-      "unit": "px"
-    },
-    {
-      "type": "range",
-      "id": "mobile_heading_size",
-      "label": "Mobile heading size",
-      "min": 20,
-      "max": 40,
-      "step": 2,
-      "default": 26,
-      "unit": "px"
     },
     {
       "type": "header",
@@ -507,10 +511,11 @@
       ],
       "default": "grid"
     },
+    { "type": "checkbox", "id": "use_custom_width", "label": "Use custom section width", "default": false, "info": "Off: responsive width up to 1392 px. On: use the maximum width below." },
     {
       "type": "range",
       "id": "max_width",
-      "label": "Maximum section width",
+      "label": "Custom section maximum width",
       "min": 900,
       "max": 1600,
       "step": 20,
@@ -609,20 +614,20 @@
         },
         {
           "value": "cart",
-          "label": "Add to cart — open cart page"
+          "label": "Add to cart — open cart drawer"
         },
         {
           "value": "product",
           "label": "Open product page"
         }
       ],
-      "default": "buy"
+      "default": "cart"
     },
     {
       "type": "text",
       "id": "button_label",
       "label": "Purchase button text",
-      "default": "Buy now"
+      "default": "Add to cart"
     },
     {
       "type": "select",

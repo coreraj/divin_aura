@@ -63,6 +63,8 @@
       <script src="{{ 'animations.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
 
+    <script>window.DACartRoutes = { cart: {{ routes.cart_url | json }}, root: {{ routes.root_url | json }}, designMode: {{ request.design_mode | json }} };</script>
+    <script src="{{ 'da-cart-integration.js' | asset_url }}"></script>
     {{ content_for_header }}
 
     {%- liquid
@@ -281,13 +283,12 @@
     {{ 'base.css' | asset_url | stylesheet_tag }}
     <link rel="stylesheet" href="{{ 'component-cart-items.css' | asset_url }}" media="print" onload="this.media='all'">
 
-    {%- if settings.cart_type == 'drawer' -%}
-      {{ 'component-cart-drawer.css' | asset_url | stylesheet_tag }}
+    {{ 'component-cart-drawer.css' | asset_url | stylesheet_tag }}
+      {{ 'da-cart-drawer.css' | asset_url | stylesheet_tag }}
       {{ 'component-cart.css' | asset_url | stylesheet_tag }}
       {{ 'component-totals.css' | asset_url | stylesheet_tag }}
       {{ 'component-price.css' | asset_url | stylesheet_tag }}
       {{ 'component-discounts.css' | asset_url | stylesheet_tag }}
-    {%- endif -%}
 
     {%- unless settings.type_body_font.system? -%}
       {% comment %}theme-check-disable AssetPreload{% endcomment %}
@@ -320,6 +321,7 @@
       }
     </script>
     <script src="{{ 'reference-header.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'da-option-price.js' | asset_url }}" defer="defer"></script>
   </head>
 
   <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
@@ -327,9 +329,7 @@
       {{ 'accessibility.skip_to_text' | t }}
     </a>
 
-    {%- if settings.cart_type == 'drawer' -%}
-      {%- render 'cart-drawer' -%}
-    {%- endif -%}
+    {%- render 'cart-drawer' -%}
 
     {% sections 'header-group' %}
 
@@ -340,7 +340,15 @@
       tabindex="-1"
       data-template="{{ template.name }}"
     >
+      {%- if template.name == 'cart' -%}
+        <div class="page-width" style="padding:32px 0;text-align:center">
+          <button type="button" class="button" data-da-open-cart>Open your cart</button>
+          <a href="{{ routes.root_url }}" class="link" style="margin-inline:12px">Continue shopping</a>
+        </div>
+        <div hidden>
+      {%- endif -%}
       {{ content_for_layout }}
+      {%- if template.name == 'cart' -%}</div>{%- endif -%}
     </main>
 
     {% sections 'footer-group' %}
@@ -399,8 +407,6 @@
       <script src="{{ 'predictive-search.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
 
-    {%- if settings.cart_type == 'drawer' -%}
-      <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
-    {%- endif -%}
+    <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
   </body>
 </html>

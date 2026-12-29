@@ -1,0 +1,1041 @@
+{% comment %}DivineAura: scroll-driven, reversible stacked journey. No libraries required.{% endcomment %}
+{% style %}
+  {% if section.settings.title_font == 'custom' %}{{ section.settings.custom_title_font | font_face: font_display: 'swap' }}{% endif %}
+  {% if section.settings.body_font == 'custom' %}{{ section.settings.custom_body_font | font_face: font_display: 'swap' }}{% endif %}
+
+  #DAJourney-{{ section.id }} {display:block;width:100%;min-width:0;background:var(--dj-bg);color:var(--dj-text);font-family:var(--dj-body-font);overflow:visible;overflow-x:clip;overflow-y:visible;isolation:isolate;--dj-gutter:24px;--dj-gap:clamp(12px,2.4vh,24px);--dj-pills:52px;--dj-height:calc(100vh - var(--dj-sticky));}
+  #DAJourney-{{ section.id }} *, #DAJourney-{{ section.id }} *::before,#DAJourney-{{ section.id }} *::after{box-sizing:border-box}
+  #DAJourney-{{ section.id }} [hidden]{display:none!important}
+  #DAJourney-{{ section.id }} .dj-wrap{width:calc(100% - var(--dj-gutter) - var(--dj-gutter));max-width:var(--dj-width);margin:0 auto;min-width:0;padding:var(--dj-pt) 0 var(--dj-pb);}
+  /* ================= HEADER ================= */
+  #DAJourney-{{ section.id }} .dj-head {
+    max-width: 720px;
+    color: var(--dj-heading);
+    font-family: var(--font-body-family, Arial, sans-serif);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    margin-bottom: {{ section.settings.header_content_gap | default: 34 }}px;
+  }
+
+  #DAJourney-{{ section.id }} .dj-head--center {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+
+  #DAJourney-{{ section.id }} .dj-head--left {
+    margin-right: auto;
+    text-align: left;
+  }
+
+  #DAJourney-{{ section.id }} .dj-head--right {
+    margin-left: auto;
+    text-align: right;
+  }
+
+  #DAJourney-{{ section.id }} .dj-eyebrow {
+    margin: 0 0 10px;
+    color: var(--dj-eyebrow);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  #DAJourney-{{ section.id }} .dj-heading {
+    margin: 0 0 9px;
+    color: inherit;
+    font: 400 clamp(28px,4vw,44px)/1.1 Georgia,serif;
+    letter-spacing: -.035em;
+  }
+
+  #DAJourney-{{ section.id }} .dj-intro {
+    max-width: 620px;
+    margin-top: 0;
+    color: inherit;
+    opacity: 0.76;
+    font: 400 13px/1.45 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  }
+
+  #DAJourney-{{ section.id }} .dj-head--center .dj-intro {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  #DAJourney-{{ section.id }} .dj-head--right .dj-intro {
+    margin-left: auto;
+  }
+
+  #DAJourney-{{ section.id }} .dj-intro p {
+    margin: 0;
+  }
+
+  #DAJourney-{{ section.id }} .dj-heading-highlight {
+    padding-inline: .16em;
+    margin-inline: -.16em;
+    background-image: linear-gradient(var(--dj-highlight), var(--dj-highlight));
+    background-repeat: no-repeat;
+    background-size: 100% var(--dj-highlight-height);
+    background-position: left bottom;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  #DAJourney-{{ section.id }} .dj-desktop{display:none;position:relative;}
+  #DAJourney-{{ section.id }} .dj-mobile{position:relative;display:flex;flex-direction:column;gap:28px;}
+  #DAJourney-{{ section.id }}.is-ready .dj-desktop{height:calc(var(--dj-stage-height, 0px) + var(--dj-travel, 0px));}
+  #DAJourney-{{ section.id }} .dj-sticky{position:sticky;top:var(--dj-pin-top,var(--dj-sticky));height:var(--dj-stage-height,auto);display:block;}
+  #DAJourney-{{ section.id }} .dj-layout{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start;}
+  #DAJourney-{{ section.id }} .dj-steps{position:relative;min-width:0;display:flex;flex-direction:column;gap:var(--dj-gap);margin-left:0;}
+  #DAJourney-{{ section.id }} .dj-track{position:absolute;left:calc(var(--dj-pills) / 2 - .5px);width:1px;background:var(--dj-line);top:12px;height:0;z-index:0;pointer-events:none;overflow:hidden;}
+  #DAJourney-{{ section.id }} .dj-fill{display:block;width:100%;height:0;background:var(--dj-active);}
+  #DAJourney-{{ section.id }} .dj-step{position:relative;display:grid;grid-template-columns:var(--dj-pills) minmax(0,1fr);gap:23px;align-items:start;min-width:0;}
+  #DAJourney-{{ section.id }} .dj-pill{z-index:1;position:relative;display:grid;place-items:center;white-space:nowrap;min-height:25px;border:1px solid var(--dj-inactive);border-radius:99px;background:var(--dj-bg);color:var(--dj-inactive);font-size:10px;line-height:1.2;padding:4px 2px;transition:background-color .2s,border-color .2s,color .2s;}
+  #DAJourney-{{ section.id }} .dj-step.is-passed .dj-pill{background:var(--dj-active);border-color:var(--dj-active);color:var(--dj-pill-text);}
+  #DAJourney-{{ section.id }} .dj-title{font:400 var(--dj-title-size)/1.25 var(--dj-title-font);color:var(--dj-text);margin:0;transition:color .2s;overflow-wrap:anywhere;}
+  #DAJourney-{{ section.id }} .dj-step.is-passed .dj-title{color:var(--dj-active);}
+  #DAJourney-{{ section.id }} .dj-desc{font-size:var(--dj-body-size);line-height:1.5;color:var(--dj-desc);margin:10px 0 0;}
+  #DAJourney-{{ section.id }} .dj-desktop .dj-desc{display:grid;grid-template-rows:0fr;opacity:0;margin-top:0;transition:grid-template-rows .3s ease,opacity .2s ease,margin-top .3s ease;}
+  #DAJourney-{{ section.id }} .dj-desktop .dj-desc.is-active,#DAJourney-{{ section.id }}[data-reveal="false"] .dj-desktop .dj-desc{grid-template-rows:1fr;opacity:1;margin-top:10px;}
+  #DAJourney-{{ section.id }} .dj-desc-inner{min-height:0;overflow:hidden;}
+  #DAJourney-{{ section.id }} .dj-desc-inner p{margin:0;}
+  #DAJourney-{{ section.id }} .dj-desc-inner p+p{margin-top:5px;}
+  /* The whole moving card must be able to rise beyond the stack.
+     Keep clipping only inside each individual card for its rounded corners. */
+  #DAJourney-{{ section.id }} .dj-stack{width:100%;height:var(--dj-stack-height, 480px);position:relative;min-width:0;overflow:visible;isolation:isolate;}
+  #DAJourney-{{ section.id }} .dj-card{position:relative;isolation:isolate;aspect-ratio:3/4;overflow:hidden;border-radius:var(--dj-radius);background:#e3dbcd;color:var(--dj-card-text);}
+  #DAJourney-{{ section.id }} .dj-stack .dj-card{position:absolute;inset:0 auto 0 var(--dj-card-left,0px);width:var(--dj-stack-width,80%);height:100%;aspect-ratio:auto;will-change:transform,opacity;transform-origin:center;}
+  #DAJourney-{{ section.id }} .dj-photo{width:100%;height:100%;display:block;object-fit:cover;position:absolute;inset:0;}
+  #DAJourney-{{ section.id }} .dj-placeholder{background:#ddd5c7;fill:#b2a38e;}
+  #DAJourney-{{ section.id }} .dj-shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,max(.58,var(--dj-overlay))) 100%);pointer-events:none;}
+  #DAJourney-{{ section.id }} .dj-scrim{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.88));transition:opacity .45s;pointer-events:none;}
+  #DAJourney-{{ section.id }} .dj-card.is-expanded .dj-scrim{opacity:1;}
+  #DAJourney-{{ section.id }} .dj-caption{position:absolute;inset:auto 0 0;max-height:100%;overflow:auto;padding:clamp(16px,2.2vw,32px) clamp(16px,2.2vw,29px) clamp(20px,3.4vw,36px);}
+  #DAJourney-{{ section.id }} .dj-caption-title{font:400 var(--dj-card-title-size)/1.12 var(--dj-title-font);margin:0 0 10px;color:inherit;}
+  #DAJourney-{{ section.id }} .dj-card-desc{font-size:var(--dj-body-size);line-height:1.5;margin:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;}
+  #DAJourney-{{ section.id }} .dj-card.is-expanded .dj-card-desc{display:block;overflow:visible;-webkit-line-clamp:unset;line-clamp:none;}
+  #DAJourney-{{ section.id }} .dj-more{background:none;border:0;padding:5px 0 0;color:inherit;text-decoration:underline;font:inherit;font-size:var(--dj-body-size);cursor:pointer;}
+  #DAJourney-{{ section.id }} .dj-mobile .dj-step{gap:15px;}
+  #DAJourney-{{ section.id }} .dj-mobile .dj-card{margin-top:16px;}
+  #DAJourney-{{ section.id }} .dj-mobile .dj-desc{color:var(--dj-desc);}
+  #DAJourney-{{ section.id }} .dj-mobile .is-passed .dj-desc{color:var(--dj-desc);}
+  @media(min-width:768px) and (min-height:480px) and (prefers-reduced-motion:no-preference){#DAJourney-{{ section.id }}.is-ready:not(.is-static) .dj-desktop{display:block}#DAJourney-{{ section.id }}.is-ready:not(.is-static) .dj-mobile{display:none}}
+  @media(max-width:1100px){#DAJourney-{{ section.id }} .dj-step{gap:15px}}
+  @media(max-width:850px){#DAJourney-{{ section.id }}{--dj-gutter:18px;}}
+  @media(max-width:767px){#DAJourney-{{ section.id }}{--dj-gutter:12px;}}
+  @media(max-width:749px){#DAJourney-{{ section.id }} .dj-head{margin-bottom:{{ section.settings.mobile_header_content_gap | default: 20 }}px;}}
+  @media(max-width:650px){#DAJourney-{{ section.id }}{--dj-pills:52px;}#DAJourney-{{ section.id }} .dj-wrap{padding:var(--dj-mpt) 0 var(--dj-mpb)}#DAJourney-{{ section.id }} .dj-title{font-size:var(--dj-mobile-title)}#DAJourney-{{ section.id }} .dj-caption-title{font-size:var(--dj-mobile-card-title)}#DAJourney-{{ section.id }} .dj-desc,#DAJourney-{{ section.id }} .dj-card-desc{font-size:var(--dj-mobile-body)}#DAJourney-{{ section.id }} .dj-mobile{gap:28px;}}
+  @media(max-width:360px){#DAJourney-{{ section.id }}{--dj-gutter:8px;--dj-pills:48px}#DAJourney-{{ section.id }} .dj-mobile .dj-step{gap:10px}}
+  @media(prefers-reduced-motion:reduce){#DAJourney-{{ section.id }} *{transition:none!important}#DAJourney-{{ section.id }} .dj-mobile .dj-desc{color:var(--dj-desc)}}
+
+  /* Match Know your stones editorial typography while retaining the scroll-step layout. */
+  #DAJourney-{{ section.id }}[data-match-typography="true"] {
+    font-family: var(--font-body-family, Arial, sans-serif);
+    line-height: 1.5;
+  }
+  #DAJourney-{{ section.id }}[data-match-typography="true"] .dj-title,
+  #DAJourney-{{ section.id }}[data-match-typography="true"] .dj-caption-title {
+    font-family: var(--font-heading-family, Georgia, serif);
+    font-size: clamp(24px, 2.6vw, 32px);
+    font-weight: 500;
+    font-style: normal;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+  #DAJourney-{{ section.id }}[data-match-typography="true"] .dj-desc,
+  #DAJourney-{{ section.id }}[data-match-typography="true"] .dj-card-desc {
+    font-family: var(--font-body-family, Arial, sans-serif);
+    font-size: 14.5px;
+    line-height: 1.7;
+  }
+  #DAJourney-{{ section.id }}[data-match-typography="true"] .dj-pill {
+    font-family: var(--font-body-family, Arial, sans-serif);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  #DAJourney-{{ section.id }}[data-match-typography="true"] .dj-more {
+    font-family: var(--font-body-family, Arial, sans-serif);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  @media(max-width:749px) {
+    #DAJourney-{{ section.id }}[data-match-typography="true"] .dj-title,
+    #DAJourney-{{ section.id }}[data-match-typography="true"] .dj-caption-title {
+      font-size: clamp(22px, 5.5vw, 28px);
+    }
+  }
+
+  /* Keep the section header in normal document flow and visible.
+     The hide_section_header setting controls whether it is rendered. */
+  #DAJourney-{{ section.id }} > .dj-wrap > .dj-head {
+    display: block;
+    position: relative;
+    visibility: visible;
+    opacity: 1;
+    color: var(--dj-heading, #28211e);
+    margin-bottom: {{ section.settings.header_content_gap | default: 34 }}px;
+  }
+  @media(max-width:749px) {
+    #DAJourney-{{ section.id }} > .dj-wrap > .dj-head {
+      margin-bottom: {{ section.settings.mobile_header_content_gap | default: 20 }}px;
+    }
+  }
+  #DAJourney-{{ section.id }} .dj-head > .dj-heading {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+    color: var(--dj-heading, #28211e);
+  }
+  #DAJourney-{{ section.id }} .dj-head > .dj-eyebrow {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+  }
+  #DAJourney-{{ section.id }} .dj-head > .dj-intro {
+    display: block;
+    visibility: visible;
+    opacity: .76;
+  }
+
+
+  /* Compact sticky stage: actual content height + the scroll travel, not a full-height empty box. */
+  #DAJourney-{{ section.id }} .dj-desktop { min-width:0; }
+  #DAJourney-{{ section.id }} .dj-sticky { z-index:1; }
+  #DAJourney-{{ section.id }} .dj-layout { min-height:0; }
+  #DAJourney-{{ section.id }} .dj-stack .dj-card { background:#d9d0c2; }
+  #DAJourney-{{ section.id }} .dj-shade { z-index:1; background:linear-gradient(180deg,transparent 32%,rgba(0,0,0,.24) 58%,rgba(0,0,0,max(.62,var(--dj-overlay))) 100%); }
+  #DAJourney-{{ section.id }} .dj-scrim { z-index:2; }
+  #DAJourney-{{ section.id }} .dj-caption { z-index:3; }
+  #DAJourney-{{ section.id }} .dj-stack .dj-card:not(.is-current) .dj-caption { visibility:hidden; opacity:0; pointer-events:none; }
+  #DAJourney-{{ section.id }} .dj-stack .dj-card.is-current .dj-caption { visibility:visible; opacity:1; }
+  #DAJourney-{{ section.id }} .dj-stack .dj-card[aria-hidden="true"] { pointer-events:none; }
+  #DAJourney-{{ section.id }} .dj-desktop .dj-desc:not(.is-active) { visibility:hidden; }
+  #DAJourney-{{ section.id }}[data-reveal="false"] .dj-desktop .dj-desc { visibility:visible; }
+  #DAJourney-{{ section.id }}.is-measuring .dj-desc { transition:none!important; }
+  #DAJourney-{{ section.id }}.is-measuring .dj-desktop .dj-desc { grid-template-rows:0fr; margin-top:0; }
+  #DAJourney-{{ section.id }}.is-measuring[data-reveal="false"] .dj-desktop .dj-desc { grid-template-rows:1fr; margin-top:10px; }
+  #DAJourney-{{ section.id }} .dj-mobile .dj-card { width:min(100%, var(--dj-card-width)); }
+  #DAJourney-{{ section.id }} .dj-mobile .dj-step-content { min-width:0; }
+  @media(max-width:767px) {
+    #DAJourney-{{ section.id }} .dj-wrap { padding:var(--dj-mpt) 0 var(--dj-mpb); }
+    #DAJourney-{{ section.id }} .dj-mobile { gap:24px; }
+  }
+
+  /* Section header typography — DivineAura product cards reference.
+     Existing colours, alignment, width and section spacing are preserved. */
+  #DAJourney-{{ section.id }} .dj-eyebrow {font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
+  #DAJourney-{{ section.id }} .dj-intro p {font:inherit;letter-spacing:inherit;margin:0;}
+  @media(max-width:650px) {
+    #DAJourney-{{ section.id }} .dj-intro {font-size:11px;}
+  }
+{% endstyle %}
+<da-scroll-journey
+  class="da-journey"
+  id="DAJourney-{{ section.id }}"
+  data-speed="{{ section.settings.scroll_speed }}"
+  data-reveal="{{ section.settings.reveal }}"
+  data-match-typography="{{ section.settings.match_stones_typography }}"
+  style="--dj-bg:{{ section.settings.background }};--dj-heading:{{ section.settings.heading_color }};--dj-eyebrow:{{ section.settings.eyebrow_color }};--dj-highlight:{{ section.settings.heading_highlight_color | default: '#fbe3e3' }};--dj-highlight-height:{{ section.settings.heading_highlight_height | default: 30 }}%;--dj-text:{{ section.settings.text_color }};--dj-active:{{ section.settings.active_color }};--dj-inactive:{{ section.settings.inactive_color }};--dj-line:{{ section.settings.line_color }};--dj-desc:{{ section.settings.description_color }};--dj-pill-text:{{ section.settings.pill_text }};--dj-card-text:{{ section.settings.card_text }};--dj-card-width:{{ section.settings.card_width }}px;--dj-sticky:{{ section.settings.sticky_top }}px;--dj-title-size:{{ section.settings.title_size }}px;--dj-body-size:{{ section.settings.body_size }}px;--dj-card-title-size:{{ section.settings.card_title_size }}px;--dj-mobile-title:{{ section.settings.mobile_title }}px;--dj-mobile-body:{{ section.settings.mobile_body }}px;--dj-mobile-card-title:{{ section.settings.mobile_card_title }}px;--dj-radius:{{ section.settings.radius }}px;--dj-pt:{{ section.settings.padding_top }}px;--dj-pb:{{ section.settings.padding_bottom }}px;--dj-mpt:{{ section.settings.mobile_padding_top }}px;--dj-mpb:{{ section.settings.mobile_padding_bottom }}px;--dj-width:{% if section.settings.use_custom_width %}{{ section.settings.max_width }}px{% else %}1392px{% endif %};--dj-overlay:{{ section.settings.overlay | divided_by: 100.0 }};--dj-title-font:{% if section.settings.title_font == 'custom' %}{{ section.settings.custom_title_font.family }},{{ section.settings.custom_title_font.fallback_families }}{% elsif section.settings.title_font == 'theme' %}var(--font-heading-family,Georgia),serif{% else %}Georgia,serif{% endif %};--dj-body-font:{% if section.settings.body_font == 'custom' %}{{ section.settings.custom_body_font.family }},{{ section.settings.custom_body_font.fallback_families }}{% elsif section.settings.body_font == 'theme' %}var(--font-body-family,Arial),sans-serif{% else %}Arial,sans-serif{% endif %}"
+>
+  <div class="dj-wrap">
+    {% unless section.settings.hide_section_header %}
+      {% if section.settings.eyebrow != blank or section.settings.heading != blank or section.settings.intro != blank %}
+        <header class="dj-head dj-head--{{ section.settings.heading_alignment | default: 'left' }}">
+          {% if section.settings.eyebrow != blank %}
+            <p class="dj-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          {% endif %}
+          {% if section.settings.heading != blank %}
+            <h2 class="dj-heading">{% if section.settings.show_heading_highlight %}<span class="dj-heading-highlight">{{ section.settings.heading | escape }}</span>{% else %}{{ section.settings.heading | escape }}{% endif %}</h2>
+          {% endif %}
+          {% if section.settings.intro != blank %}
+            <div class="dj-intro rte">{{ section.settings.intro }}</div>
+          {% endif %}
+        </header>
+      {% endif %}
+    {% endunless %}
+    {% if section.blocks.size > 0 %}
+      <div class="dj-desktop">
+        <div class="dj-sticky">
+          <div class="dj-layout">
+            <div class="dj-steps">
+              <div class="dj-track" aria-hidden="true"><i class="dj-fill"></i></div>
+              {% for block in section.blocks %}
+                <div
+                  class="dj-step{% if forloop.first %} is-passed{% endif %}"
+                  data-dj-index="{{ forloop.index0 }}"
+                  {{ block.shopify_attributes }}
+                >
+                  <span class="dj-pill">Step {{ forloop.index }}</span>
+                  <div class="dj-step-content">
+                    <h3 class="dj-title">{{ block.settings.title | escape }}</h3>
+                    <div class="dj-desc{% if forloop.first %} is-active{% endif %}">
+                      <div class="dj-desc-inner">{{ block.settings.description }}</div>
+                    </div>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+            <div class="dj-stack">
+              {% for block in section.blocks %}
+                <div class="dj-card" data-dj-index="{{ forloop.index0 }}">
+                  {% if block.settings.image != blank -%}
+                    {%- assign dj_alt = block.settings.image.alt | default: block.settings.title -%}
+                    {{-
+                      block.settings.image
+                      | image_url: width: 1100
+                      | image_tag:
+                        widths: '360, 540, 800, 1100',
+                        sizes: '(max-width: 767px) 85vw, 480px',
+                        loading: 'lazy',
+                        class: 'dj-photo',
+                        alt: dj_alt
+                    -}}
+                  {%- else -%}
+                    {{- 'lifestyle-1' | placeholder_svg_tag: 'dj-photo dj-placeholder' -}}
+                  {%- endif %}
+                  <div class="dj-shade" aria-hidden="true"></div>
+                  <div class="dj-scrim" aria-hidden="true"></div>
+                  <div class="dj-caption">
+                    {% if block.settings.card_title != blank %}
+                      <p class="dj-caption-title">{{ block.settings.card_title | escape }}</p>
+                    {% endif %}
+                    {% if block.settings.card_description != blank %}
+                      <p class="dj-card-desc">{{ block.settings.card_description | escape | newline_to_br }}</p>
+                      <button type="button" class="dj-more" aria-expanded="false" hidden>Read more</button>
+                    {%- endif %}
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dj-mobile">
+        <div class="dj-track" aria-hidden="true"><i class="dj-fill"></i></div>
+        {% for block in section.blocks %}
+          <div
+            class="dj-step{% if forloop.first %} is-passed{% endif %}"
+            data-dj-index="{{ forloop.index0 }}"
+            {{ block.shopify_attributes }}
+          >
+            <span class="dj-pill">Step {{ forloop.index }}</span>
+            <div class="dj-step-content">
+              <h3 class="dj-title">{{ block.settings.title | escape }}</h3>
+              <div class="dj-desc{% if forloop.first %} is-active{% endif %}">
+                <div class="dj-desc-inner">{{ block.settings.description }}</div>
+              </div>
+              <div class="dj-card" data-dj-index="{{ forloop.index0 }}">
+                {% if block.settings.image != blank -%}
+                  {%- assign dj_alt = block.settings.image.alt | default: block.settings.title -%}
+                  {{-
+                    block.settings.image
+                    | image_url: width: 1100
+                    | image_tag:
+                      widths: '360, 540, 800, 1100',
+                      sizes: '(max-width: 767px) 85vw, 480px',
+                      loading: 'lazy',
+                      class: 'dj-photo',
+                      alt: dj_alt
+                  -}}
+                {%- else -%}
+                  {{- 'lifestyle-1' | placeholder_svg_tag: 'dj-photo dj-placeholder' -}}
+                {%- endif %}
+                <div class="dj-shade" aria-hidden="true"></div>
+                <div class="dj-scrim" aria-hidden="true"></div>
+                <div class="dj-caption">
+                  {% if block.settings.card_title != blank %}
+                    <p class="dj-caption-title">{{ block.settings.card_title | escape }}</p>
+                  {% endif %}
+                  {% if block.settings.card_description != blank %}
+                    <p class="dj-card-desc">{{ block.settings.card_description | escape | newline_to_br }}</p>
+                    <button type="button" class="dj-more" aria-expanded="false" hidden>Read more</button>
+                  {%- endif %}
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</da-scroll-journey>
+{% javascript %}
+  (() => {
+    if (customElements.get('da-scroll-journey')) return;
+    const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+    const mix = (a,b,t) => a+(b-a)*t;
+    class DAJourney extends HTMLElement {
+      connectedCallback() {
+        if (this.ctrl) return;
+        this.ctrl = new AbortController();
+        const opts = {signal:this.ctrl.signal};
+        this.desktop = this.querySelector('.dj-desktop');
+        this.sticky = this.querySelector('.dj-sticky');
+        this.layout = this.querySelector('.dj-layout');
+        this.group = this.querySelector('.dj-steps');
+        this.steps = [...this.querySelectorAll('.dj-desktop .dj-step')];
+        this.cards = [...this.querySelectorAll('.dj-stack .dj-card')];
+        this.stack = this.querySelector('.dj-stack');
+        this.mobile = this.querySelector('.dj-mobile');
+        this.mobSteps = [...this.querySelectorAll('.dj-mobile .dj-step')];
+        this.total = this.cards.length;
+        if (!this.total) return;
+        this.media = matchMedia('(min-width:768px) and (min-height:480px) and (prefers-reduced-motion:no-preference)');
+        this.classList.add('is-ready');
+        this.schedule = () => {
+          if (!this.frame) this.frame = requestAnimationFrame(() => {this.frame=0;this.update();});
+        };
+        this.resize = () => {
+          if (!this.isConnected) return;
+          this.measure(); this.checkOverflow(); this.update();
+        };
+        window.addEventListener('scroll',this.schedule,{passive:true,...opts});
+        window.addEventListener('resize',this.resize,{passive:true,...opts});
+        this.media.addEventListener('change',this.resize,opts);
+        this.addEventListener('transitionend',this.schedule,opts);
+        this.addEventListener('click',e=>{
+          const btn=e.target.closest('.dj-more');
+          if (!btn || !this.contains(btn) || btn.hidden) return;
+          const card=btn.closest('.dj-card');
+          const expanded=card.classList.toggle('is-expanded');
+          btn.textContent=expanded?'Read less':'Read more';
+          btn.setAttribute('aria-expanded',String(expanded));
+        },opts);
+        this.addEventListener('shopify:block:select',e=>{
+          if (!this.pinned) return;
+          const node=e.target.closest('[data-dj-index]');
+          if (!node) return;
+          const idx=Number(node.dataset.djIndex);
+          const start=window.scrollY+this.desktop.getBoundingClientRect().top-this.pinTop;
+          window.scrollTo({top:start+idx*this.stepDistance,behavior:'instant'});
+          this.schedule();
+        },opts);
+        if ('ResizeObserver' in window) {
+          this.observer=new ResizeObserver(entries=>{
+            const width=entries[0]?.contentRect.width;
+            if (width && Math.abs(width-(this.observedWidth||0))>1) {
+              this.observedWidth=width; this.resize();
+            }
+          });
+          this.observer.observe(this.querySelector('.dj-wrap'));
+        }
+        if (document.fonts) document.fonts.ready.then(()=>{if(this.isConnected)this.resize();});
+        this.resize();
+      }
+      disconnectedCallback() {
+        this.ctrl?.abort();this.ctrl=null;this.observer?.disconnect();
+        cancelAnimationFrame(this.frame);this.frame=0;
+      }
+      measure() {
+        this.pinned=false;
+        if (!this.media.matches) {this.classList.add('is-static');return;}
+        this.classList.remove('is-static');
+        this.classList.add('is-measuring');
+        const viewport=document.documentElement.clientHeight;
+        const style=getComputedStyle(this);
+        const minTop=Math.max(0,parseFloat(style.getPropertyValue('--dj-sticky'))||0);
+        const available=viewport-minTop-24;
+        const colWidth=this.stack.clientWidth;
+        const cardLimit=parseFloat(style.getPropertyValue('--dj-card-width'))||480;
+        const fanCount=Math.min(3,this.total-1);
+        const reserve=1+fanCount*.065;
+        const cardWidth=Math.floor(Math.min(cardLimit,colWidth/reserve,available*.75));
+        if (cardWidth<200 || available<280) {
+          this.classList.remove('is-measuring');this.classList.add('is-static');return;
+        }
+        this.cardWidth=cardWidth;
+        this.style.setProperty('--dj-stack-width',cardWidth+'px');
+        this.style.setProperty('--dj-stack-height',Math.ceil(cardWidth*4/3)+'px');
+        this.style.setProperty('--dj-card-left',Math.max(0,(colWidth-cardWidth*reserve)/2)+'px');
+        // Measure the collapsed timeline and reserve room for its tallest active description.
+        const base=this.group.getBoundingClientRect().height;
+        const extra=this.dataset.reveal==='false'?0:Math.max(0,...this.steps.map(s=>{
+          const desc=s.querySelector('.dj-desc-inner');
+          return desc && desc.textContent.trim()?desc.scrollHeight+10:0;
+        }));
+        const height=Math.ceil(Math.max(base+extra,cardWidth*4/3));
+        this.classList.remove('is-measuring');
+        if (height>available+1) {this.classList.add('is-static');return;}
+        // Center the compact stage while pinned. Cap the initial offset so the header gap stays tight.
+        const head=this.querySelector('.dj-head');
+        const headerSpace=head ? head.offsetHeight+parseFloat(getComputedStyle(head).marginBottom||0) : 0;
+        const sectionPad=parseFloat(getComputedStyle(this.querySelector('.dj-wrap')).paddingTop)||0;
+        this.pinTop=Math.round(Math.max(minTop,Math.min((viewport-height+minTop)/2,Math.max(minTop,headerSpace+sectionPad))));
+        this.stepDistance=Math.max(120,Math.round(viewport*.62*clamp(Number(this.dataset.speed)||100,40,160)/100));
+        this.style.setProperty('--dj-pin-top',this.pinTop+'px');
+        this.style.setProperty('--dj-stage-height',height+'px');
+        this.style.setProperty('--dj-travel',(this.stepDistance*(this.total-1))+'px');
+        this.pinned=true;
+      }
+      checkOverflow() {
+        this.querySelectorAll('.dj-card-desc').forEach(d=>{
+          const b=d.parentElement.querySelector('.dj-more');
+          if(b && d.clientHeight) b.hidden=!d.closest('.dj-card').classList.contains('is-expanded') && d.scrollHeight<=d.clientHeight+1;
+        });
+      }
+      centers(group,steps) {
+        const y=group.getBoundingClientRect().top;
+        return steps.map(s=>{const r=s.querySelector('.dj-pill').getBoundingClientRect();return r.top+r.height/2-y;});
+      }
+      track(group,centers,fill) {
+        const track=group.querySelector('.dj-track');
+        if(!centers.length||!track)return;
+        const first=centers[0],last=centers.at(-1);
+        track.style.top=first+'px';track.style.height=Math.max(0,last-first)+'px';
+        track.firstElementChild.style.height=clamp(fill-first,0,last-first)+'px';
+      }
+      update() {
+        if(!this.total)return;
+        if(!this.pinned) {
+          const c=this.centers(this.mobile,this.mobSteps);
+          const trigger=innerHeight*.5-this.mobile.getBoundingClientRect().top;
+          this.mobSteps.forEach((s,i)=>s.classList.toggle('is-passed',i===0||trigger>=c[i]));
+          this.track(this.mobile,c,trigger);return;
+        }
+        const progress=clamp((this.pinTop-this.desktop.getBoundingClientRect().top)/this.stepDistance,0,this.total-1);
+        const idx=Math.floor(progress),fraction=progress-idx;
+        const next=Math.min(idx+1,this.total-1);
+        // Original scroll-linked interpolation: use the entire step, with no
+        // dead zone or compressed easing window. Reverse scrolling uses the
+        // exact same positions, so the animation is naturally reversible.
+        const t=next===idx?0:fraction;
+        const active=t>=.5?next:idx;
+        this.steps.forEach((s,i)=>{
+          s.classList.toggle('is-passed',i<=active);s.classList.toggle('is-current',i===active);
+          if(i===active)s.setAttribute('aria-current','step');else s.removeAttribute('aria-current');
+          const d=s.querySelector('.dj-desc');d?.classList.toggle('is-active',i===active);
+          if(d) d.setAttribute('aria-hidden',String(this.dataset.reveal!=='false'&&i!==active));
+        });
+        const base=this.cardWidth*.065;
+        this.cards.forEach((card,i)=>{
+          const depth=i-idx;
+          const current=i===active;
+          let opacity=1,transform='',z=0,visible=true;
+          if(depth<0 || depth>3+(t>0?1:0) || (depth===0&&t>=1)) {
+            visible=false;opacity=0;transform='translateY(-115%)';
+          } else if(depth===0) {
+            // Original 115% upward travel and 5% exit scale, frame by frame.
+            // Keep the front card opaque to prevent images bleeding through.
+            transform=`translateY(${-t*115}%) scale(${1-t*.05})`;
+            opacity=1;z=this.total+2;
+          } else {
+            const d=Math.max(0,depth-t);
+            transform=`translateX(${d*base}px) scale(${1-d*.04})`;
+            z=this.total-depth+1;
+            // The upcoming card stays opaque behind the outgoing card, preventing ghosted images.
+            if(d>3) {opacity=clamp(4-d,0,1);}
+          }
+          card.style.visibility=visible?'visible':'hidden';
+          card.style.transform=transform;card.style.opacity=String(opacity);card.style.zIndex=String(z);
+          card.classList.toggle('is-current',current);card.inert=!current;card.setAttribute('aria-hidden',String(!current));
+          card.style.pointerEvents=current?'auto':'none';
+        });
+        const c=this.centers(this.group,this.steps);
+        this.track(this.group,c,mix(c[idx],c[next],t));
+      }
+    }
+    customElements.define('da-scroll-journey',DAJourney);
+  })();
+{% endjavascript %}
+{% schema %}
+{
+  "name": "DivineAura scroll steps",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "hide_section_header",
+      "label": "Hide section heading and subheading",
+      "default": false,
+      "info": "Leave unchecked to show the eyebrow, heading and subheading."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow / small heading",
+      "default": "Your journey"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "A journey with DivineAura"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Subheading / description",
+      "default": "<p>Discover jewellery with meaning, from your first choice to everyday wear.</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_heading_highlight",
+      "label": "Show heading highlight underline",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "heading_highlight_color",
+      "label": "Heading highlight color",
+      "default": "#fbe3e3"
+    },
+    {
+      "type": "range",
+      "id": "heading_highlight_height",
+      "label": "Heading highlight thickness",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "unit": "%",
+      "default": 30
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "header_content_gap",
+      "label": "Heading to content spacing — desktop",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 34
+    },
+    {
+      "type": "range",
+      "id": "mobile_header_content_gap",
+      "label": "Heading to content spacing — mobile",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "color",
+      "id": "eyebrow_color",
+      "label": "Eyebrow color",
+      "default": "#B6955A"
+    },
+    {
+      "type": "checkbox",
+      "id": "match_stones_typography",
+      "label": "Match Know your stones step typography",
+      "default": true,
+      "info": "Turn off to use the custom step and image typography settings below. Section heading and subheading always match DivineAura product cards."
+    },
+    {
+      "type": "checkbox",
+      "id": "use_custom_width",
+      "label": "Use custom section width",
+      "default": false,
+      "info": "Off: responsive width up to 1392 px. On: use the maximum width below."
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Maximum content width",
+      "min": 1000,
+      "max": 2000,
+      "step": 20,
+      "unit": "px",
+      "default": 1620
+    },
+    {
+      "type": "range",
+      "id": "card_width",
+      "label": "Maximum image card width",
+      "min": 280,
+      "max": 560,
+      "step": 10,
+      "default": 480,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "sticky_top",
+      "label": "Minimum sticky header offset",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 32,
+      "unit": "px",
+      "info": "Set this to your sticky site header height to avoid overlap."
+    },
+    {
+      "type": "range",
+      "id": "scroll_speed",
+      "label": "Scroll distance per step",
+      "min": 40,
+      "max": 160,
+      "step": 10,
+      "default": 100,
+      "unit": "%",
+      "info": "100% uses a compact scroll distance. Lower values move faster; higher values move slower."
+    },
+    {
+      "type": "checkbox",
+      "id": "reveal",
+      "label": "Reveal only the active step description",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading",
+      "default": "#28211E"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Inactive step title",
+      "default": "#615F5C"
+    },
+    {
+      "type": "color",
+      "id": "active_color",
+      "label": "Active step and progress",
+      "default": "#C19A5B"
+    },
+    {
+      "type": "color",
+      "id": "inactive_color",
+      "label": "Inactive step pill",
+      "default": "#B2B2B2"
+    },
+    {
+      "type": "color",
+      "id": "line_color",
+      "label": "Timeline track",
+      "default": "#E5E5E5"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description",
+      "default": "#424242"
+    },
+    {
+      "type": "color",
+      "id": "pill_text",
+      "label": "Active step label",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "card_text",
+      "label": "Image overlay text",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "select",
+      "id": "title_font",
+      "label": "Title font",
+      "options": [
+        {
+          "value": "serif",
+          "label": "Georgia serif"
+        },
+        {
+          "value": "theme",
+          "label": "Theme font"
+        },
+        {
+          "value": "custom",
+          "label": "Custom font below"
+        }
+      ],
+      "default": "serif"
+    },
+    {
+      "type": "font_picker",
+      "id": "custom_title_font",
+      "label": "Custom title font",
+      "default": "assistant_n4"
+    },
+    {
+      "type": "select",
+      "id": "body_font",
+      "label": "Body font",
+      "options": [
+        {
+          "value": "system",
+          "label": "System sans serif"
+        },
+        {
+          "value": "theme",
+          "label": "Theme font"
+        },
+        {
+          "value": "custom",
+          "label": "Custom font below"
+        }
+      ],
+      "default": "system"
+    },
+    {
+      "type": "font_picker",
+      "id": "custom_body_font",
+      "label": "Custom body font",
+      "default": "assistant_n4"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Step title size",
+      "min": 14,
+      "max": 32,
+      "step": 1,
+      "default": 18,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "label": "Description font size",
+      "min": 10,
+      "max": 22,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "card_title_size",
+      "label": "Image heading size",
+      "min": 16,
+      "max": 40,
+      "step": 1,
+      "default": 22,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_title",
+      "label": "Mobile step title size",
+      "min": 14,
+      "max": 32,
+      "step": 1,
+      "default": 22,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_body",
+      "label": "Mobile description size",
+      "min": 10,
+      "max": 22,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_card_title",
+      "label": "Mobile card heading size",
+      "min": 14,
+      "max": 32,
+      "step": 1,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "Image corner radius",
+      "min": 0,
+      "max": 32,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Desktop top padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Desktop bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Mobile top padding",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 26,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Mobile bottom padding",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 26,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "overlay",
+      "label": "Image overlay darkness",
+      "min": 30,
+      "max": 100,
+      "step": 5,
+      "default": 100,
+      "unit": "%"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Journey step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Step title",
+          "default": "Discover your intention"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Step description",
+          "default": "<p>Choose a piece that feels meaningful to you.</p>"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Portrait image (3:4)"
+        },
+        {
+          "type": "text",
+          "id": "card_title",
+          "label": "Image overlay heading",
+          "default": "Made for your journey"
+        },
+        {
+          "type": "textarea",
+          "id": "card_description",
+          "label": "Image overlay description",
+          "default": "Explore the details behind every piece."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 7,
+  "presets": [
+    {
+      "name": "DivineAura scroll steps",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "title": "Personal Guidance",
+            "description": "<p>Start with your intention before choosing a piece.</p>",
+            "card_title": "Find what speaks to you",
+            "card_description": "Explore jewellery that feels personal and meaningful."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Explore the Collection",
+            "description": "<p>Discover gemstones, malas and bracelets.</p>",
+            "card_title": "Choose your own connection",
+            "card_description": "Find a design that complements your everyday rituals."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Discover the Details",
+            "description": "<p>Explore the materials, finishes and details of each piece.</p>",
+            "card_title": "Beauty in every detail",
+            "card_description": "Take a closer look at the stones and craftsmanship."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Designed For You",
+            "description": "<p>Find a style that suits your personal preferences.</p>",
+            "card_title": "Your jewellery. Your style.",
+            "card_description": "Choose a piece that fits naturally into your daily life."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Wear with Intention",
+            "description": "<p>Make your jewellery part of a mindful daily routine.</p>",
+            "card_title": "A moment of meaning",
+            "card_description": "Set a personal intention as you begin your day."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Prepared for Delivery",
+            "description": "<p>Discover the next steps in your order journey.</p>",
+            "card_title": "From us to you",
+            "card_description": "A meaningful piece for yourself or someone special."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Care & Guidance",
+            "description": "<p>Learn how to care for your jewellery over time.</p>",
+            "card_title": "Keep your piece close",
+            "card_description": "Follow the care guidance for your chosen materials."
+          }
+        }
+      ]
+    }
+  ],
+  "class": "divineaura-journey-section"
+}
+{% endschema %}

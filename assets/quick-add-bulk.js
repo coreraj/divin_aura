@@ -123,6 +123,7 @@ if (!customElements.get('quick-add-bulk')) {
           .then((parsedState) => {
             this.renderSections(parsedState, ids);
             publish(PUB_SUB_EVENTS.cartUpdate, { source: 'quick-add', cartData: parsedState });
+            if (Object.values(items).some(quantity => Number(quantity) > 0)) window.DACart?.refresh(true);
           })
           .catch((e) => {
             if (e.code !== 'INVALID') console.error(e);

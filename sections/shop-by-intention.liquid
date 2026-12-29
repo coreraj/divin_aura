@@ -1,0 +1,877 @@
+{% liquid
+  assign sid = 'sbi-' | append: section.id
+  assign heading_font = section.settings.heading_font
+  assign body_font = section.settings.body_font
+%}
+{% style %}
+  {{ heading_font | font_face: font_display: 'swap' }}
+  {{ body_font | font_face: font_display: 'swap' }}
+  #{{ sid }} {
+    --sbi-bg: {{ section.settings.outer_bg }};
+    --sbi-top: {{ section.settings.gradient_top }};
+    --sbi-mid: {{ section.settings.gradient_middle }};
+    --sbi-bottom: {{ section.settings.gradient_bottom }};
+    --sbi-panel: {{ section.settings.panel_bg }};
+    --sbi-heading: {{ section.settings.heading_color }};
+    --sbi-text: {{ section.settings.text_color }};
+    --sbi-price: {{ section.settings.price_color }};
+    --sbi-gold: {{ section.settings.image_border }};
+    --sbi-light: {{ section.settings.decoration_color }};
+    --sbi-chip: {{ section.settings.chip_bg }};
+    --sbi-radius: {{ section.settings.panel_radius }}px;
+    --sbi-gap: {{ section.settings.tile_gap }}px;
+    --sbi-img: {{ section.settings.image_size }}px;
+    --sbi-img-mobile: {{ section.settings.image_size_mobile }}px;
+    --sbi-cols: {{ section.settings.columns_desktop }};
+    --sbi-mobile-cols: {{ section.settings.columns_mobile }};
+    --sbi-heading-font: {{ heading_font.family }}, {{ heading_font.fallback_families }};
+    --sbi-body-font: {{ body_font.family }}, {{ body_font.fallback_families }};
+    --sbi-gutter: 24px;
+    --sbi-content-width: {% if section.settings.use_custom_width %}{{ section.settings.grid_width }}px{% else %}1392px{% endif %};
+    display: block; width: 100%; min-width: 0; box-sizing: border-box;
+    background: var(--sbi-bg); padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px; color: var(--sbi-text); font-family: var(--sbi-body-font); font-weight: {{ body_font.weight }}; font-style: {{ body_font.style }};
+  }
+  #{{ sid }} *, #{{ sid }} *::before, #{{ sid }} *::after { box-sizing: border-box; }
+  #{{ sid }} .sbi-wrap { width: calc(100% - var(--sbi-gutter) - var(--sbi-gutter)); max-width: var(--sbi-content-width); min-width: 0; margin: 0 auto; padding-top: 112px; padding-bottom: 8px; position: relative; }
+  #{{ sid }} .sbi-crest { position: absolute; top: 34px; left: 0; width: 100%; height: 80px; display: block; overflow: hidden; pointer-events: none; z-index: 2; }
+  #{{ sid }} .sbi-wrap.sbi-no-decor { padding-top: 78px; }
+  #{{ sid }} .sbi-no-decor .sbi-crest { top: 0; }
+  #{{ sid }} .sbi-card { position: relative; isolation: isolate; background: linear-gradient(180deg,var(--sbi-mid) 0%,var(--sbi-bottom) 100%); border-radius: 0; padding: {{ section.settings.inner_padding_top }}px 16px {{ section.settings.inner_padding_bottom }}px; box-shadow: 0 10px 24px rgba(96,42,9,.17); }
+  #{{ sid }} .sbi-card::after { content: ''; position: absolute; left: 0; right: 0; bottom: -8px; height: 10px; background: radial-gradient(circle at 50% 0,var(--sbi-bottom) 7px,transparent 7.6px) 0 0/16px 10px repeat-x; pointer-events: none; }
+  #{{ sid }} .sbi-heading { position: relative; text-align: center; margin: 0 0 15px; color: var(--sbi-heading); }
+  #{{ sid }} .sbi-kicker { margin: 0 0 2px; font-size: {{ section.settings.kicker_size }}px; font-weight: 700; letter-spacing: {{ section.settings.kicker_spacing }}px; line-height: 1.3; text-transform: uppercase; }
+  #{{ sid }} .sbi-title { color: inherit; margin: 0; font-family: var(--sbi-heading-font); font-weight: {{ section.settings.heading_weight }}; font-style: {{ heading_font.style }}; font-size: {{ section.settings.heading_size }}px; letter-spacing: {{ section.settings.heading_spacing }}px; line-height: 1.12; }
+  #{{ sid }} .sbi-panel { background: var(--sbi-panel); position: relative; border-radius: var(--sbi-radius); padding: 17px 12px 15px; border: 1px solid rgba(255,255,255,.8); }
+  #{{ sid }} .sbi-panel::before { content: ''; position: absolute; inset: 4px; border: 1px dashed color-mix(in srgb,var(--sbi-gold) 65%,transparent); border-radius: max(0px,calc(var(--sbi-radius) - 5px)); pointer-events: none; }
+  #{{ sid }} .sbi-grid { display: grid; grid-template-columns: repeat(var(--sbi-cols),minmax(0,1fr)); gap: var(--sbi-gap); align-items: start; }
+  #{{ sid }} .sbi-tile { min-width: 0; text-align: center; text-decoration: none; color: var(--sbi-text); display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  #{{ sid }} .sbi-pic { width: min(100%,var(--sbi-img)); aspect-ratio: 1; display: block; overflow: hidden; border: {{ section.settings.image_border_width }}px solid var(--sbi-gold); border-radius: 50% 50% {{ section.settings.image_bottom_radius }}px {{ section.settings.image_bottom_radius }}px / 50% 50% {{ section.settings.image_bottom_radius }}px {{ section.settings.image_bottom_radius }}px; background: #f2e9d7; box-shadow: 0 3px 6px #62461620; }
+  #{{ sid }} .sbi-pic img, #{{ sid }} .sbi-pic svg { display: block; width: 100%; height: 100%; object-fit: {{ section.settings.image_fit }}; transition: transform .25s ease; }
+  #{{ sid }} .sbi-tile:hover img { transform: scale(1.045); }
+  #{{ sid }} .sbi-label { font-size: {{ section.settings.label_size }}px; font-weight: {{ section.settings.label_weight }}; line-height: 1.2; margin-top: 2px; }
+  #{{ sid }} .sbi-label, #{{ sid }} .sbi-price, #{{ sid }} .sbi-title, #{{ sid }} .sbi-kicker { max-width: 100%; overflow-wrap: anywhere; }
+  #{{ sid }} .sbi-price { color: var(--sbi-price); font-size: {{ section.settings.price_size }}px; font-weight: 700; line-height: 1.3; }
+  #{{ sid }} .sbi-foot { display: flex; justify-content: center; align-items: center; min-height: 26px; margin-top: 11px; position: relative; }
+  #{{ sid }} .sbi-foot::before { content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 4px; background: radial-gradient(circle,var(--sbi-light) 1.5px,transparent 2px) 0 0/16px 4px repeat-x; opacity: .85; }
+  #{{ sid }} .sbi-no-decor .sbi-foot::before { display: none; }
+  #{{ sid }} .sbi-chip { position: relative; display: inline-flex; align-items: center; gap: 5px; border-radius: 30px; padding: 5px 12px; color: var(--sbi-heading); background: var(--sbi-chip); font-size: {{ section.settings.chip_size }}px; font-weight: 700; line-height: 1.3; text-decoration: none; max-width: 100%; overflow-wrap: anywhere; }
+  #{{ sid }} .sbi-diya { position: absolute; top: 4px; left: 50%; transform: translateX(-50%); width: 34px; height: 39px; overflow: visible; pointer-events: none; z-index: 3; }
+  #{{ sid }} .sbi-lotus { position: absolute; width: 54px; height: 34px; top: -29px; z-index: -1; pointer-events: none; }
+  #{{ sid }} .sbi-lotus--left { left: 8px; } #{{ sid }} .sbi-lotus--right { right: 8px; }
+  #{{ sid }} .sbi-panel-wrap { position: relative; isolation: isolate; }
+  #{{ sid }} .sbi-panel-wrap .sbi-lotus { z-index: 0; } #{{ sid }} .sbi-panel { z-index: 1; }
+  #{{ sid }} .sbi-animate .sbi-flame { transform-box: fill-box; transform-origin: center bottom; animation: sbi-flicker 1.8s ease-in-out infinite alternate; }
+  #{{ sid }} .sbi-animate .sbi-dots { animation: sbi-glimmer 2.5s ease-in-out infinite alternate; }
+  @keyframes sbi-flicker { from { transform: scale(.88,1); opacity: .75; } to { transform: scale(1.07,1.14); opacity: 1; } }
+  @keyframes sbi-glimmer { from { opacity: .55; } to { opacity: 1; } }
+  #{{ sid }} .sbi-products { margin-top: 25px; position: relative; }
+  #{{ sid }} .sbi-rail { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 45px)/4); gap: 15px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; padding: 2px 2px 12px; }
+  #{{ sid }} .sbi-product { min-width: 0; scroll-snap-align: start; background: var(--sbi-panel); border: 1px solid #00000014; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  #{{ sid }} .sbi-product-image { display: block; aspect-ratio: 1; position: relative; background: #f4f0e8; }
+  #{{ sid }} .sbi-product-image img, #{{ sid }} .sbi-product-image svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+  #{{ sid }} .sbi-badge { position: absolute; top: 8px; left: 8px; color: white; background: var(--sbi-price); font-size: 11px; padding: 4px 8px; border-radius: 4px; }
+  #{{ sid }} .sbi-product-body { display: grid; gap: 6px; padding: 12px; flex: 1; align-content: start; }
+  #{{ sid }} .sbi-product-title { color: var(--sbi-text); text-decoration: none; font-size: 14px; line-height: 1.3; }
+  #{{ sid }} .sbi-product-prices { display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; font-size: 14px; }
+  #{{ sid }} .sbi-product-prices s { opacity: .6; font-size: 12px; }
+  #{{ sid }} .sbi-save { color: var(--sbi-price); font-weight: 700; font-size: 12px; }
+  #{{ sid }} .sbi-form { margin-top: auto; padding: 0 12px 12px; display: grid; gap: 8px; }
+  #{{ sid }} .sbi-variant, #{{ sid }} .sbi-add { width: 100%; min-height: 37px; border-radius: 6px; font: inherit; font-size: 13px; }
+  #{{ sid }} .sbi-variant { background: white; border: 1px solid #0003; padding: 5px; color: #222; }
+  #{{ sid }} .sbi-add { cursor: pointer; border: 0; background: var(--sbi-heading); color: white; font-weight: 700; }
+  #{{ sid }} button:disabled { opacity: .5; cursor: not-allowed; }
+  #{{ sid }} .sbi-nav { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 8px; }
+  #{{ sid }} .sbi-nav button { border: 1px solid var(--sbi-gold); background: var(--sbi-panel); color: var(--sbi-heading); border-radius: 50%; width: 34px; height: 34px; font-size: 20px; cursor: pointer; }
+  #{{ sid }} .sbi-status { font-size: 12px; margin: 0; }
+  #{{ sid }} .sbi-status a { color: inherit; }
+  #{{ sid }} a:focus-visible, #{{ sid }} button:focus-visible, #{{ sid }} select:focus-visible { outline: 2px solid var(--sbi-heading); outline-offset: 3px; }
+  @media(max-width: 1100px) {
+    #{{ sid }} .sbi-grid { grid-template-columns: repeat(min(var(--sbi-cols),4),minmax(0,1fr)); }
+    #{{ sid }} .sbi-rail { grid-auto-columns: calc((100% - 30px)/3); }
+  }
+  @media(max-width: 850px) {
+    #{{ sid }} { --sbi-gutter: 18px; }
+    #{{ sid }} .sbi-grid { gap: min(var(--sbi-gap),12px); }
+  }
+  @media(max-width: 650px) {
+    #{{ sid }} { --sbi-gutter: 12px; padding-top: {{ section.settings.mobile_padding_top }}px; padding-bottom: {{ section.settings.mobile_padding_bottom }}px; }
+    #{{ sid }} .sbi-wrap { padding-top: 80px; }
+    #{{ sid }} .sbi-wrap.sbi-no-decor { padding-top: 52px; }
+    #{{ sid }} .sbi-crest { top: 28px; height: 54px; }
+    #{{ sid }} .sbi-diya { top: 4px; width: 25px; height: 30px; }
+    #{{ sid }} .sbi-card { padding-left: 8px; padding-right: 8px; }
+    #{{ sid }} .sbi-title { font-size: {{ section.settings.heading_mobile }}px; }
+    #{{ sid }} .sbi-heading { margin-bottom: 13px; }
+    #{{ sid }} .sbi-grid { grid-template-columns: repeat(var(--sbi-mobile-cols),minmax(0,1fr)); gap: {{ section.settings.mobile_gap }}px; }
+    #{{ sid }} .sbi-panel { padding: 12px 8px; }
+    #{{ sid }} .sbi-pic { width: min(100%,var(--sbi-img-mobile)); }
+    #{{ sid }} .sbi-label { font-size: {{ section.settings.label_mobile }}px; }
+    #{{ sid }} .sbi-price { font-size: {{ section.settings.price_mobile }}px; }
+    #{{ sid }} .sbi-lotus { width: 38px; height: 24px; top: -20px; }
+    #{{ sid }} .sbi-rail { grid-auto-columns: 47%; gap: 10px; }
+  }
+  @media(max-width: 360px) {
+    #{{ sid }} { --sbi-gutter: 8px; }
+    #{{ sid }} .sbi-grid { gap: min({{ section.settings.mobile_gap }}px,6px); }
+    #{{ sid }} .sbi-card { padding-inline: 6px; }
+    #{{ sid }} .sbi-panel { padding-inline: 6px; }
+  }
+  @media(prefers-reduced-motion: reduce) { #{{ sid }} *, #{{ sid }} *::before, #{{ sid }} *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+  /* DivineAura product cards typography. The original custom controls remain
+     available when matching is switched off in the theme editor. */
+  {% if section.settings.match_divineaura_typography != false %}
+    #{{ sid }} {
+      --sbi-heading-font: Georgia, serif;
+      --sbi-body-font: system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+      font: 14px/1.45 var(--sbi-body-font);
+      letter-spacing: normal;
+    }
+    #{{ sid }} .sbi-title { font: 400 clamp(28px,4vw,44px)/1.1 var(--sbi-heading-font); letter-spacing: -.035em; }
+    #{{ sid }} .sbi-kicker { font: 400 13px/1.45 var(--sbi-body-font); letter-spacing: normal; text-transform: uppercase; }
+    #{{ sid }} .sbi-label, #{{ sid }} .sbi-product-title { font: 500 21px/1.25 var(--sbi-heading-font); letter-spacing: -.015em; }
+    #{{ sid }} .sbi-price, #{{ sid }} .sbi-product-prices b { font-family: var(--sbi-body-font); font-size: clamp(19px,2vw,24px); font-weight: 750; font-style: normal; line-height: 1.2; letter-spacing: -.045em; }
+    #{{ sid }} .sbi-product-prices s { font: 400 12px/1.45 var(--sbi-body-font); letter-spacing: normal; }
+    #{{ sid }} .sbi-save, #{{ sid }} .sbi-chip { font: 650 11px/1.2 var(--sbi-body-font); letter-spacing: normal; }
+    #{{ sid }} .sbi-badge { font: 750 12px/1.15 var(--sbi-body-font); letter-spacing: normal; }
+    #{{ sid }} .sbi-add { font: 650 12px/1.2 var(--sbi-body-font); letter-spacing: normal; }
+    #{{ sid }} .sbi-variant, #{{ sid }} .sbi-status { font: 400 12px/1.35 var(--sbi-body-font); letter-spacing: normal; }
+    #{{ sid }} .sbi-nav button { font-family: var(--sbi-body-font); }
+    #{{ sid }} .sbi-tile, #{{ sid }} .sbi-product-body { container-type: inline-size; }
+    @media(max-width:850px) {
+      #{{ sid }} .sbi-label, #{{ sid }} .sbi-product-title { font-size: 19px; }
+    }
+    @media(max-width:650px) {
+      #{{ sid }} .sbi-kicker { font-size: 11px; }
+      #{{ sid }} .sbi-label, #{{ sid }} .sbi-product-title { font-size: 16px; }
+      #{{ sid }} .sbi-price, #{{ sid }} .sbi-product-prices b { font-size: 19px; }
+      #{{ sid }} .sbi-product-prices s, #{{ sid }} .sbi-save, #{{ sid }} .sbi-chip, #{{ sid }} .sbi-badge { font-size: 10px; }
+      #{{ sid }} .sbi-add, #{{ sid }} .sbi-variant, #{{ sid }} .sbi-status { font-size: 11px; }
+    }
+    @media(max-width:360px) {
+      #{{ sid }} .sbi-label, #{{ sid }} .sbi-product-title { font-size: 15px; }
+      #{{ sid }} .sbi-badge { font-size: 9px; }
+    }
+    @container(max-width:230px) {
+      #{{ sid }} .sbi-price, #{{ sid }} .sbi-product-prices b { font-size: clamp(13px,9.8cqw,19px); }
+      #{{ sid }} .sbi-product-prices s { font-size: clamp(8px,6cqw,11px); }
+      #{{ sid }} .sbi-save { font-size: clamp(8px,5.9cqw,10px); }
+    }
+    @container(max-width:150px) {
+      #{{ sid }} .sbi-price, #{{ sid }} .sbi-product-prices b { font-size: clamp(12px,9.7cqw,15px); }
+      #{{ sid }} .sbi-product-prices s, #{{ sid }} .sbi-save { font-size: clamp(8px,5.8cqw,9px); }
+    }
+  {% endif %}
+{% endstyle %}
+<section id="{{ sid }}" data-sbi-section aria-label="{{ section.settings.heading | escape }}">
+  <div class="sbi-wrap{% if section.settings.animate %} sbi-animate{% endif %}{% unless section.settings.show_decorations %} sbi-no-decor{% endunless %}">
+    <svg class="sbi-crest" viewBox="0 0 1180 80" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="{{ sid }}-crest" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="{{ section.settings.gradient_top }}"/><stop offset="100%" stop-color="{{ section.settings.gradient_middle }}"/></linearGradient></defs>
+      <path d="M0 80 V78 Q0 60 18 60 H35 C55 60 58 42 90 34 C122 42 125 60 148 60 H430 C515 60 500 9 590 0 C680 9 665 60 750 60 H1032 C1055 60 1058 42 1090 34 C1122 42 1125 60 1145 60 H1162 Q1180 60 1180 78 V80 Z" fill="url(#{{ sid }}-crest)"/>
+      {% if section.settings.show_decorations %}<path class="sbi-dots" d="M17 69 H35 C55 69 60 52 90 44 C120 52 125 69 148 69 H430 C515 69 502 19 590 10 C678 19 665 69 750 69 H1032 C1055 69 1060 52 1090 44 C1120 52 1125 69 1145 69 H1163" fill="none" stroke="{{ section.settings.decoration_color }}" stroke-width="3" stroke-linecap="round" stroke-dasharray=".1 8" vector-effect="non-scaling-stroke"/>{% endif %}
+    </svg>
+    {% if section.settings.show_decorations %}
+      <svg class="sbi-diya" viewBox="0 0 40 44" aria-hidden="true"><defs><radialGradient id="{{ sid }}-glow"><stop stop-color="#ffd580" stop-opacity=".9"/><stop offset="1" stop-color="#ffd580" stop-opacity="0"/></radialGradient></defs><circle cx="20" cy="15" r="19" fill="url(#{{ sid }}-glow)"/><path class="sbi-flame" d="M20 1C8 16 16 25 20 25S32 16 20 1Z" fill="#ffad32"/><path class="sbi-flame" d="M20 10C15 18 17 23 20 23S25 18 20 10Z" fill="#fff2aa"/><path d="M6 24H34Q30 36 20 36T6 24Z" fill="#d99b32"/><path d="M10 26Q20 31 30 26" fill="none" stroke="#fff0b0" stroke-width="2"/></svg>
+    {% endif %}
+    <div class="sbi-card">
+      <header class="sbi-heading">
+        {% if section.settings.kicker != blank %}<p class="sbi-kicker">{{ section.settings.kicker | escape }}</p>{% endif %}
+        {% if section.settings.heading != blank %}<h2 class="sbi-title">{{ section.settings.heading | escape }}</h2>{% endif %}
+      </header>
+      <div class="sbi-panel-wrap">
+        {% if section.settings.show_decorations %}
+          {% for side in (1..2) %}<svg class="sbi-lotus {% if side == 1 %}sbi-lotus--left{% else %}sbi-lotus--right{% endif %}" viewBox="0 0 54 34" aria-hidden="true"><defs><linearGradient id="{{ sid }}-lotus-{{ side }}" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#bd2463"/><stop offset="1" stop-color="#ffd0e4"/></linearGradient></defs><g fill="url(#{{ sid }}-lotus-{{ side }})"><path d="M27 32Q5 34 2 16Q20 17 27 32Z"/><path d="M27 32Q49 34 52 16Q34 17 27 32Z"/><path d="M27 32Q8 25 13 8Q25 16 27 32Z"/><path d="M27 32Q46 25 41 8Q29 16 27 32Z"/><path d="M27 32Q15 17 27 1Q39 17 27 32Z"/></g></svg>{% endfor %}
+        {% endif %}
+        <div class="sbi-panel"><div class="sbi-grid">
+          {% for block in section.blocks %}
+            {% liquid
+              assign coll = block.settings.collection
+              assign tile_img = block.settings.image | default: coll.image | default: coll.products.first.featured_image
+              assign tile_title = block.settings.title | default: coll.title | default: 'Collection'
+              assign tile_url = block.settings.link | default: coll.url
+              assign tile_price = block.settings.price_text
+              if block.settings.auto_price and coll != blank and coll.products_count > 0
+                assign min_price = nil
+                for product in coll.products limit: 50
+                  if min_price == nil or product.price_min < min_price
+                    assign min_price = product.price_min
+                  endif
+                endfor
+                if min_price != nil
+                  assign formatted = min_price | money_without_trailing_zeros
+                  assign tile_price = section.settings.from_label | append: ' ' | append: formatted
+                endif
+              endif
+            %}
+            {% if tile_url != blank %}<a class="sbi-tile" href="{{ tile_url }}" {{ block.shopify_attributes }}>{% else %}<div class="sbi-tile" {{ block.shopify_attributes }}>{% endif %}
+              <span class="sbi-pic">{% if tile_img != blank %}{{ tile_img | image_url: width: 600 | image_tag: loading: 'lazy', widths: '120, 180, 240, 360, 480, 600', sizes: '(max-width: 650px) 50vw, 300px', alt: tile_title }}{% else %}{{ 'collection-1' | placeholder_svg_tag }}{% endif %}</span>
+              <span class="sbi-label">{{ tile_title | escape }}</span>
+              {% if tile_price != blank %}<span class="sbi-price">{{ tile_price | escape }}</span>{% endif %}
+            {% if tile_url != blank %}</a>{% else %}</div>{% endif %}
+          {% endfor %}
+        </div></div>
+      </div>
+      {% if section.settings.show_chip and section.settings.chip_text != blank %}
+        <div class="sbi-foot">{% if section.settings.chip_link != blank %}<a class="sbi-chip" href="{{ section.settings.chip_link }}">{% else %}<span class="sbi-chip">{% endif %}<span aria-hidden="true">★</span>{{ section.settings.chip_text | escape }}{% if section.settings.chip_link != blank %}</a>{% else %}</span>{% endif %}</div>
+      {% elsif section.settings.show_decorations %}<div class="sbi-foot" aria-hidden="true"></div>{% endif %}
+    </div>
+    {% if section.settings.show_products and section.settings.products != blank %}
+      <div class="sbi-products">
+        <div class="sbi-nav"><button type="button" data-sbi-prev aria-label="Previous products">‹</button><button type="button" data-sbi-next aria-label="Next products">›</button></div>
+        <div class="sbi-rail" data-sbi-rail>
+          {% for product in section.settings.products %}
+            {% assign variant = product.selected_or_first_available_variant %}
+            <article class="sbi-product">
+              <a class="sbi-product-image" href="{{ product.url }}">{% if product.featured_image %}{{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '240, 360, 480, 600', alt: product.title }}{% else %}{{ 'product-1' | placeholder_svg_tag }}{% endif %}<span class="sbi-badge" data-sbi-badge {% unless variant.compare_at_price > variant.price %}hidden{% endunless %}>{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | minus: variant.price | times: 100.0 | divided_by: variant.compare_at_price | round }}% OFF{% endif %}</span></a>
+              <div class="sbi-product-body"><div class="sbi-product-prices"><b data-sbi-price>{{ variant.price | money }}</b><s data-sbi-compare {% unless variant.compare_at_price > variant.price %}hidden{% endunless %}>{{ variant.compare_at_price | money }}</s></div><span class="sbi-save" data-sbi-save {% unless variant.compare_at_price > variant.price %}hidden{% endunless %}>{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | minus: variant.price | money }} OFF{% endif %}</span><a class="sbi-product-title" href="{{ product.url }}">{{ product.title | escape }}</a></div>
+              <form class="sbi-form" action="{{ routes.cart_add_url }}" method="post" data-sbi-form>
+                {% if product.has_only_default_variant %}<input type="hidden" name="id" value="{{ variant.id }}">{% else %}<select class="sbi-variant" name="id" aria-label="Choose option for {{ product.title | escape }}" data-sbi-variant>{% for v in product.variants %}<option value="{{ v.id }}" {% if v.id == variant.id %}selected{% endif %} {% unless v.available %}disabled{% endunless %} data-price="{{ v.price | money | escape }}" data-compare="{% if v.compare_at_price > v.price %}{{ v.compare_at_price | money | escape }}{% endif %}" data-save="{% if v.compare_at_price > v.price %}{{ v.compare_at_price | minus: v.price | money | escape }} OFF{% endif %}" data-badge="{% if v.compare_at_price > v.price %}{{ v.compare_at_price | minus: v.price | times: 100.0 | divided_by: v.compare_at_price | round }}% OFF{% endif %}">{{ v.title | escape }}{% unless v.available %} — Sold out{% endunless %}</option>{% endfor %}</select>{% endif %}
+                <input type="hidden" name="quantity" value="1"><button class="sbi-add" type="submit" {% unless variant.available %}disabled{% endunless %}>{% if variant.available %}{{ section.settings.add_label | escape }}{% else %}Sold out{% endif %}</button><p class="sbi-status" aria-live="polite" hidden></p>
+              </form>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+<script>
+(function(){
+  function init(root){ if (!root || root.dataset.sbiReady) return; root.dataset.sbiReady = 'true';
+  const rail = root.querySelector('[data-sbi-rail]');
+  if(rail){
+    const move = dir => rail.scrollBy({left: dir * rail.clientWidth * .75, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    root.querySelector('[data-sbi-prev]').addEventListener('click',()=>move(-1)); root.querySelector('[data-sbi-next]').addEventListener('click',()=>move(1));
+  }
+  root.addEventListener('change',e=>{
+    const select=e.target.closest('[data-sbi-variant]'); if(!select)return;
+    const opt=select.options[select.selectedIndex], card=select.closest('.sbi-product');
+    ['price','compare','save','badge'].forEach(key=>{const el=card.querySelector('[data-sbi-'+key+']'); el.textContent=opt.dataset[key]||''; el.hidden=!opt.dataset[key];});
+    card.querySelector('.sbi-add').disabled=opt.disabled;
+  });
+  root.addEventListener('submit',async e=>{
+    const form=e.target.closest('[data-sbi-form]'); if(!form)return; e.preventDefault();
+    const button=form.querySelector('button'), status=form.querySelector('.sbi-status'), original=button.textContent; button.disabled=true; button.textContent='Adding…'; status.hidden=true;
+    try {
+      const base=window.Shopify?.routes?.root || '/';
+      const res=await fetch(base+'cart/add.js',{method:'POST',headers:{Accept:'application/json'},body:new FormData(form)}); const result=await res.json(); if(!res.ok)throw new Error(result.description||result.message||'Could not add item.');
+      status.textContent='Added to cart. '; const link=document.createElement('a'); link.href=window.Shopify?.routes?.root ? window.Shopify.routes.root+'cart' : '/cart'; link.textContent='View cart'; status.append(link); status.hidden=false;
+      document.dispatchEvent(new CustomEvent('cart:refresh',{bubbles:true})); document.dispatchEvent(new CustomEvent('cart:updated',{bubbles:true,detail:{item:result}}));
+    }catch(err){status.textContent=err.message||'Could not add item. Please try again.'; status.hidden=false;}
+    finally{button.disabled=false;button.textContent=original;}
+  });
+  }
+  init(document.getElementById({{ sid | json }}));
+  if (!window.sbiEditorBound) { window.sbiEditorBound=true; document.addEventListener('shopify:section:load', e=>{ e.target.querySelectorAll('[data-sbi-section]').forEach(init); }); }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Shop by intention",
+  "tag": "div",
+  "class": "shop-by-intention-section",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Small heading",
+      "default": "SHOP BY"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Intention"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_chip",
+      "label": "Show bottom badge",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "chip_text",
+      "label": "Badge text",
+      "default": "Free delivery across India"
+    },
+    {
+      "type": "url",
+      "id": "chip_link",
+      "label": "Badge link"
+    },
+    {
+      "type": "text",
+      "id": "from_label",
+      "label": "Starting price prefix",
+      "default": "From"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_custom_width",
+      "label": "Use custom section width",
+      "default": false,
+      "info": "Off: matches DivineAura product cards, up to 1392 px. On: use the custom maximum width below."
+    },
+    {
+      "type": "range",
+      "id": "grid_width",
+      "label": "Custom section maximum width",
+      "min": 600,
+      "max": 1380,
+      "step": 30,
+      "unit": "px",
+      "default": 1050
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Section top padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 24,
+      "info": "Space above the entire decoration, including the diya."
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Section bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 24,
+      "info": "Space below the entire design, including the scalloped border."
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Mobile section top padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Mobile section bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "inner_padding_top",
+      "label": "Inner top padding",
+      "min": 8,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "inner_padding_bottom",
+      "label": "Inner bottom padding",
+      "min": 8,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Desktop columns",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Mobile columns",
+      "options": [
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "range",
+      "id": "tile_gap",
+      "label": "Desktop card gap",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "mobile_gap",
+      "label": "Mobile card gap",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "panel_radius",
+      "label": "Panel corner radius",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "range",
+      "id": "image_size",
+      "label": "Desktop image size",
+      "min": 80,
+      "max": 300,
+      "step": 5,
+      "unit": "px",
+      "default": 150
+    },
+    {
+      "type": "range",
+      "id": "image_size_mobile",
+      "label": "Mobile image size",
+      "min": 45,
+      "max": 180,
+      "step": 5,
+      "unit": "px",
+      "default": 90
+    },
+    {
+      "type": "range",
+      "id": "image_border_width",
+      "label": "Image border width",
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "unit": "px",
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "image_bottom_radius",
+      "label": "Image bottom corners",
+      "min": 0,
+      "max": 35,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Image fit",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Fill"
+        },
+        {
+          "value": "contain",
+          "label": "Contain"
+        }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "outer_bg",
+      "label": "Section background",
+      "default": "#fbf8ed"
+    },
+    {
+      "type": "color",
+      "id": "gradient_top",
+      "label": "Gradient crest",
+      "default": "#ffd18a"
+    },
+    {
+      "type": "color",
+      "id": "gradient_middle",
+      "label": "Gradient middle",
+      "default": "#f8ad55"
+    },
+    {
+      "type": "color",
+      "id": "gradient_bottom",
+      "label": "Gradient bottom",
+      "default": "#e85d0c"
+    },
+    {
+      "type": "color",
+      "id": "panel_bg",
+      "label": "Inner panel",
+      "default": "#fcf8ed"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading and badge text",
+      "default": "#64151c"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Category text",
+      "default": "#211714"
+    },
+    {
+      "type": "color",
+      "id": "price_color",
+      "label": "Price color",
+      "default": "#8b2637"
+    },
+    {
+      "type": "color",
+      "id": "image_border",
+      "label": "Image border",
+      "default": "#e7ce8a"
+    },
+    {
+      "type": "color",
+      "id": "decoration_color",
+      "label": "Dotted lights",
+      "default": "#fff1c9"
+    },
+    {
+      "type": "color",
+      "id": "chip_bg",
+      "label": "Bottom badge background",
+      "default": "#f7a575"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "checkbox",
+      "id": "match_divineaura_typography",
+      "label": "Match DivineAura product cards",
+      "default": true,
+      "info": "On: use matching Georgia and system fonts, sizes and weights. Off: use the custom typography controls below."
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "Heading font",
+      "default": "assistant_n7"
+    },
+    {
+      "type": "font_picker",
+      "id": "body_font",
+      "label": "Body font",
+      "default": "assistant_n4"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Desktop heading size",
+      "min": 20,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "heading_mobile",
+      "label": "Mobile heading size",
+      "min": 16,
+      "max": 52,
+      "step": 1,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Heading weight",
+      "options": [
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semibold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        },
+        {
+          "value": "800",
+          "label": "Extra bold"
+        }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "range",
+      "id": "heading_spacing",
+      "label": "Heading letter spacing",
+      "min": -2,
+      "max": 6,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "kicker_size",
+      "label": "Small heading size",
+      "min": 8,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "kicker_spacing",
+      "label": "Small heading letter spacing",
+      "min": 0,
+      "max": 8,
+      "step": 1,
+      "unit": "px",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "label_size",
+      "label": "Desktop label size",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "label_mobile",
+      "label": "Mobile label size",
+      "min": 9,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 13
+    },
+    {
+      "type": "select",
+      "id": "label_weight",
+      "label": "Label weight",
+      "options": [
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semibold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "range",
+      "id": "price_size",
+      "label": "Desktop price size",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "price_mobile",
+      "label": "Mobile price size",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 11
+    },
+    {
+      "type": "range",
+      "id": "chip_size",
+      "label": "Badge text size",
+      "min": 9,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 13
+    },
+    {
+      "type": "header",
+      "content": "Decorations"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_decorations",
+      "label": "Show diya, lotus and top lights",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "animate",
+      "label": "Animate flame and lights",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Optional product slider"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_products",
+      "label": "Show product slider below",
+      "default": false
+    },
+    {
+      "type": "product_list",
+      "id": "products",
+      "label": "Choose products",
+      "limit": 12
+    },
+    {
+      "type": "text",
+      "id": "add_label",
+      "label": "Add to cart button",
+      "default": "ADD"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category card",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Custom image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Custom category title"
+        },
+        {
+          "type": "text",
+          "id": "price_text",
+          "label": "Starting price text",
+          "default": "From ₹ 499"
+        },
+        {
+          "type": "checkbox",
+          "id": "auto_price",
+          "label": "Calculate price from first 50 collection products",
+          "default": false
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Custom link (overrides collection)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop by intention",
+      "blocks": [
+        {
+          "type": "category",
+          "settings": {
+            "title": "Wealth",
+            "price_text": "From ₹ 481"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Health",
+            "price_text": "From ₹ 499"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Protection",
+            "price_text": "From ₹ 499"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Peace",
+            "price_text": "From ₹ 249"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

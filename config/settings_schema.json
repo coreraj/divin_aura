@@ -1403,24 +1403,8 @@
     "name": "t:settings_schema.cart.name",
     "settings": [
       {
-        "type": "select",
-        "id": "cart_type",
-        "options": [
-          {
-            "value": "drawer",
-            "label": "t:settings_schema.cart.settings.cart_type.drawer.label"
-          },
-          {
-            "value": "page",
-            "label": "t:settings_schema.cart.settings.cart_type.page.label"
-          },
-          {
-            "value": "notification",
-            "label": "t:settings_schema.cart.settings.cart_type.notification.label"
-          }
-        ],
-        "default": "notification",
-        "label": "t:settings_schema.cart.settings.cart_type.label"
+        "type": "paragraph",
+        "content": "Cart drawer is always enabled. Add to cart opens the drawer; checkout remains available."
       },
       {
         "type": "checkbox",
@@ -1449,6 +1433,78 @@
         "id": "cart_color_scheme",
         "label": "t:sections.all.colors.label",
         "default": "scheme-1"
+      },
+      {
+        "type": "header",
+        "content": "DivineAura drawer"
+      },
+      {
+        "type": "color",
+        "id": "da_drawer_accent",
+        "label": "Checkout button color",
+        "default": "#721620"
+      },
+      {
+        "type": "color",
+        "id": "da_drawer_button_text",
+        "label": "Checkout text color",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "da_drawer_bg",
+        "label": "Drawer background",
+        "default": "#F4F1ED"
+      },
+      {
+        "type": "text",
+        "id": "da_drawer_banner",
+        "label": "Announcement (optional)",
+        "info": "Only advertise offers you have actually configured in Shopify."
+      },
+      {
+        "type": "checkbox",
+        "id": "da_drawer_coupon",
+        "label": "Show discount code field",
+        "default": true
+      },
+      {
+        "type": "collection",
+        "id": "da_drawer_upsells",
+        "label": "You might also like — collection"
+      },
+      {
+        "type": "text",
+        "id": "da_drawer_offer_text",
+        "label": "Offer progress text (optional)",
+        "info": "Configure the real discount separately in Shopify Admin."
+      },
+      {
+        "type": "range",
+        "id": "da_drawer_offer_target",
+        "label": "Offer target item count",
+        "min": 2,
+        "max": 10,
+        "step": 1,
+        "default": 3
+      },
+      {
+        "type": "product",
+        "id": "da_drawer_extra",
+        "label": "Optional paid add-on product",
+        "info": "For example, a personalized mantra. Uses the actual product price."
+      },
+      {
+        "type": "checkbox",
+        "id": "da_drawer_show_upsells",
+        "label": "Show product recommendations",
+        "default": true
+      },
+      {
+        "type": "textarea",
+        "id": "da_drawer_offers",
+        "label": "View all offers (optional)",
+        "info": "Enter only active Shopify offers or coupon codes."
       }
     ]
   }

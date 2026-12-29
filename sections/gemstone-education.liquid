@@ -7,6 +7,10 @@
     --ke-vault: {{ section.settings.text_color }};
     --ke-line: rgba(182, 149, 90, 0.24);
     --ke-radius: {{ section.settings.radius }}px;
+    --ke-gutter: 24px;
+    --ke-content-width: {% if section.settings.use_custom_width %}{{ section.settings.max_width }}px{% else %}1392px{% endif %};
+    --ke-highlight: {{ section.settings.heading_highlight_color | default: '#fbe3e3' }};
+    --ke-highlight-height: {{ section.settings.heading_highlight_height | default: 30 }}%;
   }
 
   #GemstoneEducation-{{ section.id }} *,
@@ -48,21 +52,18 @@
   }
 
   #GemstoneEducation-{{ section.id }} .kfg-edu__heading {
-    margin: 0;
+    margin: 0 0 9px;
     color: inherit;
-    font-size: clamp(30px, 3.6vw, 44px);
-    font-weight: 500;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    font: 400 clamp(28px,4vw,44px)/1.1 Georgia,serif;
+    letter-spacing: -.035em;
   }
 
   #GemstoneEducation-{{ section.id }} .kfg-edu__description {
     max-width: 620px;
-    margin-top: 14px;
+    margin-top: 0;
     color: inherit;
     opacity: 0.76;
-    font-size: 15px;
-    line-height: 1.65;
+    font: 400 13px/1.45 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
   }
 
   #GemstoneEducation-{{ section.id }} .kfg-edu__header--center .kfg-edu__description {
@@ -643,8 +644,7 @@
     font-family: var(--font-body-family, Arial, sans-serif);
     line-height: 1.5;
   }
-  #GemstoneEducation-{{ section.id }} .ke-container { width: 85%; max-width: {{ section.settings.max_width }}px; margin: 0 auto; }
-  #GemstoneEducation-{{ section.id }} .kfg-edu__heading,
+
   #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__title { font-family: var(--font-heading-family, Georgia, serif); }
   #GemstoneEducation-{{ section.id }} .kfg-edu__tab { font-family: inherit; width: auto; }
   #GemstoneEducation-{{ section.id }} .kfg-edu__tab:focus-visible,
@@ -715,8 +715,9 @@
   #GemstoneEducation-{{ section.id }} .kfg-edu-cta-link { max-width: 100%; }
   #GemstoneEducation-{{ section.id }} .kfg-edu-cta-link__arrow { flex-shrink: 0; }
   #GemstoneEducation-{{ section.id }} .ke-container {
-    width: calc(100% - clamp(48px, calc(46vw - 580px), 15vw));
-    max-width: {{ section.settings.max_width }}px;
+    width: calc(100% - var(--ke-gutter) - var(--ke-gutter));
+    max-width: var(--ke-content-width);
+    margin: 0 auto;
     min-width: 0;
   }
   @media (min-width: 750px) {
@@ -741,19 +742,41 @@
     #GemstoneEducation-{{ section.id }} .kfg-edu-facts { gap: 12px 14px; margin: 18px 0; padding: 15px 0; }
   }
   @media (max-width: 749px) {
-    #GemstoneEducation-{{ section.id }} .ke-container { width: calc(100% - 32px); }
     #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__body { padding: 22px 18px; }
     #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__title { font-size: clamp(22px, 5.5vw, 28px); }
     #GemstoneEducation-{{ section.id }} .kfg-edu__nav { max-width: 100%; }
   }
   @media (max-width: 359px) {
-    #GemstoneEducation-{{ section.id }} .ke-container { width: calc(100% - 24px); }
     #GemstoneEducation-{{ section.id }} .kfg-edu-monograph__body { padding: 20px 14px; }
     #GemstoneEducation-{{ section.id }} .kfg-edu-facts { gap: 12px 10px; }
   }
 
+  /* Shared Divine Aura content width and heading highlight. */
+  #GemstoneEducation-{{ section.id }} .kfg-edu__heading { overflow-wrap: anywhere; }
+  #GemstoneEducation-{{ section.id }} .kfg-edu__heading-highlight {
+    padding-inline: .16em;
+    margin-inline: -.16em;
+    background-image: linear-gradient(var(--ke-highlight), var(--ke-highlight));
+    background-repeat: no-repeat;
+    background-size: 100% var(--ke-highlight-height);
+    background-position: left bottom;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  @media (max-width: 850px) { #GemstoneEducation-{{ section.id }} { --ke-gutter: 18px; } }
+  @media (max-width: 767px) { #GemstoneEducation-{{ section.id }} { --ke-gutter: 12px; } }
+  @media (max-width: 360px) { #GemstoneEducation-{{ section.id }} { --ke-gutter: 8px; } }
+
   @media (prefers-reduced-motion: reduce) {
     #GemstoneEducation-{{ section.id }} *, #GemstoneEducation-{{ section.id }} *::before, #GemstoneEducation-{{ section.id }} *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+
+  /* Section header typography — DivineAura product cards reference.
+     Existing colours, alignment, width and section spacing are preserved. */
+  #GemstoneEducation-{{ section.id }} .kfg-edu__eyebrow {font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
+  #GemstoneEducation-{{ section.id }} .kfg-edu__description p {font:inherit;letter-spacing:inherit;margin:0;}
+  @media(max-width:650px) {
+    #GemstoneEducation-{{ section.id }} .kfg-edu__description {font-size:11px;}
   }
 {% endstyle %}
 <section id="GemstoneEducation-{{ section.id }}" data-gemstone-education>
@@ -763,7 +786,7 @@
         <p class="kfg-edu__eyebrow">{{ section.settings.eyebrow | escape }}</p>
       {% endif %}
       {% if section.settings.heading != blank %}
-        <h2 class="kfg-edu__heading">{{ section.settings.heading | escape }}</h2>
+        <h2 class="kfg-edu__heading">{% if section.settings.show_heading_highlight %}<span class="kfg-edu__heading-highlight">{{ section.settings.heading | escape }}</span>{% else %}{{ section.settings.heading | escape }}{% endif %}</h2>
       {% endif %}
       {% if section.settings.description != blank %}
         <div class="kfg-edu__description rte">{{ section.settings.description }}</div>
@@ -1069,6 +1092,9 @@
       "label": "Heading",
       "default": "Know your stones"
     },
+    { "type": "checkbox", "id": "show_heading_highlight", "label": "Show heading highlight underline", "default": true },
+    { "type": "color", "id": "heading_highlight_color", "label": "Heading highlight color", "default": "#fbe3e3" },
+    { "type": "range", "id": "heading_highlight_height", "label": "Heading highlight thickness", "min": 10, "max": 50, "step": 5, "unit": "%", "default": 30 },
     {
       "type": "richtext",
       "id": "description",
@@ -1129,6 +1155,7 @@
       "label": "Gold accent",
       "default": "#B6955A"
     },
+    { "type": "checkbox", "id": "use_custom_width", "label": "Use custom section width", "default": false, "info": "Off: responsive width up to 1392 px. On: use the maximum width below." },
     {
       "type": "range",
       "id": "max_width",

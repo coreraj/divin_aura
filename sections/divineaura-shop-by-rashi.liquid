@@ -10,16 +10,58 @@
     --dr-circle: {{ section.settings.circle_bg }};
     --dr-card: {{ section.settings.card_width }}px;
     --dr-size: {{ section.settings.icon_size }}px;
-    display: block; background: var(--dr-bg); color: var(--dr-text);
+    --dr-gutter: 24px;
+    --dr-heading-gap: {{ section.settings.heading_gap_desktop | default: 32 }}px;
+    --dr-dots-gap: {{ section.settings.dots_gap_desktop | default: 24 }}px;
+    --dr-label-gap: {{ section.settings.label_gap_desktop | default: 12 }}px;
+    --dr-content-width: {% if section.settings.use_custom_width %}{{ section.settings.grid_width }}px{% else %}1392px{% endif %};
+    --dr-highlight: {{ section.settings.heading_highlight_color | default: '#fbe3e3' }};
+    --dr-highlight-height: {{ section.settings.heading_highlight_height | default: 30 }}%;
+    display: block; width:100%; background: var(--dr-bg); color: var(--dr-text);
     padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
-    font-family: var(--font-body-family, var(--text-font-family, Arial, sans-serif));
+    font: 14px/1.45 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
     min-width: 0;
   }
   #DaRashi-{{ section.id }} *, #DaRashi-{{ section.id }} *::before, #DaRashi-{{ section.id }} *::after { box-sizing:border-box; }
-  #DaRashi-{{ section.id }} .dr-wrap { width:100%; max-width:{{ section.settings.max_width }}px; margin:0 auto; padding:0 8px; min-width:0; }
-  #DaRashi-{{ section.id }} .dr-heading { margin:0 0 {{ section.settings.heading_gap }}px; padding:0 8px; text-align:center; font-family:inherit; font-size:{{ section.settings.heading_size }}px; font-weight:700; line-height:1.2; color:var(--dr-text); letter-spacing:0; }
-  #DaRashi-{{ section.id }} .dr-heading em { color:var(--dr-accent); font-style:italic; font-weight:750; }
-  #DaRashi-{{ section.id }} .dr-row { display:flex; flex-wrap:nowrap; gap:0; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity; cursor:grab; padding:0 0 4px; margin:0; list-style:none; direction:ltr; }
+  #DaRashi-{{ section.id }} .dr-wrap { width:calc(100% - var(--dr-gutter) - var(--dr-gutter)); max-width:var(--dr-content-width); margin:0 auto; padding:0; min-width:0; }
+
+  /* Heading and optional subheading alignment */
+  #DaRashi-{{ section.id }} .dr-head {
+    text-align:{{ section.settings.heading_alignment | default: 'left' }};
+    margin:0 0 var(--dr-heading-gap);
+    min-width:0;
+  }
+  #DaRashi-{{ section.id }} .dr-subheading {
+    font:400 13px/1.45 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    color:{{ section.settings.subheading_color | default: '#795c48' }};
+    margin:0;
+    text-align:inherit;
+    overflow-wrap:anywhere;
+  }
+  #DaRashi-{{ section.id }} .dr-heading + .dr-subheading { margin-top:9px; }
+
+  /* Heading typography – identical to DivineAura product cards */
+  #DaRashi-{{ section.id }} .dr-heading {
+    font:400 clamp(28px,4vw,44px)/1.1 Georgia,serif;
+    letter-spacing:-.035em;
+    margin:0;
+    padding:0;
+    text-align:inherit;
+    color:inherit;
+    overflow-wrap:anywhere;
+  }
+  #DaRashi-{{ section.id }} .dr-heading-highlight {
+    padding-inline:.16em;
+    margin-inline:-.16em;
+    background-image:linear-gradient(var(--dr-highlight),var(--dr-highlight));
+    background-repeat:no-repeat;
+    background-size:100% var(--dr-highlight-height);
+    background-position:left bottom;
+    -webkit-box-decoration-break:clone;
+    box-decoration-break:clone;
+  }
+
+  #DaRashi-{{ section.id }} .dr-row { display:flex; flex-wrap:nowrap; gap:0; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity; cursor:grab; padding:3px 0 4px; margin:0; list-style:none; direction:ltr; }
   #DaRashi-{{ section.id }} .dr-row::-webkit-scrollbar { display:none; }
   #DaRashi-{{ section.id }} .dr-row.is-dragging { cursor:grabbing; scroll-snap-type:none; scroll-behavior:auto; }
   #DaRashi-{{ section.id }} .dr-card { flex:0 0 var(--dr-card); width:var(--dr-card); min-width:0; text-align:center; padding:0 8px; border-right:1px solid var(--dr-line); scroll-snap-align:start; user-select:none; -webkit-user-select:none; margin:0; }
@@ -29,8 +71,18 @@
   #DaRashi-{{ section.id }} .dr-circle { position:relative; display:grid; place-items:center; width:min(var(--dr-size),100%); aspect-ratio:1; margin:0 auto; border-radius:50%; overflow:hidden; background:var(--dr-circle); transition:transform .18s ease; }
   #DaRashi-{{ section.id }} .dr-circle img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; border-radius:50%; pointer-events:none; }
   #DaRashi-{{ section.id }} .dr-symbol { font-family:Georgia,serif; font-size:calc(var(--dr-size) * .55); color:var(--dr-accent); line-height:1; }
-  #DaRashi-{{ section.id }} .dr-name { display:block; color:var(--dr-label); font-size:{{ section.settings.label_size }}px; font-weight:500; line-height:1.4; margin-top:11px; overflow-wrap:anywhere; }
-  #DaRashi-{{ section.id }} .dr-dots { display:flex; justify-content:center; align-items:center; gap:8px; margin-top:{{ section.settings.dots_gap }}px; }
+
+  /* Rashi labels – matching DivineAura product card names */
+  #DaRashi-{{ section.id }} .dr-name {
+    display:block;
+    color:var(--dr-label);
+    font:500 21px/1.25 Georgia,serif;
+    letter-spacing:-.015em;
+    margin-top:var(--dr-label-gap);
+    overflow-wrap:anywhere;
+  }
+
+  #DaRashi-{{ section.id }} .dr-dots { display:flex; justify-content:center; align-items:center; gap:8px; margin-top:var(--dr-dots-gap); }
   #DaRashi-{{ section.id }} .dr-dots[hidden] { display:none; }
   #DaRashi-{{ section.id }} .dr-dot { appearance:none; position:relative; width:26px; height:6px; min-width:0; min-height:0; padding:0; margin:0; border:0; border-radius:999px; background:var(--dr-dot); box-shadow:none; cursor:pointer; transition:width .2s,background .2s; }
   #DaRashi-{{ section.id }} .dr-dot::before { content:''; position:absolute; inset:-9px -3px; }
@@ -38,134 +90,295 @@
   #DaRashi-{{ section.id }} :is(a,button):focus-visible { outline:2px solid var(--dr-accent); outline-offset:2px; }
   #DaRashi-{{ section.id }} .dr-link:focus-visible { outline-offset:-2px; }
   @media (hover:hover) { #DaRashi-{{ section.id }} a.dr-link:hover .dr-circle { transform:translateY(-2px); } #DaRashi-{{ section.id }} a.dr-link:hover .dr-name { color:var(--dr-accent); } }
+
+  @media(max-width:850px) {
+    #DaRashi-{{ section.id }} { --dr-gutter:18px; }
+    #DaRashi-{{ section.id }} .dr-name { font-size:19px; }
+  }
   @media(max-width:767px) {
     #DaRashi-{{ section.id }} { --dr-size:{{ section.settings.mobile_icon_size }}px; padding:{{ section.settings.mobile_padding_top }}px 0 {{ section.settings.mobile_padding_bottom }}px; }
-    #DaRashi-{{ section.id }} .dr-wrap { padding:0 10px; }
-    #DaRashi-{{ section.id }} .dr-heading { font-size:{{ section.settings.mobile_heading_size }}px; margin-bottom:14px; }
+    #DaRashi-{{ section.id }} {
+      --dr-heading-gap: {{ section.settings.heading_gap_mobile | default: 24 }}px;
+      --dr-dots-gap: {{ section.settings.dots_gap_mobile | default: 20 }}px;
+      --dr-label-gap: {{ section.settings.label_gap_mobile | default: 10 }}px;
+    }
+    #DaRashi-{{ section.id }} .dr-head { text-align:{% if section.settings.heading_alignment_mobile == 'inherit' or section.settings.heading_alignment_mobile == blank %}{{ section.settings.heading_alignment | default: 'left' }}{% else %}{{ section.settings.heading_alignment_mobile }}{% endif %}; }
     #DaRashi-{{ section.id }} .dr-card { flex-basis:calc(100% / {{ section.settings.mobile_columns }}); width:calc(100% / {{ section.settings.mobile_columns }}); padding:0 5px; }
-    #DaRashi-{{ section.id }} .dr-name { font-size:{{ section.settings.mobile_label_size }}px; margin-top:8px; }
+  }
+  @media(max-width:650px) {
+    #DaRashi-{{ section.id }} { --dr-gutter:12px; }
+    #DaRashi-{{ section.id }} .dr-name { font-size:16px; }
+    #DaRashi-{{ section.id }} .dr-subheading { font-size:11px; }
+  }
+  @media(max-width:360px) {
+    #DaRashi-{{ section.id }} { --dr-gutter:8px; }
+    #DaRashi-{{ section.id }} .dr-name { font-size:15px; }
   }
   @media(prefers-reduced-motion:reduce) { #DaRashi-{{ section.id }} * { transition:none!important; scroll-behavior:auto!important; } }
 {% endstyle %}
+
 {% if section.blocks.size > 0 %}
-<divineaura-rashi id="DaRashi-{{ section.id }}" data-dots="{{ section.settings.show_dots }}" data-auto="{{ section.settings.autoplay }}" data-delay="{{ section.settings.autoplay_speed | times: 1000 }}">
-  <div class="dr-wrap">
-    {% if section.settings.heading != blank or section.settings.accent_heading != blank %}
-      <h2 class="dr-heading" id="DaRashiHeading-{{ section.id }}">{{ section.settings.heading | escape }}{% if section.settings.accent_heading != blank %} <em>{{ section.settings.accent_heading | escape }}</em>{% endif %}</h2>
-    {% endif %}
-    <ul class="dr-row" aria-label="{{ section.settings.heading | append: ' ' | append: section.settings.accent_heading | strip | default: 'Shop by Rashi' | escape }}" role="list">
-      {% for block in section.blocks %}
-        {% liquid
-          assign card_title = block.settings.title | default: 'Rashi'
-          assign card_url = block.settings.link | default: block.settings.collection.url
-          assign image_alt = block.settings.image.alt | default: card_title
-        %}
-        <li class="dr-card" data-block-id="{{ block.id }}" {{ block.shopify_attributes }}>
-          {% if card_url != blank %}<a class="dr-link" href="{{ card_url }}" draggable="false">{% else %}<div class="dr-link">{% endif %}
+  <divineaura-rashi
+    id="DaRashi-{{ section.id }}"
+    data-dots="{{ section.settings.show_dots }}"
+    data-auto="{{ section.settings.autoplay }}"
+    data-delay="{{ section.settings.autoplay_speed | times: 1000 }}"
+  >
+    <div class="dr-wrap">
+      {% if section.settings.heading != blank or section.settings.accent_heading != blank or section.settings.subheading != blank %}
+        <header class="dr-head">
+          {% if section.settings.heading != blank or section.settings.accent_heading != blank %}
+            <h2 class="dr-heading" id="DaRashiHeading-{{ section.id }}">
+              {%- assign rashi_heading = section.settings.heading | append: ' ' | append: section.settings.accent_heading | strip -%}
+              {%- if section.settings.show_heading_highlight -%}
+                <span class="dr-heading-highlight">{{ rashi_heading | escape }}</span>
+              {%- else -%}
+                {{- rashi_heading | escape -}}
+              {%- endif -%}
+            </h2>
+          {% endif %}
+          {% if section.settings.subheading != blank %}
+            <p class="dr-subheading">{{ section.settings.subheading | escape }}</p>
+          {% endif %}
+        </header>
+      {% endif %}
+      <ul
+        class="dr-row"
+        aria-label="{{ section.settings.heading | append: ' ' | append: section.settings.accent_heading | strip | default: 'Shop by Rashi' | escape }}"
+        role="list"
+      >
+        {% for block in section.blocks %}
+          {% liquid
+            assign card_title = block.settings.title | default: 'Rashi'
+            assign card_url = block.settings.link | default: block.settings.collection.url
+            assign image_alt = block.settings.image.alt | default: card_title
+          %}
+          <li class="dr-card" data-block-id="{{ block.id }}" {{ block.shopify_attributes }}>
+            {% if card_url != blank -%}
+              <a class="dr-link" href="{{ card_url }}" draggable="false">
+            {%- else %}
+              <div class="dr-link">
+            {% endif %}
             <span class="dr-circle">
               <span class="dr-symbol" aria-hidden="true">{{ block.settings.symbol | default: '✧' | escape }}</span>
               {% if block.settings.image != blank %}
-                {{ block.settings.image | image_url: width: 360 | image_tag: widths: '78, 120, 156, 234, 360', sizes: '120px', loading: 'lazy', alt: image_alt, draggable: 'false' }}
+                {{
+                  block.settings.image
+                  | image_url: width: 360
+                  | image_tag:
+                    widths: '78, 120, 156, 234, 360',
+                    sizes: '120px',
+                    loading: 'lazy',
+                    alt: image_alt,
+                    draggable: 'false'
+                }}
               {% elsif block.settings.reference_image != blank %}
-                <img src="{{ block.settings.reference_image | escape }}" width="234" height="234" loading="lazy" decoding="async" draggable="false" alt="{{ card_title | escape }}">
+                <img
+                  src="{{ block.settings.reference_image | escape }}"
+                  width="234"
+                  height="234"
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                  alt="{{ card_title | escape }}"
+                >
               {% endif %}
             </span>
             <span class="dr-name">{{ card_title | escape }}</span>
-          {% if card_url != blank %}</a>{% else %}</div>{% endif %}
-        </li>
-      {% endfor %}
-    </ul>
-    <div class="dr-dots" role="group" aria-label="Rashi carousel pagination" hidden>
-      {% for i in (1..3) %}<button type="button" class="dr-dot" data-index="{{ forloop.index0 }}" aria-label="Go to slide {{ i }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}"></button>{% endfor %}
+            {% if card_url != blank %}</a>{% else %}</div>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+      <div class="dr-dots" role="group" aria-label="Rashi carousel pagination" hidden>
+        {% for i in (1..3) -%}
+          <button
+            type="button"
+            class="dr-dot"
+            data-index="{{ forloop.index0 }}"
+            aria-label="Go to slide {{ i }}"
+            aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+          ></button>
+        {%- endfor %}
+      </div>
     </div>
-  </div>
-</divineaura-rashi>
+  </divineaura-rashi>
 {% endif %}
+
 {% javascript %}
   if (!customElements.get('divineaura-rashi')) {
-    customElements.define('divineaura-rashi', class extends HTMLElement {
-      connectedCallback() {
-        if (this.controller) return;
-        this.row = this.querySelector('.dr-row');
-        if (!this.row) return;
-        this.controller = new AbortController();
-        const signal = this.controller.signal;
-        this.dotsWrap = this.querySelector('.dr-dots');
-        this.dots = [...this.querySelectorAll('.dr-dot')];
-        this.reduced = matchMedia('(prefers-reduced-motion: reduce)');
-        this.active = 0; this.max = 0; this.drag = null; this.blockClick = false;
-        this.dots.forEach((dot, i) => dot.addEventListener('click', () => this.go(i), {signal}));
-        this.row.addEventListener('scroll', () => {
-          if (this.frame) return;
-          this.frame = requestAnimationFrame(() => { this.frame = null; this.sync(); });
-        }, {passive:true, signal});
-        this.row.addEventListener('pointerdown', e => {
+    customElements.define(
+      'divineaura-rashi',
+      class extends HTMLElement {
+        connectedCallback() {
+          if (this.controller) return;
+          this.row = this.querySelector('.dr-row');
+          if (!this.row) return;
+          this.controller = new AbortController();
+          const signal = this.controller.signal;
+          this.dotsWrap = this.querySelector('.dr-dots');
+          this.dots = [...this.querySelectorAll('.dr-dot')];
+          this.reduced = matchMedia('(prefers-reduced-motion: reduce)');
+          this.active = 0;
+          this.max = 0;
+          this.drag = null;
           this.blockClick = false;
-          if (e.pointerType === 'touch' || e.button !== 0 || this.max <= 1) return;
-          this.drag = {id:e.pointerId,x:e.clientX,left:this.row.scrollLeft,moved:false};
-        }, {signal});
-        this.row.addEventListener('pointermove', e => {
-          const d = this.drag; if (!d || d.id !== e.pointerId) return;
-          const dx = e.clientX - d.x;
-          if (!d.moved && Math.abs(dx) > 6) {
-            d.moved = true; this.row.classList.add('is-dragging');
-            try { this.row.setPointerCapture(e.pointerId); } catch (_) {}
+          this.dots.forEach((dot, i) => dot.addEventListener('click', () => this.go(i), { signal }));
+          this.row.addEventListener(
+            'scroll',
+            () => {
+              if (this.frame) return;
+              this.frame = requestAnimationFrame(() => {
+                this.frame = null;
+                this.sync();
+              });
+            },
+            { passive: true, signal }
+          );
+          this.row.addEventListener(
+            'pointerdown',
+            (e) => {
+              this.blockClick = false;
+              if (e.pointerType === 'touch' || e.button !== 0 || this.max <= 1) return;
+              this.drag = { id: e.pointerId, x: e.clientX, left: this.row.scrollLeft, moved: false };
+            },
+            { signal }
+          );
+          this.row.addEventListener(
+            'pointermove',
+            (e) => {
+              const d = this.drag;
+              if (!d || d.id !== e.pointerId) return;
+              const dx = e.clientX - d.x;
+              if (!d.moved && Math.abs(dx) > 6) {
+                d.moved = true;
+                this.row.classList.add('is-dragging');
+                try {
+                  this.row.setPointerCapture(e.pointerId);
+                } catch (_) {}
+              }
+              if (d.moved) {
+                e.preventDefault();
+                this.row.scrollLeft = d.left - dx;
+              }
+            },
+            { signal }
+          );
+          const end = (e) => {
+            if (!this.drag || this.drag.id !== e.pointerId) return;
+            this.blockClick = this.drag.moved;
+            this.drag = null;
+            this.row.classList.remove('is-dragging');
+            if (this.row.hasPointerCapture(e.pointerId)) this.row.releasePointerCapture(e.pointerId);
+            this.sync();
+          };
+          this.row.addEventListener('pointerup', end, { signal });
+          this.row.addEventListener('pointercancel', end, { signal });
+          this.row.addEventListener('lostpointercapture', end, { signal });
+          this.row.addEventListener(
+            'pointerleave',
+            (e) => {
+              if (this.drag && !this.drag.moved) end(e);
+            },
+            { signal }
+          );
+          this.row.addEventListener(
+            'click',
+            (e) => {
+              if (this.blockClick && e.detail !== 0) {
+                e.preventDefault();
+                e.stopPropagation();
+              }
+              this.blockClick = false;
+            },
+            { capture: true, signal }
+          );
+          this.addEventListener(
+            'mouseenter',
+            () => {
+              this.hovered = true;
+            },
+            { signal }
+          );
+          this.addEventListener(
+            'mouseleave',
+            () => {
+              this.hovered = false;
+            },
+            { signal }
+          );
+          this.addEventListener(
+            'shopify:block:select',
+            (e) => {
+              const card = [...this.row.children].find((el) => el.dataset.blockId === e.detail?.blockId);
+              if (card) {
+                const a = card.getBoundingClientRect(),
+                  b = this.row.getBoundingClientRect();
+                this.row.scrollTo({
+                  left: this.row.scrollLeft + a.left - b.left - (b.width - a.width) / 2,
+                  behavior: 'auto',
+                });
+              }
+            },
+            { signal }
+          );
+          this.querySelectorAll('.dr-circle img').forEach((img) => {
+            const fail = () => {
+              img.style.display = 'none';
+            };
+            img.addEventListener('error', fail, { signal });
+            if (img.complete && !img.naturalWidth) fail();
+          });
+          this.resize = new ResizeObserver(() => this.measure());
+          this.resize.observe(this.row);
+          this.measure();
+          if (this.dataset.auto === 'true' && !window.Shopify?.designMode) {
+            this.timer = setInterval(() => {
+              if (
+                this.reduced.matches ||
+                this.hovered ||
+                this.drag ||
+                this.contains(document.activeElement) ||
+                document.hidden ||
+                this.max <= 1
+              )
+                return;
+              this.go((this.active + 1) % this.dots.length);
+            }, Math.max(2000, Number(this.dataset.delay) || 4000));
           }
-          if (d.moved) { e.preventDefault(); this.row.scrollLeft = d.left - dx; }
-        }, {signal});
-        const end = e => {
-          if (!this.drag || this.drag.id !== e.pointerId) return;
-          this.blockClick = this.drag.moved; this.drag = null;
-          this.row.classList.remove('is-dragging');
-          if (this.row.hasPointerCapture(e.pointerId)) this.row.releasePointerCapture(e.pointerId);
+        }
+        measure() {
+          this.row.classList.remove('is-centered');
+          this.max = Math.max(0, this.row.scrollWidth - this.row.clientWidth);
+          this.row.classList.toggle('is-centered', this.max <= 1);
+          this.dotsWrap.hidden = this.dataset.dots !== 'true' || this.max <= 1;
           this.sync();
-        };
-        this.row.addEventListener('pointerup', end, {signal});
-        this.row.addEventListener('pointercancel', end, {signal});
-        this.row.addEventListener('lostpointercapture', end, {signal});
-        this.row.addEventListener('pointerleave', e => { if (this.drag && !this.drag.moved) end(e); }, {signal});
-        this.row.addEventListener('click', e => {
-          if (this.blockClick && e.detail !== 0) { e.preventDefault(); e.stopPropagation(); }
-          this.blockClick = false;
-        }, {capture:true, signal});
-        this.addEventListener('mouseenter', () => {this.hovered = true;}, {signal});
-        this.addEventListener('mouseleave', () => {this.hovered = false;}, {signal});
-        this.addEventListener('shopify:block:select', e => {
-          const card = [...this.row.children].find(el => el.dataset.blockId === e.detail?.blockId);
-          if (card) { const a=card.getBoundingClientRect(), b=this.row.getBoundingClientRect(); this.row.scrollTo({left:this.row.scrollLeft+a.left-b.left-(b.width-a.width)/2,behavior:'auto'}); }
-        }, {signal});
-        this.querySelectorAll('.dr-circle img').forEach(img => {
-          const fail = () => {img.style.display='none';};
-          img.addEventListener('error', fail, {signal});
-          if (img.complete && !img.naturalWidth) fail();
-        });
-        this.resize = new ResizeObserver(() => this.measure());
-        this.resize.observe(this.row); this.measure();
-        if (this.dataset.auto === 'true' && !window.Shopify?.designMode) {
-          this.timer = setInterval(() => {
-            if (this.reduced.matches || this.hovered || this.drag || this.contains(document.activeElement) || document.hidden || this.max <= 1) return;
-            this.go((this.active+1)%this.dots.length);
-          }, Math.max(2000, Number(this.dataset.delay) || 4000));
+        }
+        sync() {
+          this.active =
+            this.max > 1
+              ? Math.max(
+                  0,
+                  Math.min(this.dots.length - 1, Math.round((this.row.scrollLeft / this.max) * (this.dots.length - 1)))
+                )
+              : 0;
+          this.dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === this.active)));
+        }
+        go(i) {
+          this.row.scrollTo({
+            left: (this.max * i) / Math.max(1, this.dots.length - 1),
+            behavior: this.reduced.matches ? 'auto' : 'smooth',
+          });
+        }
+        disconnectedCallback() {
+          this.controller?.abort();
+          this.controller = null;
+          this.resize?.disconnect();
+          clearInterval(this.timer);
+          cancelAnimationFrame(this.frame);
+          this.frame = null;
         }
       }
-      measure() {
-        this.row.classList.remove('is-centered');
-        this.max = Math.max(0,this.row.scrollWidth-this.row.clientWidth);
-        this.row.classList.toggle('is-centered',this.max<=1);
-        this.dotsWrap.hidden = this.dataset.dots !== 'true' || this.max<=1;
-        this.sync();
-      }
-      sync() {
-        this.active = this.max>1 ? Math.max(0,Math.min(this.dots.length-1,Math.round(this.row.scrollLeft/this.max*(this.dots.length-1)))) : 0;
-        this.dots.forEach((dot,i) => dot.setAttribute('aria-current',String(i===this.active)));
-      }
-      go(i) {
-        this.row.scrollTo({left:this.max*i/Math.max(1,this.dots.length-1),behavior:this.reduced.matches?'auto':'smooth'});
-      }
-      disconnectedCallback() {
-        this.controller?.abort(); this.controller=null; this.resize?.disconnect(); clearInterval(this.timer); cancelAnimationFrame(this.frame); this.frame=null;
-      }
-    });
+    );
   }
 {% endjavascript %}
 
@@ -184,37 +397,104 @@
     {
       "type": "text",
       "id": "accent_heading",
-      "label": "Italic accent text",
+      "label": "Heading continuation",
       "default": "Rashi"
     },
     {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading (optional)"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading and subheading alignment — desktop",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment_mobile",
+      "label": "Heading and subheading alignment — mobile",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Same as desktop"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "color",
+      "id": "subheading_color",
+      "label": "Subheading color",
+      "default": "#795c48"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_heading_highlight",
+      "label": "Show heading highlight underline",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "heading_highlight_color",
+      "label": "Heading highlight color",
+      "default": "#fbe3e3"
+    },
+    {
       "type": "range",
-      "id": "heading_size",
-      "label": "Desktop heading size",
-      "min": 20,
-      "max": 56,
+      "id": "heading_highlight_height",
+      "label": "Heading highlight thickness",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "unit": "%",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "heading_gap_desktop",
+      "label": "Heading to carousel — desktop",
+      "min": 0,
+      "max": 64,
       "step": 2,
-      "default": 34,
+      "default": 32,
       "unit": "px"
     },
     {
       "type": "range",
-      "id": "mobile_heading_size",
-      "label": "Mobile heading size",
-      "min": 18,
-      "max": 36,
+      "id": "heading_gap_mobile",
+      "label": "Heading to carousel — mobile",
+      "min": 0,
+      "max": 64,
       "step": 2,
       "default": 24,
-      "unit": "px"
-    },
-    {
-      "type": "range",
-      "id": "heading_gap",
-      "label": "Space below heading",
-      "min": 4,
-      "max": 40,
-      "step": 2,
-      "default": 16,
       "unit": "px"
     },
     {
@@ -222,14 +502,21 @@
       "content": "Carousel layout"
     },
     {
+      "type": "checkbox",
+      "id": "use_custom_width",
+      "label": "Use custom section width",
+      "default": false,
+      "info": "Off: responsive width up to 1392 px. On: use the maximum width below for both heading and cards."
+    },
+    {
       "type": "range",
-      "id": "max_width",
-      "label": "Maximum section width",
-      "min": 800,
-      "max": 1800,
-      "step": 20,
-      "default": 1300,
-      "unit": "px"
+      "id": "grid_width",
+      "label": "Custom section maximum width",
+      "min": 600,
+      "max": 1380,
+      "step": 30,
+      "unit": "px",
+      "default": 1050
     },
     {
       "type": "range",
@@ -262,26 +549,6 @@
       "unit": "px"
     },
     {
-      "type": "range",
-      "id": "label_size",
-      "label": "Desktop label size",
-      "min": 10,
-      "max": 20,
-      "step": 1,
-      "default": 14,
-      "unit": "px"
-    },
-    {
-      "type": "range",
-      "id": "mobile_label_size",
-      "label": "Mobile label size",
-      "min": 10,
-      "max": 16,
-      "step": 1,
-      "default": 12,
-      "unit": "px"
-    },
-    {
       "type": "select",
       "id": "mobile_columns",
       "label": "Visible cards on mobile",
@@ -309,12 +576,42 @@
     },
     {
       "type": "range",
-      "id": "dots_gap",
-      "label": "Space above pagination",
-      "min": 4,
+      "id": "dots_gap_desktop",
+      "label": "Carousel to pagination — desktop",
+      "min": 0,
+      "max": 64,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "dots_gap_mobile",
+      "label": "Carousel to pagination — mobile",
+      "min": 0,
+      "max": 64,
+      "step": 2,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "label_gap_desktop",
+      "label": "Icon to Rashi name — desktop",
+      "min": 0,
       "max": 32,
       "step": 2,
-      "default": 16,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "label_gap_mobile",
+      "label": "Icon to Rashi name — mobile",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "default": 10,
       "unit": "px"
     },
     {
@@ -347,7 +644,7 @@
       "type": "color",
       "id": "text_color",
       "label": "Heading",
-      "default": "#191919"
+      "default": "#582808"
     },
     {
       "type": "color",
@@ -359,7 +656,7 @@
       "type": "color",
       "id": "label_color",
       "label": "Rashi labels",
-      "default": "#3a352f"
+      "default": "#582808"
     },
     {
       "type": "color",

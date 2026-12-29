@@ -133,7 +133,8 @@ function initStandardActions() {
         drawer.open();
         return;
       }
-      return defaultHandler();
+      window.DACart?.refresh(true);
+      return;
     },
   });
 
@@ -146,8 +147,8 @@ function initStandardActions() {
       try {
         await refreshDawnCartUI();
       } catch (error) {
-        console.error('[Dawn] Standard Actions cart refresh failed; reloading.', error);
-        window.location.reload();
+        console.error('[Dawn] Standard Actions cart refresh failed.', error);
+        window.DACart?.refresh(false);
       }
       return result;
     },

@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "main": {
@@ -109,8 +100,86 @@
       }
     },
     "divine_aura_pdp_hero_XdPbV8": {
-      "type": "divine-aura-pdp-hero",
+      "type": "divine-aura-pdp-hero-blocks",
       "blocks": {
+        "da_gallery": {
+          "type": "gallery",
+          "settings": {
+            "gallery_badge": "",
+            "image_gap": 8,
+            "image_ratio": "1 / 1",
+            "image_fit": "cover"
+          }
+        },
+        "da_reviews": {
+          "type": "reviews",
+          "settings": {
+            "reviews_anchor": "#judgeme_product_reviews"
+          }
+        },
+        "da_title": {
+          "type": "title",
+          "settings": {
+            "title_size": 18
+          }
+        },
+        "da_price": {
+          "type": "price",
+          "settings": {}
+        },
+        "da_offer": {
+          "type": "offer",
+          "settings": {
+            "offer_label": "NEW",
+            "offer_title": "Discover Divine Aura",
+            "offer_subtitle": "Find a meaningful piece for every intention.",
+            "offer_end": "",
+            "offer_details": "<p>Explore our collection of crystal jewellery and meaningful gifts.</p>"
+          }
+        },
+        "da_favorites": {
+          "type": "favorites",
+          "settings": {
+            "favorites_title": "Customer favorites",
+            "favorites_link": "All bracelets",
+            "favorite_collection": "",
+            "favorite_products": [],
+            "favorites_limit": 8
+          }
+        },
+        "da_variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "show_size_guide": true,
+            "size_guide_text": "<p>Measure around your wrist with a flexible measuring tape and choose the size that matches your wrist measurement.</p>"
+          }
+        },
+        "da_quantity": {
+          "type": "quantity",
+          "settings": {}
+        },
+        "da_buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_buy_now": false
+          }
+        },
+        "da_builder": {
+          "type": "builder",
+          "settings": {
+            "builder_badge": "NEW",
+            "builder_title": "Build your own set",
+            "builder_subtitle": "Pair your favorite crystals",
+            "builder_link": ""
+          }
+        },
+        "da_bundle": {
+          "type": "bundle",
+          "settings": {
+            "bundle_title": "Frequently bought with",
+            "bundle_products": []
+          }
+        },
         "trust_fJUhmt": {
           "type": "trust",
           "settings": {
@@ -144,6 +213,18 @@
           "settings": {
             "icon": "gift",
             "text": "Meaningful gifting"
+          }
+        },
+        "da_note": {
+          "type": "note",
+          "settings": {
+            "note": ""
+          }
+        },
+        "da_description": {
+          "type": "description",
+          "settings": {
+            "description_heading": ""
           }
         },
         "accordion_abmbx7": {
@@ -188,17 +269,30 @@
         }
       },
       "block_order": [
+        "da_gallery",
+        "da_reviews",
+        "da_title",
+        "da_price",
+        "da_offer",
+        "da_favorites",
+        "da_variant_picker",
+        "da_quantity",
+        "da_buy_buttons",
+        "da_builder",
+        "da_bundle",
         "trust_fJUhmt",
         "trust_eztcaQ",
         "trust_TzFQNe",
         "trust_7wmBDX",
         "trust_J6kCAA",
+        "da_note",
+        "da_description",
         "accordion_abmbx7",
         "accordion_LtQh9p",
         "accordion_rhqz9h",
         "accordion_KrrMLU"
       ],
-      "name": "Divine Aura PDP hero",
+      "name": "Divine Aura PDP blocks",
       "settings": {
         "preview_product": "",
         "max_width": 1440,
@@ -248,7 +342,8 @@
         "bundle_products": [],
         "show_description": true,
         "description_heading": "",
-        "note": ""
+        "note": "",
+        "block_layout": true
       }
     },
     "related-products": {

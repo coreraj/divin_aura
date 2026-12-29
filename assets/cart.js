@@ -12,7 +12,11 @@ class CartRemoveButton extends HTMLElement {
 
 customElements.define('cart-remove-button', CartRemoveButton);
 
-class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement) {
+// Keep the cart operational even if Shopify's optional analytics module is unavailable.
+const DACartItemsBase = window.StandardEvents?.createViewEventElement?.(HTMLElement) || class extends HTMLElement {
+  connectedCallback() {}
+};
+class CartItems extends DACartItemsBase {
   constructor() {
     super();
     this.lineItemStatusElement =
@@ -158,6 +162,7 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
   }
 
   onChange(event) {
+    if (!event.target.matches('.quantity__input')) return;
     this.validateQuantity(event);
   }
 
@@ -171,7 +176,7 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
           const sourceDrawer = html.querySelector('cart-drawer');
           const drawerInner = drawerWrapper?.querySelector('.drawer__inner');
           const wasEmpty = drawerWrapper?.classList.contains('is-empty');
-          const selectors = ['cart-drawer-items', '.cart-drawer__footer'];
+          const selectors = ['cart-drawer-items', '.cart-drawer__footer', '.drawer__heading'];
           for (const selector of selectors) {
             const targetElement = document.querySelector(selector);
             const sourceElement = html.querySelector(selector);

@@ -1,0 +1,38 @@
+{% assign extra = settings.da_drawer_extra %}
+{% if extra != blank and extra.selected_or_first_available_variant.available %}
+  {% assign extra_variant = extra.selected_or_first_available_variant %}
+  {% assign extra_line_key = '' %}
+  {% for item in cart.items %}{% if item.product_id == extra.id and item.properties._da_drawer_addon == 'true' %}{% assign extra_line_key = item.key %}{% break %}{% endif %}{% endfor %}
+  <div class="da-cart-module da-cart-extra">
+    <label class="da-cart-extra-label"><input type="checkbox" data-da-cart-extra="{{ extra_variant.id }}" data-line-key="{{ extra_line_key | escape }}" {% if extra_line_key != blank %}checked{% endif %}><span>Add {{ extra.title | escape }} @ {{ extra_variant.price | money }}</span></label>
+  </div>
+{% endif %}
+{% if settings.da_drawer_coupon %}
+  <div class="da-cart-module da-cart-coupon">
+    <label for="da-cart-discount">Enter coupon code</label>
+    <div class="da-cart-coupon-row"><input id="da-cart-discount" type="text" placeholder="Enter coupon code" autocomplete="off"><button type="button" data-da-cart-coupon>Apply</button></div>
+    <p role="status" data-da-coupon-status hidden></p>
+    {% if cart.cart_level_discount_applications.size > 0 %}<div class="da-cart-applied">{% for discount in cart.cart_level_discount_applications %}<span>{{ discount.title | escape }}</span>{% endfor %}</div>{% endif %}
+  </div>
+{% endif %}
+{% if settings.da_drawer_offers != blank %}<details class="da-cart-module da-cart-offers"><summary>View all offers</summary><div>{{ settings.da_drawer_offers | escape | newline_to_br }}</div></details>{% endif %}
+{% assign recs = settings.da_drawer_upsells | default: collections.all %}
+{% if settings.da_drawer_show_upsells and recs != blank %}
+  {% assign shown = 0 %}
+  {% capture recommendation_cards %}
+  {% for recommendation in recs.products limit: 24 %}
+    {% assign already = false %}
+    {% for item in cart.items %}{% if item.product_id == recommendation.id %}{% assign already = true %}{% break %}{% endif %}{% endfor %}
+    {% if recommendation.available and already == false %}
+      {% assign rec_variant = recommendation.selected_or_first_available_variant %}
+      <article class="da-cart-rec">
+        <a href="{{ recommendation.url }}" class="da-cart-rec-image">{% if recommendation.featured_image %}{{ recommendation.featured_image | image_url: width: 180 | image_tag: loading: 'lazy', alt: recommendation.title }}{% else %}{{ 'product-1' | placeholder_svg_tag }}{% endif %}</a>
+        <div class="da-cart-rec-copy"><a href="{{ recommendation.url }}">{{ recommendation.title | escape }}</a><div>{% if rec_variant.compare_at_price > rec_variant.price %}<s>{{ rec_variant.compare_at_price | money }}</s>{% endif %}<strong>{{ rec_variant.price | money }}</strong></div></div>
+        {% if recommendation.has_only_default_variant %}<button type="button" data-da-cart-add="{{ rec_variant.id }}">+ Add</button>{% else %}<a class="da-cart-rec-choose" href="{{ recommendation.url }}">Choose options</a>{% endif %}
+      </article>
+      {% assign shown = shown | plus: 1 %}{% if shown >= 6 %}{% break %}{% endif %}
+    {% endif %}
+  {% endfor %}
+  {% endcapture %}
+  {% if shown > 0 %}<div class="da-cart-module da-cart-recs"><h3>You might also like</h3><div class="da-cart-rec-track">{{ recommendation_cards }}</div></div>{% endif %}
+{% endif %}

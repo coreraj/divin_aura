@@ -3,7 +3,7 @@ class CartDrawer extends HTMLElement {
     super();
 
     this.addEventListener('keyup', (evt) => evt.code === 'Escape' && this.close());
-    this.querySelector('#CartDrawer-Overlay').addEventListener('click', this.close.bind(this));
+    this.querySelector('#CartDrawer-Overlay')?.addEventListener('click', this.close.bind(this));
     this.setHeaderCartIconAccessibility();
   }
 
@@ -27,7 +27,7 @@ class CartDrawer extends HTMLElement {
 
   open(triggeredBy) {
     if (this.classList.contains('active')) return;
-    if (triggeredBy) this.setActiveElement(triggeredBy);
+    this.setActiveElement(triggeredBy || (document.activeElement !== document.body ? document.activeElement : document.querySelector('#cart-icon-bubble')));
     const cartDrawerNote = this.querySelector('[id^="Details-"] summary');
     if (cartDrawerNote && !cartDrawerNote.hasAttribute('role')) this.setSummaryAccessibility(cartDrawerNote);
     // here the animation doesn't seem to always get triggered. A timeout seem to help
@@ -35,24 +35,22 @@ class CartDrawer extends HTMLElement {
       this.classList.add('animate', 'active');
     });
 
-    this.addEventListener(
-      'transitionend',
-      () => {
+    const focusDrawer = () => {
+        if (!this.classList.contains('active')) return;
         const containerToTrapFocusOn = this.classList.contains('is-empty')
           ? this.querySelector('.drawer__inner-empty')
           : document.getElementById('CartDrawer');
-        const focusElement = this.querySelector('.drawer__inner') || this.querySelector('.drawer__close');
-        trapFocus(containerToTrapFocusOn, focusElement);
-      },
-      { once: true },
-    );
+        const focusElement = containerToTrapFocusOn?.querySelector('.drawer__close') || this.querySelector('.drawer__inner');
+        if (containerToTrapFocusOn) trapFocus(containerToTrapFocusOn, focusElement);
+    };
+    setTimeout(focusDrawer, 350);
 
     document.body.classList.add('overflow-hidden');
 
     // cart-drawer-items is a CartItems subclass that extends createViewEventElement.
     // Its `view-event-trigger="manual"` skips auto-dispatch on connect; we fire
     // it here when the drawer opens, with `context: 'dialog'` from the payload attribute.
-    this.querySelector('cart-drawer-items')?.dispatchViewEvent();
+    this.querySelector('cart-drawer-items')?.dispatchViewEvent?.();
   }
 
   close() {
@@ -76,23 +74,31 @@ class CartDrawer extends HTMLElement {
     cartDrawerNote.parentElement.addEventListener('keyup', onKeyUpEscape);
   }
 
-  renderContents(parsedState) {
-    this.querySelector('.drawer__inner').classList.contains('is-empty') &&
-      this.querySelector('.drawer__inner').classList.remove('is-empty');
-    this.productId = parsedState.id;
-    this.getSectionsToRender().forEach((section) => {
-      const sectionElement = section.selector
-        ? document.querySelector(section.selector)
-        : document.getElementById(section.id);
-
-      if (!sectionElement) return;
-      sectionElement.innerHTML = this.getSectionInnerHTML(parsedState.sections[section.id], section.selector);
-    });
-
-    setTimeout(() => {
-      this.querySelector('#CartDrawer-Overlay').addEventListener('click', this.close.bind(this));
-      this.open();
-    });
+  renderContents(parsedState, shouldOpen = true) {
+    const sections = parsedState?.sections;
+    if (!sections?.['cart-drawer']) { if (window.DACart) window.DACart.refresh(shouldOpen); return; }
+    const doc = new DOMParser().parseFromString(sections['cart-drawer'], 'text/html');
+    const source = doc.querySelector('cart-drawer');
+    const next = source?.querySelector('#CartDrawer');
+    const target = this.querySelector('#CartDrawer');
+    if (!source || !next || !target) return false;
+    const wasOpen = this.classList.contains('active');
+    const focusId = document.activeElement?.id;
+    target.innerHTML = next.innerHTML;
+    this.classList.toggle('is-empty', source.classList.contains('is-empty'));
+    const bubble = document.getElementById('cart-icon-bubble');
+    if (bubble && sections['cart-icon-bubble']) {
+      const bubbleDoc = new DOMParser().parseFromString(sections['cart-icon-bubble'], 'text/html');
+      const html = bubbleDoc.querySelector('.shopify-section');
+      if (html) { const oldCount=bubble.querySelector('.cart-count-bubble'); const newCount=html.querySelector('.cart-count-bubble'); if(oldCount) oldCount.remove(); if(newCount) bubble.append(newCount); }
+    }
+    this.querySelector('#CartDrawer-Overlay')?.addEventListener('click', this.close.bind(this));
+    if (wasOpen) {
+      const container = this.querySelector('.drawer__inner');
+      const focus = (focusId && this.querySelector('#' + CSS.escape(focusId))) || container.querySelector('.drawer__close');
+      if (container) trapFocus(container, focus || container);
+    } else if (shouldOpen) this.open();
+    return true;
   }
 
   getSectionInnerHTML(html, selector = '.shopify-section') {
@@ -120,7 +126,7 @@ class CartDrawer extends HTMLElement {
   }
 }
 
-customElements.define('cart-drawer', CartDrawer);
+if (!customElements.get('cart-drawer')) customElements.define('cart-drawer', CartDrawer);
 
 class CartDrawerItems extends CartItems {
   getSectionsToRender() {
@@ -139,4 +145,4 @@ class CartDrawerItems extends CartItems {
   }
 }
 
-customElements.define('cart-drawer-items', CartDrawerItems);
+if (!customElements.get('cart-drawer-items')) customElements.define('cart-drawer-items', CartDrawerItems);

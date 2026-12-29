@@ -19,7 +19,7 @@
   }
 </style>
 
-<cart-drawer class="drawer{% if cart == empty %} is-empty{% endif %}">
+<cart-drawer style="--da-drawer-accent:{{ settings.da_drawer_accent | default: '#721620' }};--da-drawer-button-text:{{ settings.da_drawer_button_text | default: '#FFFFFF' }};--da-drawer-bg:{{ settings.da_drawer_bg | default: '#F4F1ED' }}" class="drawer{% if cart == empty %} is-empty{% endif %}">
   <div id="CartDrawer" class="cart-drawer">
     <div id="CartDrawer-Overlay" class="cart-drawer__overlay"></div>
     <div
@@ -64,7 +64,7 @@
         </div>
       {%- endif -%}
       <div class="drawer__header">
-        <h2 class="drawer__heading">{{ 'sections.cart.title' | t }}</h2>
+        <h2 class="drawer__heading">Your Cart ({{ cart.item_count }} {% if cart.item_count == 1 %}item{% else %}items{% endif %})</h2>
         <button
           class="drawer__close"
           type="button"
@@ -90,6 +90,14 @@
           method="post"
         >
           <div id="CartDrawer-CartItems" class="drawer__contents js-contents">
+            {% if cart != empty %}
+              {% if settings.da_drawer_banner != blank %}<div class="da-cart-banner">{{ settings.da_drawer_banner | escape }}</div>{% endif %}
+              {% if settings.da_drawer_offer_text != blank %}
+                {% assign offer_target = settings.da_drawer_offer_target | default: 3 %}
+                {% assign offer_count = cart.item_count | at_most: offer_target %}
+                <div class="da-cart-progress"><strong>{{ settings.da_drawer_offer_text | escape }}</strong><div role="progressbar" aria-label="Offer item progress" aria-valuenow="{{ offer_count }}" aria-valuemin="0" aria-valuemax="{{ offer_target }}" class="da-cart-progress-track"><i style="width:{{ offer_count | times: 100.0 | divided_by: offer_target }}%"></i></div><small>{{ offer_count }} / {{ offer_target }} items</small></div>
+              {% endif %}
+            {% endif %}
             {%- if cart != empty -%}
               <div class="drawer__cart-items-wrapper">
                 <table class="cart-items" role="table">
@@ -486,6 +494,7 @@
           </div>
           <div id="CartDrawer-CartErrors" role="alert"></div>
         </form>
+        {% if cart != empty %}{% render 'da-drawer-extras' %}{% endif %}
       </cart-drawer-items>
       <div class="drawer__footer">
         {%- if settings.show_cart_note -%}
@@ -526,6 +535,7 @@
             {%- endif -%}
           </div>
 
+          {% if cart.total_discount > 0 %}<div class="da-cart-savings">{{ cart.total_discount | money }} saved so far</div>{% endif %}
           <div class="totals" role="status">
             <h2 class="totals__total">{{ 'sections.cart.estimated_total' | t }}</h2>
             <p class="totals__total-value">{{ cart.total_price | money_with_currency }}</p>
