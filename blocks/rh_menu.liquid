@@ -14,7 +14,7 @@
         <button type="button" data-rh-tab="{{ block.id }}" aria-pressed="true" aria-controls="RhTab-{{ block.id }}">
           {{ b.target_link | default: b.gems_title | escape }}
         </button>
-        <div class="rh-panel-inner rh-mega-grid" data-rh-pane="{{ block.id }}" id="RhTab-{{ block.id }}">
+        <div class="rh-panel-inner rh-mega-grid rh-mega-grid--dual" data-rh-pane="{{ block.id }}" id="RhTab-{{ block.id }}">
           {% if b.show_gems %}
             <section class="rh-mega-col rh-gems">
               <h3>{{ b.gems_title | escape }}</h3>
@@ -37,46 +37,7 @@
                   %}
                 {% else %}
                   {% if request.design_mode %}
-                    <p style="grid-column:1/-1;margin:8px 0;color:var(--rh-muted);font-size:13px;">Select collections in this Mega menu block to display them here.</p>
-                  {% endif %}
-                {% endfor %}
-              </div>
-            </section>
-          {% endif %}
-
-          {% if b.show_design %}
-            <section class="rh-mega-col rh-style">
-              <h3>{{ b.design_title | escape }}</h3>
-              <div class="rh-style-list">
-                {% for index in (1..4) %}
-                  {% liquid
-                    assign d_title_id = 'design' | append: index | append: '_title'
-                    assign d_url_id = 'design' | append: index | append: '_url'
-                    assign d_title = b[d_title_id]
-                    assign d_url = b[d_url_id]
-                  %}
-                  {% if d_title != blank and d_url != blank %}
-                    <a href="{{ d_url | escape }}"><span aria-hidden="true">◇</span>{{ d_title | escape }}<small aria-hidden="true">→</small></a>
-                  {% endif %}
-                {% endfor %}
-              </div>
-            </section>
-          {% endif %}
-
-          {% if b.show_prices %}
-            <section class="rh-mega-col rh-budget">
-              {% if b.price_badge != blank %}<small>{{ b.price_badge | escape }}</small>{% endif %}
-              <h3>{{ b.price_title | escape }}</h3>
-              <div class="rh-price-grid">
-                {% for index in (1..6) %}
-                  {% liquid
-                    assign p_title_id = 'price' | append: index | append: '_title'
-                    assign p_url_id = 'price' | append: index | append: '_url'
-                    assign p_title = b[p_title_id]
-                    assign p_url = b[p_url_id]
-                  %}
-                  {% if p_title != blank and p_url != blank %}
-                    <a href="{{ p_url | escape }}">{{ p_title | escape }}</a>
+                    <p style="grid-column:1/-1;margin:8px 0;color:var(--rh-muted);font-size:13px;">Select collections under Left side to display them here.</p>
                   {% endif %}
                 {% endfor %}
               </div>
@@ -102,36 +63,33 @@
             </a>
           {% endif %}
 
-          {% if b.show_promo and b.promo_url != blank %}
-            <a class="rh-promo" href="{{ b.promo_url | escape }}">
-              {% if b.promo_image != blank %}
-                {{ b.promo_image | image_url: width: 700 | image_tag: loading: 'lazy', class: 'rh-promo-bg' }}
-              {% elsif b.sample_promo != blank %}
-                <img class="rh-promo-bg" src="{{ b.sample_promo | escape }}" width="500" height="500" alt="" loading="lazy">
-              {% endif %}
-              <div class="rh-promo-copy">
-                <span class="rh-live"><i></i>{{ b.promo_badge | escape }}</span>
-                <h4>{{ b.promo_title | escape }}</h4>
-                <p>{{ b.promo_desc | escape }}</p>
-                <strong>▣ {{ b.promo_cta | escape }} →</strong>
-              </div>
-            </a>
-          {% endif %}
-
-          {% if b.show_trust %}
-            <div class="rh-trust">
-              <small>{{ b.trust_tag | escape }}</small>
-              <h4>{{ b.trust_title | escape }}</h4>
-              <ul role="list">
-                {% assign trust_lines = b.trust_items | newline_to_br | split: '<br />' %}
-                {% for line in trust_lines %}
-                  {% assign clean = line | strip %}
-                  {% if clean != blank %}
-                    <li><span aria-hidden="true">✓</span>{{ clean | escape }}</li>
+          {% if b.show_rashi %}
+            <section class="rh-mega-col rh-rashi">
+              <h3>{{ b.rashi_title | escape }}</h3>
+              <div class="rh-gem-grid" style="--rh-cols:{{ b.rashi_columns | default: 2 }}">
+                {% for coll in b.rashi_collections %}
+                  {% liquid
+                    assign r_img_id = 'rashi' | append: forloop.index | append: '_image'
+                    assign r_custom_img = b[r_img_id]
+                    assign r_subtitle = ''
+                    if b.show_rashi_desc
+                      assign r_subtitle = coll.metafields.custom.subtitle.value | default: coll.description | strip_html | strip | truncate: 38
+                    endif
+                  %}
+                  {% render 'reference-text-links',
+                    resource: coll,
+                    title: coll.title,
+                    subtitle: r_subtitle,
+                    url: coll.url,
+                    picture: r_custom_img
+                  %}
+                {% else %}
+                  {% if request.design_mode %}
+                    <p style="grid-column:1/-1;margin:8px 0;color:var(--rh-muted);font-size:13px;">Select Rashi collections under Right side to display them here.</p>
                   {% endif %}
                 {% endfor %}
-              </ul>
-            </div>
+              </div>
+            </section>
           {% endif %}
         </div>
       </div>
@@ -166,7 +124,7 @@
     },
     {
       "type": "header",
-      "content": "Column 1 — Collections grid"
+      "content": "Left side — Shop by Collection"
     },
     {
       "type": "checkbox",
@@ -177,8 +135,8 @@
     {
       "type": "text",
       "id": "gems_title",
-      "label": "Grid heading",
-      "default": "Shop by Natural Gemstone"
+      "label": "Heading",
+      "default": "Shop by Collection"
     },
     {
       "type": "collection_list",
@@ -204,7 +162,7 @@
     },
     {
       "type": "header",
-      "content": "Column 1 — Featured card"
+      "content": "Left side — Featured card"
     },
     {
       "type": "checkbox",
@@ -254,218 +212,45 @@
     },
     {
       "type": "header",
-      "content": "Column 2 — Design & style links"
+      "content": "Right side — Shop by Rashi"
     },
     {
       "type": "checkbox",
-      "id": "show_design",
-      "label": "Show design & style links",
+      "id": "show_rashi",
+      "label": "Show Shop by Rashi grid",
       "default": true
     },
     {
       "type": "text",
-      "id": "design_title",
+      "id": "rashi_title",
       "label": "Heading",
-      "default": "By Design & Metal"
+      "default": "Shop by Rashi"
     },
     {
-      "type": "text",
-      "id": "design1_title",
-      "label": "Design link 1 title"
-    },
-    {
-      "type": "url",
-      "id": "design1_url",
-      "label": "Design link 1 URL"
-    },
-    {
-      "type": "text",
-      "id": "design2_title",
-      "label": "Design link 2 title"
-    },
-    {
-      "type": "url",
-      "id": "design2_url",
-      "label": "Design link 2 URL"
-    },
-    {
-      "type": "text",
-      "id": "design3_title",
-      "label": "Design link 3 title"
-    },
-    {
-      "type": "url",
-      "id": "design3_url",
-      "label": "Design link 3 URL"
-    },
-    {
-      "type": "text",
-      "id": "design4_title",
-      "label": "Design link 4 title"
-    },
-    {
-      "type": "url",
-      "id": "design4_url",
-      "label": "Design link 4 URL"
-    },
-    {
-      "type": "header",
-      "content": "Column 2 — Shop by price"
+      "type": "collection_list",
+      "id": "rashi_collections",
+      "label": "Select Rashi collections",
+      "limit": 12,
+      "info": "Automatically pulls each Rashi collection's title, link, image, and 1-line description."
     },
     {
       "type": "checkbox",
-      "id": "show_prices",
-      "label": "Show price links",
+      "id": "show_rashi_desc",
+      "label": "Show 1-line description",
       "default": true
     },
     {
-      "type": "text",
-      "id": "price_badge",
-      "label": "Badge",
-      "default": "Budget Selection"
-    },
-    {
-      "type": "text",
-      "id": "price_title",
-      "label": "Heading",
-      "default": "Shop by Price"
-    },
-    {
-      "type": "text",
-      "id": "price1_title",
-      "label": "Price 1 title"
-    },
-    {
-      "type": "url",
-      "id": "price1_url",
-      "label": "Price 1 URL"
-    },
-    {
-      "type": "text",
-      "id": "price2_title",
-      "label": "Price 2 title"
-    },
-    {
-      "type": "url",
-      "id": "price2_url",
-      "label": "Price 2 URL"
-    },
-    {
-      "type": "text",
-      "id": "price3_title",
-      "label": "Price 3 title"
-    },
-    {
-      "type": "url",
-      "id": "price3_url",
-      "label": "Price 3 URL"
-    },
-    {
-      "type": "text",
-      "id": "price4_title",
-      "label": "Price 4 title"
-    },
-    {
-      "type": "url",
-      "id": "price4_url",
-      "label": "Price 4 URL"
-    },
-    {
-      "type": "text",
-      "id": "price5_title",
-      "label": "Price 5 title"
-    },
-    {
-      "type": "url",
-      "id": "price5_url",
-      "label": "Price 5 URL"
-    },
-    {
-      "type": "text",
-      "id": "price6_title",
-      "label": "Price 6 title"
-    },
-    {
-      "type": "url",
-      "id": "price6_url",
-      "label": "Price 6 URL"
+      "type": "range",
+      "id": "rashi_columns",
+      "label": "Grid columns",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 2
     },
     {
       "type": "header",
-      "content": "Column 3 — Consultation / promo card"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_promo",
-      "label": "Show promo card",
-      "default": true
-    },
-    {
-      "type": "text",
-      "id": "promo_badge",
-      "label": "Promo badge"
-    },
-    {
-      "type": "text",
-      "id": "promo_title",
-      "label": "Promo title"
-    },
-    {
-      "type": "textarea",
-      "id": "promo_desc",
-      "label": "Promo description"
-    },
-    {
-      "type": "text",
-      "id": "promo_cta",
-      "label": "Promo CTA text"
-    },
-    {
-      "type": "url",
-      "id": "promo_url",
-      "label": "Promo CTA link"
-    },
-    {
-      "type": "image_picker",
-      "id": "promo_image",
-      "label": "Promo image"
-    },
-    {
-      "type": "text",
-      "id": "sample_promo",
-      "label": "Promo demo image URL"
-    },
-    {
-      "type": "header",
-      "content": "Column 3 — Trust card"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_trust",
-      "label": "Show trust card",
-      "default": true
-    },
-    {
-      "type": "text",
-      "id": "trust_tag",
-      "label": "Trust eyebrow",
-      "default": "Our Promise"
-    },
-    {
-      "type": "text",
-      "id": "trust_title",
-      "label": "Trust title",
-      "default": "100% Certified Natural"
-    },
-    {
-      "type": "textarea",
-      "id": "trust_items",
-      "label": "Trust points (one per line)",
-      "default": "Brand Certified\nFree Resizing\n7-Day Easy Return\n30-Day Exchange"
-    },
-    {
-      "type": "header",
-      "content": "Optional custom collection images (only if you want to override)"
+      "content": "Optional custom images — Left collections"
     },
     {
       "type": "image_picker",
@@ -526,6 +311,70 @@
       "type": "image_picker",
       "id": "item12_image",
       "label": "Collection 12 custom image"
+    },
+    {
+      "type": "header",
+      "content": "Optional custom images — Right Rashi collections"
+    },
+    {
+      "type": "image_picker",
+      "id": "rashi1_image",
+      "label": "Rashi 1 custom image"
+    },
+    {
+      "type": "image_picker",
+      "id": "rashi2_image",
+      "label": "Rashi 2 custom image"
+    },
+    {
+      "type": "image_picker",
+      "id": "rashi3_image",
+      "label": "Rashi 3 custom image"
+    },
+    {
+      "type": "image_picker",
+      "id": "rashi4_image",
+      "label": "Rashi 4 custom image"
+    },
+    {
+      "type": "image_picker",
+      "id": "rashi5_image",
+      "label": "Rashi 5 custom image"
+    },
+    {
+      "type": "image_picker",
+      "id": "rashi6_image",
+      "label": "Rashi 6 custom image"
+    },
+    {
+      "type": "image_picker",
+      "id": "rashi7_image",
+      "label": "Rashi 7 custom image"
+    },
+    {
+      "type": "image_picker",
+      "id": "rashi8_image",
+      "label": "Rashi 8 custom image"
+    },
+    {
+      "type": "image_picker",
+      "id": "rashi9_image",
+      "label": "Rashi 9 custom image"
+    },
+    {
+      "type": "image_picker",
+      "id": "rashi10_image",
+      "label": "Rashi 10 custom image"
+    },
+    {
+      "type": "image_picker",
+      "id": "rashi11_image",
+      "label": "Rashi 11 custom image"
+    },
+    {
+      "type": "image_picker",
+      "id": "rashi12_image",
+      "label": "Rashi 12 custom image"
     }
   ],
   "presets": [
