@@ -192,7 +192,8 @@
             "trust_tag": "Our Promise",
             "trust_title": "100% Authentic Rudraksha",
             "trust_items": "X-Ray Lab Certified\nVedic Energized\n7-Day Easy Return\nFree India Delivery"
-          }
+          },
+          "blocks": {}
         },
         "gemstones": {
           "type": "rh_menu",
@@ -290,7 +291,8 @@
             "trust_tag": "Our Promise",
             "trust_title": "100% Certified Natural",
             "trust_items": "Brand Certified\nFree Resizing\n7-Day Easy Return\n30-Day Exchange"
-          }
+          },
+          "blocks": {}
         },
         "bracelets": {
           "type": "rh_menu",
@@ -388,7 +390,8 @@
             "trust_tag": "Our Promise",
             "trust_title": "100% Natural Crystals",
             "trust_items": "Lab Tested Stones\nReiki Energized\n7-Day Easy Return\nFree India Shipping"
-          }
+          },
+          "blocks": {}
         },
         "rashiremedies": {
           "type": "rh_menu",
@@ -486,7 +489,8 @@
             "trust_tag": "Vedic Trust",
             "trust_title": "Astrologer Approved",
             "trust_items": "Certified Natural Gems\nVedic Energization\n7-Day Easy Return\n30-Day Exchange"
-          }
+          },
+          "blocks": {}
         },
         "collections": {
           "type": "rh_menu",
@@ -584,7 +588,8 @@
             "trust_tag": "Our Promise",
             "trust_title": "100% Certified Natural",
             "trust_items": "Brand Certified\nEnergized Dispatch\n7-Day Easy Return\n30-Day Exchange"
-          }
+          },
+          "blocks": {}
         },
         "gifts": {
           "type": "rh_menu",
@@ -682,7 +687,8 @@
             "trust_tag": "Gifting Promise",
             "trust_title": "Ready to Delight",
             "trust_items": "Signature Gift Box\nAuthenticity Certificate\nEasy Exchanges\nPan-India Delivery"
-          }
+          },
+          "blocks": {}
         },
         "pujavastu": {
           "type": "rh_menu",
@@ -780,7 +786,8 @@
             "trust_tag": "Ritual Purity",
             "trust_title": "Vedic Energized",
             "trust_items": "Authentic Materials\nEnergized Dispatch\nSafe Packaging\n7-Day Easy Return"
-          }
+          },
+          "blocks": {}
         },
         "jewellery": {
           "type": "rh_menu",
@@ -878,7 +885,8 @@
             "trust_tag": "Our Promise",
             "trust_title": "100% Certified Natural",
             "trust_items": "Brand Certified\nFree Resizing\n7-Day Easy Return\n30-Day Exchange"
-          }
+          },
+          "blocks": {}
         },
         "vault": {
           "type": "rh_menu",
@@ -976,7 +984,8 @@
             "trust_tag": "Vault Guarantee",
             "trust_title": "International Lab Certified",
             "trust_items": "GIA / IGI / GRS Reports\nInsured Express Delivery\nLifetime Authenticity\nBespoke Gold Setting"
-          }
+          },
+          "blocks": {}
         },
         "sale": {
           "type": "rh_menu",
@@ -1074,7 +1083,8 @@
             "trust_tag": "Same Quality",
             "trust_title": "100% Certified Even on Sale",
             "trust_items": "Lab Certified Natural\n7-Day Easy Return\nFree India Shipping\n30-Day Exchange"
-          }
+          },
+          "blocks": {}
         }
       },
       "block_order": [
