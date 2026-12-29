@@ -1078,204 +1078,204 @@
     "gemstone_education_AHaNW8": {
       "type": "gemstone-education",
       "blocks": {
-        "stone_LdmLTr": {
+        "stone_pyrite": {
           "type": "stone",
           "settings": {
-            "name": "Ruby",
-            "subtitle": "माणिक · Manik",
-            "title": "Ruby | Manik",
-            "description": "The king of gems and cornerstone of the Navratna. Associated with confidence, courage and radiant leadership.",
-            "reference_image": "https://kfgjewellers.com/cdn/shop/files/imgi_4_ruby-selection.jpg?v=1789799839&width=1000",
-            "planet": "Sun · Surya",
-            "metal": "Yellow Gold / Copper",
-            "finger": "Ring Finger (Anamika)",
-            "provenance": "Burma (Myanmar), Mozambique",
-            "alignment": "Manipura (Solar Plexus)",
-            "link": "/collections/all"
+            "name": "Pyrite",
+            "subtitle": "Stone of Abundance · Kubera Energy",
+            "title": "Pyrite | Stone of Abundance",
+            "description": "Natural metallic-gold Pyrite is traditionally aligned with wealth, bold confidence and protection from energy drain. Hand-selected and freshly energised for daily prosperity intentions.",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0872/6806/5368/files/1DeriJkOeCqljNAYfzBdgrYWRdz5ItvXt_s0.png?v=1797934586",
+            "planet": "Abundance · Prosperity",
+            "metal": "Wealth, Confidence & Protection",
+            "finger": "Bracelets, Clusters, Trees & Idols",
+            "provenance": "Keep dry · Cleanse with sound or incense",
+            "alignment": "Solar Plexus (Manipura)",
+            "link": "/products/pyrite-bracelet-strength-protection-focus"
           }
         },
-        "stone_dGHi3P": {
+        "stone_rose_quartz": {
           "type": "stone",
           "settings": {
-            "name": "Emerald",
-            "subtitle": "पन्ना · Panna",
-            "title": "Emerald | Panna",
-            "description": "A vivid green gemstone traditionally associated with Mercury, communication, learning and intellectual clarity.",
-            "reference_image": "https://kfgjewellers.com/cdn/shop/files/imgi_7_emerald.jpg?v=1789799840&width=1000",
-            "planet": "Mercury · Budh",
-            "metal": "Yellow Gold / Silver",
-            "finger": "Little Finger (Kanishthika)",
-            "provenance": "Zambia, Colombia, Brazil",
-            "alignment": "Anahata (Heart Chakra)",
-            "link": "/collections/all"
+            "name": "Rose Quartz",
+            "subtitle": "Stone of Unconditional Love",
+            "title": "Rose Quartz | Love & Harmony",
+            "description": "Soft pink Rose Quartz carries gentle, nurturing energy associated with self-worth, compassion and meaningful relationships — a soothing companion for daily emotional balance.",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0872/6806/5368/files/1dxtgZPPezvt8l_DIPAkg-gtRjwRpEJqT_s0.png?v=1797934589",
+            "planet": "Love · Compassion",
+            "metal": "Love, Self-Worth & Emotional Harmony",
+            "finger": "Bracelets, Towers, Trees & Bottles",
+            "provenance": "Soft dry cloth · Recharge on Selenite",
+            "alignment": "Heart Chakra (Anahata)",
+            "link": "/products/rose-quartz-bracelet-love-compassion-self-worth"
           }
         },
-        "stone_PAxb4t": {
+        "stone_amethyst": {
           "type": "stone",
           "settings": {
-            "name": "Blue Sapphire",
-            "subtitle": "नीलम · Neelam",
-            "title": "Blue Sapphire | Neelam",
-            "description": "A deep blue gemstone traditionally associated with Saturn, discipline, patience and perseverance.",
-            "reference_image": "https://kfgjewellers.com/cdn/shop/files/imgi_5_sapphire.jpg?v=1789799839&width=1000",
-            "planet": "Saturn · Shani",
-            "metal": "Silver / White Gold / Panchdhatu",
-            "finger": "Middle Finger (Madhyama)",
-            "provenance": "Sri Lanka (Ceylon), Kashmir",
-            "alignment": "Ajna (Third Eye Chakra)",
-            "link": "/collections/all"
+            "name": "Amethyst",
+            "subtitle": "Stone of Calm & Intuition",
+            "title": "Amethyst | Calm & Clarity",
+            "description": "Deep purple Amethyst is treasured for quieting overthinking, supporting restful sleep and deepening meditation. Ideal for bedside tables, study desks and mindful everyday wear.",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0872/6806/5368/files/1M2Z8mnOdW2r2aEfCQKM4Xa7M9gWzaZdp_s0.png?v=1797934591",
+            "planet": "Peace · Intuition",
+            "metal": "Calm, Restful Sleep & Mindfulness",
+            "finger": "Bracelets, Geodes, Towers & Trees",
+            "provenance": "Avoid harsh sunlight · Moonlight cleanse",
+            "alignment": "Third Eye & Crown Chakra",
+            "link": "/products/amethyst-bracelet-calm-clarity-mindfulness"
           }
         },
-        "stone_pyWqAP": {
+        "stone_citrine": {
           "type": "stone",
           "settings": {
-            "name": "Yellow Sapphire",
-            "subtitle": "पुखराज · Pukhraj",
-            "title": "Yellow Sapphire | Pukhraj",
-            "description": "A golden yellow gemstone traditionally associated with Jupiter, wisdom, knowledge and prosperity.",
-            "reference_image": "https://kfgjewellers.com/cdn/shop/files/imgi_8_yellow-sapphire.jpg?v=1789799840&width=1000",
-            "planet": "Jupiter · Guru",
-            "metal": "Yellow Gold",
-            "finger": "Index Finger (Tarjani)",
-            "provenance": "Sri Lanka (Ceylon)",
-            "alignment": "Vishuddha & Solar Plexus",
-            "link": "/collections/all"
+            "name": "Citrine",
+            "subtitle": "The Merchant's Stone",
+            "title": "Citrine | Prosperity & Positivity",
+            "description": "Radiant golden-yellow Citrine is known as the Merchant's Stone — traditionally associated with financial growth, optimism, creativity and confident decision-making.",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0872/6806/5368/files/1U3iSwDVgLxQq9UsgEo6rplgC8Xb3k1Th_s0.png?v=1797934587",
+            "planet": "Success · Optimism",
+            "metal": "Abundance, Success & Confidence",
+            "finger": "Bracelets, Crystal Trees & Tumbles",
+            "provenance": "Soft dry cloth · Avoid prolonged heat",
+            "alignment": "Solar Plexus (Manipura)",
+            "link": "/products/citrine-bracelet-abundance-success-confidence"
           }
         },
-        "stone_hderQm": {
+        "stone_aventurine": {
           "type": "stone",
           "settings": {
-            "name": "White Sapphire",
-            "subtitle": "श्वेत पुखराज · Shwet Pukhraj",
-            "title": "White Sapphire | Shwet Pukhraj",
-            "description": "A luminous gemstone associated with Venus, the planet of beauty, harmony and refinement. Traditionally linked with love, creativity and a sense of balance.",
-            "reference_image": "https://kfgjewellers.com/cdn/shop/files/white-sapphire-overview.png?v=1790492512&width=1000",
-            "planet": "Venus · Shukra",
-            "metal": "Platinum or silver",
-            "finger": "Middle finger",
-            "provenance": "Sri Lanka · Madagascar",
-            "alignment": "Crown chakra",
-            "link": "/collections/all"
+            "name": "Green Aventurine",
+            "subtitle": "Stone of Opportunity & Luck",
+            "title": "Green Aventurine | Luck & Growth",
+            "description": "Soothing green Aventurine symbolizes fresh starts, good fortune and steady career growth. Paired with a calm heart-centred energy, it encourages optimism in new ventures.",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0872/6806/5368/files/1Pj9Me98wEQ_Lk10YKhYTEcxvAzXl3BcR_s0.png?v=1797934588",
+            "planet": "Luck · Growth",
+            "metal": "Opportunity, Growth & Good Fortune",
+            "finger": "Bracelets, Trees, Idols & Tumbles",
+            "provenance": "Soft dry cloth · Weekly Selenite recharge",
+            "alignment": "Heart Chakra (Anahata)",
+            "link": "/products/green-aventurine-bracelet-opportunity-growth-luck"
           }
         },
-        "stone_3z4gKx": {
+        "stone_tiger_eye": {
           "type": "stone",
           "settings": {
-            "name": "Hessonite",
-            "subtitle": "गोमेद · Gomed",
-            "title": "Hessonite | Gomed",
-            "description": "A warm honey-brown garnet traditionally associated with Rahu, clarity and steadiness.",
-            "reference_image": "https://kfgjewellers.com/cdn/shop/files/imgi_9_hessonite.jpg?v=1789799840&width=1000",
-            "planet": "Rahu",
-            "metal": "Silver / Ashtadhatu",
-            "finger": "Middle Finger (Madhyama)",
-            "provenance": "Sri Lanka (Ceylon), India",
-            "alignment": "Muladhara (Root Chakra)",
-            "link": "/collections/all"
+            "name": "Tiger Eye",
+            "subtitle": "Stone of Courage & Focus",
+            "title": "Tiger Eye | Courage & Focus",
+            "description": "Silky golden-brown Tiger Eye steadies the mind under pressure and strengthens willpower. A grounded daily companion for decisive action, focus and fearless leadership.",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0872/6806/5368/files/1iiQb0DRRJXw8v5KsfJ_9E16cW5UlTJ6X_s0.png?v=1797934593",
+            "planet": "Courage · Focus",
+            "metal": "Confidence, Willpower & Clarity",
+            "finger": "Round & Oval Bracelets, Tumbles",
+            "provenance": "Wipe dry · Avoid chemicals & abrasion",
+            "alignment": "Solar Plexus (Manipura)",
+            "link": "/products/tiger-eye-bracelet-courage-focus-confidence"
           }
         },
-        "stone_RAi8Cg": {
+        "stone_tourmaline": {
           "type": "stone",
           "settings": {
-            "name": "Cat's Eye",
-            "subtitle": "लहसुनिया · Lehsunia",
-            "title": "Cat's Eye | Lehsunia",
-            "description": "Recognised by its luminous band, Cat’s Eye is traditionally associated with Ketu and spiritual awareness.",
-            "reference_image": "https://kfgjewellers.com/cdn/shop/files/imgi_6_cats-eye.jpg?v=1789799839&width=1000",
-            "planet": "Ketu",
-            "metal": "Silver / Panchdhatu",
-            "finger": "Middle or Little Finger",
-            "provenance": "Sri Lanka, Southern India",
-            "alignment": "Sahasrara (Crown Intuition)",
-            "link": "/collections/all"
+            "name": "Black Tourmaline",
+            "subtitle": "Stone of Protection & Grounding",
+            "title": "Black Tourmaline | Protection",
+            "description": "Deep striated Black Tourmaline is revered as the ultimate protective stone — traditionally used to shield against negativity, maintain healthy boundaries and keep you grounded.",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0872/6806/5368/files/1pteXrNL81Dgk8j4BqeTlJrJMmLnjOYF5_s0.png?v=1797934592",
+            "planet": "Shield · Grounding",
+            "metal": "Protection, Stability & Boundaries",
+            "finger": "Bracelets, Raw Stones & Hangings",
+            "provenance": "Keep dry · Cleanse with sound or incense",
+            "alignment": "Root Chakra (Muladhara)",
+            "link": "/products/black-tourmaline-bracelet-protection-grounding-stability"
           }
         },
-        "stone_8mhFW4": {
+        "stone_clear_quartz": {
           "type": "stone",
           "settings": {
-            "name": "Pearl",
-            "subtitle": "मोती · Moti",
-            "title": "Pearl | Moti",
-            "description": "A lustrous organic gem traditionally associated with the Moon, calmness and emotional balance.",
-            "reference_image": "https://kfgjewellers.com/cdn/shop/files/imgi_10_pearl.jpg?v=1789799839&width=1000",
-            "planet": "Moon · Chandra",
-            "metal": "Pure Silver",
-            "finger": "Little Finger (Kanishthika)",
-            "provenance": "Basra, South Sea, Japan",
-            "alignment": "Svadhisthana (Emotional Peace)",
-            "link": "/collections/all"
+            "name": "Clear Quartz",
+            "subtitle": "Sphatik · The Master Healer",
+            "title": "Clear Quartz | Sphatik Clarity",
+            "description": "Pure, luminous Clear Quartz (Sphatik) amplifies intention, brings mental clarity and boosts the energy of every crystal it is paired with — suited for daily wear and sacred altars.",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0872/6806/5368/files/1CSbFT7AKEo25XTiM41wNT7pUeHbZE4cB_s0.png?v=1797934597",
+            "planet": "Purity · Amplification",
+            "metal": "Clarity, Focus & Positive Amplification",
+            "finger": "Bracelets, Sphatik Shivling & Tumbles",
+            "provenance": "Soft dry cloth · Pairs with any stone",
+            "alignment": "Crown Chakra (Sahasrara)",
+            "link": "/products/clear-quartz-bracelet-clarity-focus-intention"
           }
         },
-        "stone_4phLnj": {
+        "stone_lapis": {
           "type": "stone",
           "settings": {
-            "name": "Opal",
-            "subtitle": "ओपल · Opal",
-            "title": "Opal",
-            "description": "Known for its play of colour, opal is traditionally associated with Venus, beauty and creativity.",
-            "reference_image": "https://kfgjewellers.com/cdn/shop/files/imgi_11_opal.jpg?v=1789799839&width=1000",
-            "planet": "Venus · Shukra",
-            "metal": "Silver / White Gold / Platinum",
-            "finger": "Ring or Middle Finger",
-            "provenance": "Australia, Ethiopia",
-            "alignment": "Crown & Heart Harmony",
-            "link": "/collections/all"
+            "name": "Lapis Lazuli",
+            "subtitle": "Stone of Wisdom & Truth",
+            "title": "Lapis Lazuli | Wisdom & Expression",
+            "description": "Royal indigo Lapis Lazuli with subtle natural gold flecks inspires honest communication, deeper learning and confident self-expression.",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0872/6806/5368/files/1T3xQp36EnrJHIU_vJQxeI6tdG7r7MZbx_s0.png?v=1797934599",
+            "planet": "Wisdom · Truth",
+            "metal": "Expression, Insight & Confidence",
+            "finger": "Round & Oval Bracelets, Pendants",
+            "provenance": "Avoid water & acids · Sound cleansing",
+            "alignment": "Throat & Third Eye Chakra",
+            "link": "/products/lapis-lazuli-bracelet-wisdom-truth-expression"
           }
         },
-        "stone_wKMDyd": {
+        "stone_selenite": {
           "type": "stone",
           "settings": {
-            "name": "Red Coral",
-            "subtitle": "मूंगा · Moonga",
-            "title": "Red Coral | Moonga",
-            "description": "A red organic gem traditionally associated with Mars, courage and vitality.",
-            "reference_image": "https://kfgjewellers.com/cdn/shop/files/imgi_12_red-coral.jpg?v=1789799839&width=1000",
-            "planet": "Mars · Mangal",
-            "metal": "Gold / Copper",
-            "finger": "Ring Finger (Anamika)",
-            "provenance": "Italy (Mediterranean), Japan",
-            "alignment": "Muladhara (Vitality & Courage)",
-            "link": "/collections/all"
+            "name": "Selenite",
+            "subtitle": "Stone of Cleansing & Renewal",
+            "title": "Selenite | Crystal Cleansing",
+            "description": "Luminous satin-white Selenite is the cornerstone of crystal care — used as charging plates and bowls to rest, cleanse and recharge your bracelets and pocket stones overnight.",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0872/6806/5368/files/1vGAOJ2cFfcljsg-sUt7GAvVq4r6LKk2G_s0.png?v=1797934704",
+            "planet": "Cleansing · Renewal",
+            "metal": "Crystal Charging, Peace & Clarity",
+            "finger": "Charging Plates, Shri Yantra & Bowls",
+            "provenance": "Keep completely dry · Water-sensitive",
+            "alignment": "Crown Chakra (Sahasrara)",
+            "link": "/products/selenite-round-charging-plate"
           }
         },
-        "stone_zPftWW": {
+        "stone_malachite": {
           "type": "stone",
           "settings": {
-            "name": "Navratna",
-            "subtitle": "नवरत्न · Navratna",
-            "title": "Navratna",
-            "description": "A traditional combination of nine gems representing the nine celestial influences of Vedic astrology.",
-            "reference_image": "https://kfgjewellers.com/cdn/shop/files/imgi_13_navratana.jpg?v=1789799839&width=1000",
-            "planet": "Nine planets · Navagraha",
-            "metal": "Yellow Gold",
-            "finger": "Ring Finger",
-            "provenance": "Sri Lanka, Myanmar, Zambia",
-            "alignment": "Nine Planetary Alignment",
-            "link": "/collections/all"
+            "name": "Malachite",
+            "subtitle": "Stone of Transformation",
+            "title": "Malachite | Growth & Renewal",
+            "description": "Admired for its rich green natural banding, Malachite symbolizes courageous transformation, releasing limiting habits and stepping into personal growth with clarity.",
+            "reference_image": "https://cdn.shopify.com/s/files/1/0872/6806/5368/files/13gtgcsCDAKVATW6IQDG59U4Sk1BIwTjJ_s0.png?v=1797934610",
+            "planet": "Change · Courage",
+            "metal": "Transformation, Growth & Boundaries",
+            "finger": "Natural Bracelets & Raw Specimens",
+            "provenance": "Keep dry · Never place in water",
+            "alignment": "Heart Chakra (Anahata)",
+            "link": "/products/malachite-bracelet-transformation-growth-boundaries"
           }
         }
       },
       "block_order": [
-        "stone_LdmLTr",
-        "stone_dGHi3P",
-        "stone_PAxb4t",
-        "stone_pyWqAP",
-        "stone_hderQm",
-        "stone_3z4gKx",
-        "stone_RAi8Cg",
-        "stone_8mhFW4",
-        "stone_4phLnj",
-        "stone_wKMDyd",
-        "stone_zPftWW"
+        "stone_pyrite",
+        "stone_rose_quartz",
+        "stone_amethyst",
+        "stone_citrine",
+        "stone_aventurine",
+        "stone_tiger_eye",
+        "stone_tourmaline",
+        "stone_clear_quartz",
+        "stone_lapis",
+        "stone_selenite",
+        "stone_malachite"
       ],
       "name": "Know your stones",
       "settings": {
-        "eyebrow": "Gemstone education",
+        "eyebrow": "Crystal guide",
         "heading": "Know your stones",
         "show_heading_highlight": true,
         "heading_highlight_color": "#fbe3e3",
         "heading_highlight_height": 30,
-        "description": "<p>Discover the nine sacred astrological gemstones, their planetary influences and traditional Vedic significance.</p>",
+        "description": "<p>Explore the natural crystals in our collection — their chakras, daily intentions, available forms, and care rituals.</p>",
         "heading_alignment": "left",
         "layout": "left",
         "background": "#fffaf5",
@@ -1288,12 +1288,12 @@
         "padding_bottom": 90,
         "mobile_padding": 49,
         "show_chapter": true,
-        "chapter_label": "Monograph",
-        "metal_label": "Sacred Metal",
-        "finger_label": "Wearing Finger",
-        "provenance_label": "Notable Provenance",
-        "alignment_label": "Vedic Alignment",
-        "cta_label": "Explore stone"
+        "chapter_label": "Crystal Guide",
+        "metal_label": "Key Intention",
+        "finger_label": "Available Forms",
+        "provenance_label": "Care & Cleansing",
+        "alignment_label": "Chakra Alignment",
+        "cta_label": "Shop this crystal"
       }
     },
     "shop_by_shape_77f6Ca": {
