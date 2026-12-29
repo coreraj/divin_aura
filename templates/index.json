@@ -212,9 +212,9 @@
           "settings": {
             "title": "Taurus",
             "image": "shopify://shop_images/Taurus_Vrishabha.png",
-            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_5_beaa4bb6-d10b-43c9-8590-ec1486d0f9ca.png?v=1772173463&width=234",
-            "symbol": "♉",
-            "collection": "",
+            "reference_image": "",
+            "symbol": "",
+            "collection": "vrishabh-rashi-taurus",
             "link": ""
           }
         },
