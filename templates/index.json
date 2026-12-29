@@ -289,9 +289,9 @@
           "settings": {
             "title": "Sagittarius",
             "image": "shopify://shop_images/Sagittarius_Dhanu.png",
-            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_3_754f68c2-4725-4b27-b714-80249c72742f.png?v=1772174686&width=234",
-            "symbol": "♐",
-            "collection": "",
+            "reference_image": "",
+            "symbol": "",
+            "collection": "dhanu-rashi-sagittarius",
             "link": ""
           }
         },
