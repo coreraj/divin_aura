@@ -311,9 +311,9 @@
           "settings": {
             "title": "Aquarius",
             "image": "shopify://shop_images/Aquarius_Kumbha.png",
-            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_7_1.png?v=1772174304&width=234",
-            "symbol": "♒",
-            "collection": "",
+            "reference_image": "",
+            "symbol": "",
+            "collection": "kumbh-rashi-aquarius",
             "link": ""
           }
         },
@@ -322,9 +322,9 @@
           "settings": {
             "title": "Pisces",
             "image": "shopify://shop_images/Pisces_Meena.png",
-            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_4_b8846cf8-cf66-4ac9-9d18-f3f0f2b34ddd.png?v=1772174645&width=234",
-            "symbol": "♓",
-            "collection": "",
+            "reference_image": "",
+            "symbol": "",
+            "collection": "meen-rashi-pisces",
             "link": ""
           }
         }
