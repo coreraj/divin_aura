@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "about_us": {
@@ -103,7 +112,7 @@
       ],
       "settings": {
         "hero_eyebrow": "OUR STORY · DIVINE AURA",
-        "hero_heading_prefix": "Rooted in Vedic Wisdom, Crafted for ",
+        "hero_heading_prefix": "Rooted in Vedic Wisdom, Crafted for",
         "hero_heading_highlight": "Modern Alignment.",
         "hero_heading_suffix": "",
         "hero_lead": "Divine Aura brings authentic, lab-certified natural crystals, gemstones, and sacred spiritual tools to everyday life — thoughtfully sourced, Vedic-energized, and guided by honest purpose.",
@@ -111,20 +120,21 @@
         "hero_cta1_url": "/collections/all",
         "hero_cta2_label": "Check Certificate",
         "hero_cta2_url": "/pages/check-certificate",
+        "hero_image": "shopify://shop_images/1HIbLtywrh1yRrV65d1o_GPd6cfZztd19_s0.png",
         "hero_badge": "100% Natural · Lab Certified",
         "show_story": true,
         "story_eyebrow": "THE DIVINE AURA PHILOSOPHY",
-        "story_heading_prefix": "Real energy begins with ",
+        "story_heading_prefix": "Real energy begins with",
         "story_heading_highlight": "uncompromised purity.",
         "story_heading_suffix": "",
         "story_body": "<p>We started Divine Aura with a simple belief: spiritual wellness should never require guesswork. Too many crystals and gemstones in the market are heat-treated, dyed, or synthetic — stripping away the very authenticity people seek.</p><p>Every bracelet, Rudraksha, pyramid, and gemstone we curate is hand-selected for natural quality, verified with transparent certification, and energized through traditional Vedic rituals before it reaches your hands.</p>",
         "story_points": "100% Natural Untreated Stones\nVedic Energized Before Dispatch\nTransparent Lab Certification\nEthically Sourced Origins",
         "pillars_eyebrow": "WHY DIVINE AURA",
-        "pillars_heading_prefix": "Built on trust, guided by ",
+        "pillars_heading_prefix": "Built on trust, guided by",
         "pillars_heading_highlight": "intention.",
         "pillars_lead": "Four standards we follow on every single piece that leaves our studio.",
         "process_eyebrow": "FROM EARTH TO YOUR AURA",
-        "process_heading_prefix": "How every piece is ",
+        "process_heading_prefix": "How every piece is",
         "process_heading_highlight": "prepared.",
         "process_lead": "Careful selection, independent testing, and mindful energization at every step.",
         "show_quote": true,
