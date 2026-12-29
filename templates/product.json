@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -125,7 +134,11 @@
         },
         "da_price": {
           "type": "price",
-          "settings": {}
+          "settings": {
+            "show_compare": true,
+            "show_saving": true,
+            "show_percent": true
+          }
         },
         "da_offer": {
           "type": "offer",
@@ -156,12 +169,17 @@
         },
         "da_quantity": {
           "type": "quantity",
-          "settings": {}
+          "settings": {
+            "quantity_label": "QUANTITY",
+            "initial_quantity": 1
+          }
         },
         "da_buy_buttons": {
           "type": "buy_buttons",
           "settings": {
-            "show_buy_now": false
+            "show_buy_now": false,
+            "add_label": "ADD TO CART",
+            "sold_out_label": "SOLD OUT"
           }
         },
         "da_builder": {
@@ -170,7 +188,8 @@
             "builder_badge": "NEW",
             "builder_title": "Build your own set",
             "builder_subtitle": "Pair your favorite crystals",
-            "builder_link": ""
+            "builder_link": "",
+            "builder_products": []
           }
         },
         "da_bundle": {
@@ -224,7 +243,10 @@
         "da_description": {
           "type": "description",
           "settings": {
-            "description_heading": ""
+            "description_heading": "",
+            "overview_content": "",
+            "overview_metafield": "custom.product_overview",
+            "fallback_full_description": false
           }
         },
         "accordion_abmbx7": {
@@ -294,6 +316,7 @@
       ],
       "name": "Divine Aura PDP blocks",
       "settings": {
+        "block_layout": true,
         "preview_product": "",
         "max_width": 1440,
         "gallery_width": 64,
@@ -342,8 +365,7 @@
         "bundle_products": [],
         "show_description": true,
         "description_heading": "",
-        "note": "",
-        "block_layout": true
+        "note": ""
       }
     },
     "related-products": {
@@ -351,8 +373,8 @@
       "settings": {
         "heading": "Other industry favorites",
         "heading_size": "h2",
-        "products_to_show": 5,
-        "columns_desktop": 5,
+        "products_to_show": 4,
+        "columns_desktop": 4,
         "columns_mobile": "2",
         "color_scheme": "scheme-1",
         "image_ratio": "adapt",
