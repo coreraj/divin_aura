@@ -13,7 +13,17 @@
       for candidate in section.blocks
         if candidate.type == 'rh_menu' and candidate.settings.enabled
           assign target_clean = candidate.settings.target_link | strip | downcase
+          assign target_exists = false
           if target_clean != blank
+            for ml in links
+              assign ml_clean = ml.title | strip | downcase
+              if ml_clean == target_clean
+                assign target_exists = true
+                break
+              endif
+            endfor
+          endif
+          if target_exists
             if title_clean == target_clean
               assign matched = candidate
               break

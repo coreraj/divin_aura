@@ -100,7 +100,7 @@
           "type": "rh_menu",
           "settings": {
             "enabled": true,
-            "target_link": "Gemstones",
+            "target_link": "",
             "position": 2,
             "show_gems": true,
             "gems_title": "Shop by Natural Gemstone",

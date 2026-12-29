@@ -4,11 +4,21 @@
   assign position = b.position | default: 0
   assign active = false
   if b.enabled and section.settings.menu.links != blank
+    assign target_found_in_menu = false
+    if target_clean != blank
+      for l in section.settings.menu.links
+        assign l_clean = l.title | strip | downcase
+        if l_clean == target_clean
+          assign target_found_in_menu = true
+          break
+        endif
+      endfor
+    endif
     for link in section.settings.menu.links
       assign link_clean = link.title | strip | downcase
       assign link_pos = forloop.index
       assign link_matches = false
-      if target_clean != blank
+      if target_found_in_menu
         if link_clean == target_clean
           assign link_matches = true
         endif
@@ -19,8 +29,18 @@
         for item in section.blocks
           if item.type == 'rh_menu' and item.settings.enabled
             assign item_target = item.settings.target_link | strip | downcase
-            assign item_matches = false
+            assign item_target_exists = false
             if item_target != blank
+              for ml in section.settings.menu.links
+                assign ml_clean = ml.title | strip | downcase
+                if ml_clean == item_target
+                  assign item_target_exists = true
+                  break
+                endif
+              endfor
+            endif
+            assign item_matches = false
+            if item_target_exists
               if link_clean == item_target
                 assign item_matches = true
               endif
@@ -187,16 +207,15 @@
     {
       "type": "text",
       "id": "target_link",
-      "label": "Menu link name",
-      "info": "Enter the exact name of the link from your selected Header menu (e.g. Gemstones). Leave blank to match by position below.",
-      "default": "Gemstones"
+      "label": "Menu link name (optional)",
+      "info": "Enter the exact name of a link from your selected Header menu (e.g. Gemstones). If blank or not found, uses the Menu link position below."
     },
     {
       "type": "number",
       "id": "position",
-      "label": "Menu link position (fallback)",
-      "info": "Used only if Menu link name is left blank (1 = 1st link, 2 = 2nd link, etc.).",
-      "default": 1
+      "label": "Menu link position",
+      "info": "1 = 1st link, 2 = 2nd link, 3 = 3rd link in your selected Header menu.",
+      "default": 2
     },
     {
       "type": "header",
