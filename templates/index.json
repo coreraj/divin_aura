@@ -601,54 +601,6 @@
     "shop_by_intention_J8tRCY": {
       "type": "shop-by-intention",
       "blocks": {
-        "category_DqecJt": {
-          "type": "category",
-          "disabled": true,
-          "settings": {
-            "collection": "zodiac-rashi-bracelets",
-            "image": "shopify://shop_images/zodiac_Rashi.png",
-            "title": "{{ block.settings.collection.title }}",
-            "price_text": "",
-            "auto_price": false,
-            "link": ""
-          }
-        },
-        "category_aGA7qE": {
-          "type": "category",
-          "disabled": true,
-          "settings": {
-            "collection": "intention-bracelets",
-            "image": "shopify://shop_images/Intention.png",
-            "title": "{{ block.settings.collection.title }}",
-            "price_text": "",
-            "auto_price": false,
-            "link": ""
-          }
-        },
-        "category_yCNJgJ": {
-          "type": "category",
-          "disabled": true,
-          "settings": {
-            "collection": "oval-faceted-bracelets",
-            "image": "shopify://shop_images/Oval.png",
-            "title": "{{ block.settings.collection.title }}",
-            "price_text": "",
-            "auto_price": false,
-            "link": ""
-          }
-        },
-        "category_zyhPkq": {
-          "type": "category",
-          "disabled": true,
-          "settings": {
-            "collection": "crystal-bracelets",
-            "image": "shopify://shop_images/Crystal.png",
-            "title": "{{ block.settings.collection.title }}",
-            "price_text": "",
-            "auto_price": false,
-            "link": ""
-          }
-        },
         "category_LrtWbB": {
           "type": "category",
           "settings": {
@@ -739,10 +691,6 @@
         }
       },
       "block_order": [
-        "category_DqecJt",
-        "category_aGA7qE",
-        "category_yCNJgJ",
-        "category_zyhPkq",
         "category_LrtWbB",
         "category_YGAmjj",
         "category_wzhnTX",
@@ -1639,8 +1587,8 @@
     "astrology_trust_strip_r976UF",
     "divineaura_shop_by_rashi_i79gWf",
     "shop_by_intention_trT3Yz",
-    "shop_by_intention_J8tRCY",
     "divineaura_product_cards_VLAnUk",
+    "shop_by_intention_J8tRCY",
     "divineaura_collection_tabs_TVU86a",
     "gemstone_education_AHaNW8",
     "shop_by_shape_77f6Ca",
