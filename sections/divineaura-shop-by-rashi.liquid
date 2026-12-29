@@ -1,4 +1,21 @@
 {% comment %} DivineAura – Shop by Your Rashi. Standalone, configurable section. {% endcomment %}
+{% liquid
+  assign image_shape = section.settings.image_shape | default: 'card'
+  assign image_ratio = section.settings.image_aspect_ratio | default: 'auto'
+  assign image_fit = section.settings.image_fit | default: 'contain'
+  assign fill_card_width = section.settings.fill_card_width
+  if fill_card_width == nil
+    assign fill_card_width = true
+  endif
+  assign show_labels = section.settings.show_labels
+  if show_labels == nil
+    assign show_labels = true
+  endif
+  assign show_dividers = section.settings.show_dividers
+  if show_dividers == nil
+    assign show_dividers = false
+  endif
+%}
 {% style %}
   #DaRashi-{{ section.id }} {
     --dr-bg: {{ section.settings.background }};
@@ -10,6 +27,7 @@
     --dr-circle: {{ section.settings.circle_bg }};
     --dr-card: {{ section.settings.card_width }}px;
     --dr-size: {{ section.settings.icon_size }}px;
+    --dr-radius: {% if image_shape == 'circle' %}50%{% else %}{{ section.settings.image_radius | default: 4 }}px{% endif %};
     --dr-gutter: 24px;
     --dr-heading-gap: {{ section.settings.heading_gap_desktop | default: 32 }}px;
     --dr-dots-gap: {{ section.settings.dots_gap_desktop | default: 24 }}px;
@@ -61,15 +79,37 @@
     box-decoration-break:clone;
   }
 
-  #DaRashi-{{ section.id }} .dr-row { display:flex; flex-wrap:nowrap; gap:0; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity; cursor:grab; padding:3px 0 4px; margin:0; list-style:none; direction:ltr; }
+  #DaRashi-{{ section.id }} .dr-row { display:flex; flex-wrap:nowrap; gap:0; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity; cursor:grab; padding:6px 0 10px; margin:0; list-style:none; direction:ltr; }
   #DaRashi-{{ section.id }} .dr-row::-webkit-scrollbar { display:none; }
   #DaRashi-{{ section.id }} .dr-row.is-dragging { cursor:grabbing; scroll-snap-type:none; scroll-behavior:auto; }
-  #DaRashi-{{ section.id }} .dr-card { flex:0 0 var(--dr-card); width:var(--dr-card); min-width:0; text-align:center; padding:0 8px; border-right:1px solid var(--dr-line); scroll-snap-align:start; user-select:none; -webkit-user-select:none; margin:0; }
+  #DaRashi-{{ section.id }} .dr-card { flex:0 0 var(--dr-card); width:var(--dr-card); min-width:0; text-align:center; padding:0 8px; border-right:{% if show_dividers %}1px solid var(--dr-line){% else %}0{% endif %}; scroll-snap-align:start; user-select:none; -webkit-user-select:none; margin:0; }
   #DaRashi-{{ section.id }} .dr-card:last-child { border-right:0; }
   #DaRashi-{{ section.id }} .dr-row.is-centered { justify-content:center; cursor:default; }
   #DaRashi-{{ section.id }} .dr-link { display:block; text-decoration:none; color:inherit; width:100%; }
-  #DaRashi-{{ section.id }} .dr-circle { position:relative; display:grid; place-items:center; width:min(var(--dr-size),100%); aspect-ratio:1; margin:0 auto; border-radius:50%; overflow:hidden; background:var(--dr-circle); transition:transform .18s ease; }
-  #DaRashi-{{ section.id }} .dr-circle img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; border-radius:50%; pointer-events:none; }
+  #DaRashi-{{ section.id }} .dr-circle {
+    position:relative;
+    display:grid;
+    place-items:center;
+    width:{% if image_shape == 'card' and fill_card_width %}100%{% else %}min(var(--dr-size),100%){% endif %};
+    {% if image_shape == 'circle' %}
+      aspect-ratio:1;
+    {% elsif image_ratio != 'auto' %}
+      aspect-ratio:{{ image_ratio }};
+    {% endif %}
+    margin:0 auto;
+    border-radius:var(--dr-radius);
+    overflow:hidden;
+    background:var(--dr-circle);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  {% if image_shape == 'card' and image_ratio == 'auto' %}
+    #DaRashi-{{ section.id }} .dr-circle:not(.has-img) { aspect-ratio:3 / 4; }
+    #DaRashi-{{ section.id }} .dr-circle.has-img { display:block; background:transparent; }
+    #DaRashi-{{ section.id }} .dr-circle.has-img img { position:relative; width:100%; height:auto; object-fit:contain; display:block; border-radius:var(--dr-radius); pointer-events:none; }
+  {% else %}
+    #DaRashi-{{ section.id }} .dr-circle img { position:absolute; inset:0; width:100%; height:100%; object-fit:{% if image_shape == 'circle' %}cover{% else %}{{ image_fit }}{% endif %}; display:block; border-radius:var(--dr-radius); pointer-events:none; }
+  {% endif %}
+  #DaRashi-{{ section.id }} .dr-circle.has-img .dr-symbol { display:none; }
   #DaRashi-{{ section.id }} .dr-symbol { font-family:Georgia,serif; font-size:calc(var(--dr-size) * .55); color:var(--dr-accent); line-height:1; }
 
   /* Rashi labels – matching DivineAura product card names */
@@ -89,7 +129,7 @@
   #DaRashi-{{ section.id }} .dr-dot[aria-current=true] { width:36px; background:var(--dr-accent); }
   #DaRashi-{{ section.id }} :is(a,button):focus-visible { outline:2px solid var(--dr-accent); outline-offset:2px; }
   #DaRashi-{{ section.id }} .dr-link:focus-visible { outline-offset:-2px; }
-  @media (hover:hover) { #DaRashi-{{ section.id }} a.dr-link:hover .dr-circle { transform:translateY(-2px); } #DaRashi-{{ section.id }} a.dr-link:hover .dr-name { color:var(--dr-accent); } }
+  @media (hover:hover) { #DaRashi-{{ section.id }} a.dr-link:hover .dr-circle { transform:translateY(-3px); {% if image_shape == 'card' %}box-shadow:0 8px 18px rgba(88,40,8,.14);{% endif %} } #DaRashi-{{ section.id }} a.dr-link:hover .dr-name { color:var(--dr-accent); } }
 
   @media(max-width:850px) {
     #DaRashi-{{ section.id }} { --dr-gutter:18px; }
@@ -152,22 +192,26 @@
             assign card_title = block.settings.title | default: 'Rashi'
             assign card_url = block.settings.link | default: block.settings.collection.url
             assign image_alt = block.settings.image.alt | default: card_title
+            assign has_image = false
+            if block.settings.image != blank or block.settings.reference_image != blank
+              assign has_image = true
+            endif
           %}
           <li class="dr-card" data-block-id="{{ block.id }}" {{ block.shopify_attributes }}>
             {% if card_url != blank -%}
-              <a class="dr-link" href="{{ card_url }}" draggable="false">
+              <a class="dr-link" href="{{ card_url }}" draggable="false"{% unless show_labels %} aria-label="{{ card_title | escape }}"{% endunless %}>
             {%- else %}
               <div class="dr-link">
             {% endif %}
-            <span class="dr-circle">
+            <span class="dr-circle{% if has_image %} has-img{% endif %}">
               <span class="dr-symbol" aria-hidden="true">{{ block.settings.symbol | default: '✧' | escape }}</span>
               {% if block.settings.image != blank %}
                 {{
                   block.settings.image
-                  | image_url: width: 360
+                  | image_url: width: 600
                   | image_tag:
-                    widths: '78, 120, 156, 234, 360',
-                    sizes: '120px',
+                    widths: '160, 240, 360, 480, 600',
+                    sizes: '(max-width: 767px) 33vw, 220px',
                     loading: 'lazy',
                     alt: image_alt,
                     draggable: 'false'
@@ -184,7 +228,9 @@
                 >
               {% endif %}
             </span>
-            <span class="dr-name">{{ card_title | escape }}</span>
+            {% if show_labels %}
+              <span class="dr-name">{{ card_title | escape }}</span>
+            {% endif %}
             {% if card_url != blank %}</a>{% else %}</div>{% endif %}
           </li>
         {% endfor %}
@@ -324,6 +370,7 @@
           this.querySelectorAll('.dr-circle img').forEach((img) => {
             const fail = () => {
               img.style.display = 'none';
+              img.closest('.dr-circle')?.classList.remove('has-img');
             };
             img.addEventListener('error', fail, { signal });
             if (img.complete && !img.naturalWidth) fail();
@@ -499,6 +546,97 @@
     },
     {
       "type": "header",
+      "content": "Image display"
+    },
+    {
+      "type": "select",
+      "id": "image_shape",
+      "label": "Image shape",
+      "options": [
+        {
+          "value": "card",
+          "label": "Card (no circle crop)"
+        },
+        {
+          "value": "circle",
+          "label": "Circle"
+        }
+      ],
+      "default": "card"
+    },
+    {
+      "type": "select",
+      "id": "image_aspect_ratio",
+      "label": "Card aspect ratio",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Original (no cropping)"
+        },
+        {
+          "value": "3 / 4",
+          "label": "Portrait (3:4)"
+        },
+        {
+          "value": "4 / 5",
+          "label": "Portrait (4:5)"
+        },
+        {
+          "value": "1 / 1",
+          "label": "Square (1:1)"
+        }
+      ],
+      "default": "auto",
+      "info": "Original shows the complete uploaded image with zero cropping."
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Image fit (for fixed aspect ratios)",
+      "options": [
+        {
+          "value": "contain",
+          "label": "Show full image (no crop)"
+        },
+        {
+          "value": "cover",
+          "label": "Fill frame (crop to fit)"
+        }
+      ],
+      "default": "contain"
+    },
+    {
+      "type": "range",
+      "id": "image_radius",
+      "label": "Card corner radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "default": 4,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "fill_card_width",
+      "label": "Fill card width with image",
+      "default": true,
+      "info": "In Card shape, scales the image to fill the full card width instead of using the icon size sliders."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_labels",
+      "label": "Show Rashi name below image",
+      "default": true,
+      "info": "Turn off if your Rashi card images already include the name."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dividers",
+      "label": "Show vertical dividers between cards",
+      "default": false
+    },
+    {
+      "type": "header",
       "content": "Carousel layout"
     },
     {
@@ -523,9 +661,9 @@
       "id": "card_width",
       "label": "Desktop card width",
       "min": 90,
-      "max": 180,
+      "max": 260,
       "step": 2,
-      "default": 122,
+      "default": 160,
       "unit": "px"
     },
     {
@@ -533,7 +671,7 @@
       "id": "icon_size",
       "label": "Desktop icon size",
       "min": 48,
-      "max": 120,
+      "max": 240,
       "step": 2,
       "default": 78,
       "unit": "px"
@@ -543,7 +681,7 @@
       "id": "mobile_icon_size",
       "label": "Mobile icon size",
       "min": 40,
-      "max": 92,
+      "max": 160,
       "step": 2,
       "default": 64,
       "unit": "px"
@@ -553,6 +691,10 @@
       "id": "mobile_columns",
       "label": "Visible cards on mobile",
       "options": [
+        {
+          "value": "2",
+          "label": "2"
+        },
         {
           "value": "3",
           "label": "3"
@@ -566,7 +708,7 @@
           "label": "5"
         }
       ],
-      "default": "4"
+      "default": "3"
     },
     {
       "type": "checkbox",
