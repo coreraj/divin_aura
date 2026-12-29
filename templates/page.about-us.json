@@ -1,0 +1,156 @@
+{
+  "sections": {
+    "about_us": {
+      "type": "divineaura-about-us",
+      "blocks": {
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "50,000+",
+            "label": "Happy & Aligned Customers"
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "100%",
+            "label": "Natural & Lab-Certified"
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "value": "Vedic",
+            "label": "Energized Before Dispatch"
+          }
+        },
+        "stat_4": {
+          "type": "stat",
+          "settings": {
+            "value": "Pan-India",
+            "label": "Free & Insured Delivery"
+          }
+        },
+        "pillar_1": {
+          "type": "pillar",
+          "settings": {
+            "icon": "◇",
+            "title": "100% Natural & Certified",
+            "text": "Every crystal, gemstone, and Rudraksha is ethically sourced and backed by transparent authenticity certification."
+          }
+        },
+        "pillar_2": {
+          "type": "pillar",
+          "settings": {
+            "icon": "✦",
+            "title": "Vedic Energization",
+            "text": "Each piece is purified and energized following traditional Vedic practices before it is packed for you."
+          }
+        },
+        "pillar_3": {
+          "type": "pillar",
+          "settings": {
+            "icon": "☽",
+            "title": "Rashi & Intention Guided",
+            "text": "Curated around Vedic astrology, Rashi compatibility, and everyday intentions — from calm to prosperity."
+          }
+        },
+        "pillar_4": {
+          "type": "pillar",
+          "settings": {
+            "icon": "♡",
+            "title": "Honest Care & Support",
+            "text": "Clear guidance, 7-day easy returns, 30-day exchanges, and a dedicated team whenever you need help."
+          }
+        },
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "step_label": "Step 01",
+            "title": "Hand-Picked Sourcing",
+            "text": "We select natural, untreated crystals, beads, and gemstones directly from trusted origins for clarity and vibration."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "step_label": "Step 02",
+            "title": "Quality & Lab Verification",
+            "text": "Every batch undergoes strict visual inspection and lab authentication so you receive only genuine natural pieces."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "step_label": "Step 03",
+            "title": "Energization & Sacred Packing",
+            "text": "Before dispatch, your order is cleansed, energized, and placed in signature protective packaging ready to wear or gift."
+          }
+        }
+      },
+      "block_order": [
+        "stat_1",
+        "stat_2",
+        "stat_3",
+        "stat_4",
+        "pillar_1",
+        "pillar_2",
+        "pillar_3",
+        "pillar_4",
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "settings": {
+        "hero_eyebrow": "OUR STORY · DIVINE AURA",
+        "hero_heading_prefix": "Rooted in Vedic Wisdom, Crafted for ",
+        "hero_heading_highlight": "Modern Alignment.",
+        "hero_heading_suffix": "",
+        "hero_lead": "Divine Aura brings authentic, lab-certified natural crystals, gemstones, and sacred spiritual tools to everyday life — thoughtfully sourced, Vedic-energized, and guided by honest purpose.",
+        "hero_cta1_label": "Explore Collections",
+        "hero_cta1_url": "/collections/all",
+        "hero_cta2_label": "Check Certificate",
+        "hero_cta2_url": "/pages/check-certificate",
+        "hero_badge": "100% Natural · Lab Certified",
+        "show_story": true,
+        "story_eyebrow": "THE DIVINE AURA PHILOSOPHY",
+        "story_heading_prefix": "Real energy begins with ",
+        "story_heading_highlight": "uncompromised purity.",
+        "story_heading_suffix": "",
+        "story_body": "<p>We started Divine Aura with a simple belief: spiritual wellness should never require guesswork. Too many crystals and gemstones in the market are heat-treated, dyed, or synthetic — stripping away the very authenticity people seek.</p><p>Every bracelet, Rudraksha, pyramid, and gemstone we curate is hand-selected for natural quality, verified with transparent certification, and energized through traditional Vedic rituals before it reaches your hands.</p>",
+        "story_points": "100% Natural Untreated Stones\nVedic Energized Before Dispatch\nTransparent Lab Certification\nEthically Sourced Origins",
+        "pillars_eyebrow": "WHY DIVINE AURA",
+        "pillars_heading_prefix": "Built on trust, guided by ",
+        "pillars_heading_highlight": "intention.",
+        "pillars_lead": "Four standards we follow on every single piece that leaves our studio.",
+        "process_eyebrow": "FROM EARTH TO YOUR AURA",
+        "process_heading_prefix": "How every piece is ",
+        "process_heading_highlight": "prepared.",
+        "process_lead": "Careful selection, independent testing, and mindful energization at every step.",
+        "show_quote": true,
+        "quote_eyebrow": "OUR SACRED PROMISE",
+        "quote_text": "When you wear something natural, honest, and energized with intention, it becomes more than an accessory — it becomes a daily reminder of your own calm and strength.",
+        "quote_author": "DIVINE AURA STUDIO · REAL · AUTHENTIC · TRUSTED",
+        "quote_cta1_label": "Shop Bestsellers",
+        "quote_cta1_url": "/collections/all",
+        "quote_cta2_label": "Verify Certificate",
+        "quote_cta2_url": "/pages/check-certificate",
+        "background": "#fffaf5",
+        "card_bg": "#ffffff",
+        "text_color": "#2b1d19",
+        "muted_color": "#6f5e53",
+        "maroon_color": "#681b24",
+        "gold_color": "#b6955a",
+        "highlight_color": "#fbe3e3",
+        "radius": 14,
+        "use_custom_width": false,
+        "max_width": 1392,
+        "padding_top": 56,
+        "padding_bottom": 68
+      }
+    }
+  },
+  "order": [
+    "about_us"
+  ]
+}

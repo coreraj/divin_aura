@@ -1,0 +1,1274 @@
+{% comment %} Divine Aura — Pixel-perfect About Us section matching homepage design tokens. {% endcomment %}
+{%- liquid
+  assign s = section.settings
+  assign stat_blocks = section.blocks | where: 'type', 'stat'
+  assign pillar_blocks = section.blocks | where: 'type', 'pillar'
+  assign step_blocks = section.blocks | where: 'type', 'step'
+-%}
+
+{%- style -%}
+  #DAAbout-{{ section.id }} {
+    --da-bg: {{ s.background }};
+    --da-surface: {{ s.card_bg }};
+    --da-ink: {{ s.text_color }};
+    --da-muted: {{ s.muted_color }};
+    --da-maroon: {{ s.maroon_color }};
+    --da-gold: {{ s.gold_color }};
+    --da-highlight: {{ s.highlight_color }};
+    --da-border: rgba(182, 149, 90, 0.26);
+    --da-max: {% if s.use_custom_width %}{{ s.max_width }}px{% else %}1392px{% endif %};
+    --da-gutter: 24px;
+    --da-radius: {{ s.radius }}px;
+    background: var(--da-bg);
+    color: var(--da-ink);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  #DAAbout-{{ section.id }} *,
+  #DAAbout-{{ section.id }} *::before,
+  #DAAbout-{{ section.id }} *::after {
+    box-sizing: border-box;
+  }
+
+  @media screen and (max-width: 850px) {
+    #DAAbout-{{ section.id }} { --da-gutter: 18px; }
+  }
+  @media screen and (max-width: 767px) {
+    #DAAbout-{{ section.id }} { --da-gutter: 12px; }
+  }
+  @media screen and (max-width: 360px) {
+    #DAAbout-{{ section.id }} { --da-gutter: 8px; }
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-wrap {
+    width: calc(100% - var(--da-gutter) - var(--da-gutter));
+    max-width: var(--da-max);
+    margin-inline: auto;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-eyebrow {
+    margin: 0 0 10px;
+    color: var(--da-gold);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-h1,
+  #DAAbout-{{ section.id }} .da-ab-h2 {
+    margin: 0 0 14px;
+    color: var(--da-ink);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-h1 {
+    font-size: clamp(32px, 4.4vw, 54px);
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-h2 {
+    font-size: clamp(26px, 3.4vw, 42px);
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-hl {
+    padding-inline: 0.16em;
+    margin-inline: -0.16em;
+    background-image: linear-gradient(var(--da-highlight), var(--da-highlight));
+    background-repeat: no-repeat;
+    background-size: 100% 32%;
+    background-position: left bottom;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-lead {
+    margin: 0;
+    color: var(--da-muted);
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 58ch;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 26px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    cursor: pointer;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-btn--primary {
+    background: var(--da-maroon);
+    color: #fff;
+    border: 1px solid var(--da-maroon);
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-btn--primary:hover {
+    background: #52141c;
+    border-color: #52141c;
+    transform: translateY(-1px);
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-btn--ghost {
+    background: transparent;
+    color: var(--da-ink);
+    border: 1px solid var(--da-border);
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-btn--ghost:hover {
+    border-color: var(--da-gold);
+    color: var(--da-maroon);
+    transform: translateY(-1px);
+  }
+
+  /* ===== HERO ===== */
+  #DAAbout-{{ section.id }} .da-ab-hero {
+    padding: {{ s.padding_top }}px 0 48px;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(28px, 4.5vw, 68px);
+    align-items: center;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-media {
+    position: relative;
+    border-radius: var(--da-radius);
+    overflow: hidden;
+    background: linear-gradient(145deg, #f6ece0 0%, #ead8c3 100%);
+    border: 1px solid var(--da-border);
+    aspect-ratio: 4 / 4.4;
+    box-shadow: 0 20px 44px rgba(104, 27, 36, 0.08);
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 32px;
+    text-align: center;
+    color: var(--da-maroon);
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-placeholder svg {
+    width: 52px;
+    height: 52px;
+    color: var(--da-gold);
+    opacity: 0.85;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-placeholder span {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    color: var(--da-ink);
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-placeholder small {
+    font-size: 12px;
+    color: var(--da-muted);
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-badge {
+    position: absolute;
+    left: 18px;
+    bottom: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border-radius: 999px;
+    background: rgba(255, 250, 245, 0.94);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--da-border);
+    color: var(--da-maroon);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-badge i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--da-gold);
+    display: inline-block;
+  }
+
+  /* ===== STATS BAR ===== */
+  #DAAbout-{{ section.id }} .da-ab-stats {
+    padding: 12px 0 56px;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    padding: 26px 28px;
+    background: var(--da-surface);
+    border: 1px solid var(--da-border);
+    border-radius: var(--da-radius);
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-stat {
+    text-align: center;
+    padding: 6px 12px;
+    border-right: 1px solid var(--da-border);
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-stat:last-child {
+    border-right: 0;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-stat strong {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: clamp(24px, 2.6vw, 34px);
+    font-weight: 400;
+    color: var(--da-maroon);
+    line-height: 1.15;
+    margin-bottom: 4px;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-stat span {
+    display: block;
+    font-size: 12px;
+    color: var(--da-muted);
+    letter-spacing: 0.02em;
+  }
+
+  /* ===== STORY SPLIT ===== */
+  #DAAbout-{{ section.id }} .da-ab-story {
+    padding: 36px 0 68px;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-story-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(28px, 4.5vw, 68px);
+    align-items: center;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-story-media {
+    aspect-ratio: 4 / 3.8;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-rte {
+    color: var(--da-muted);
+    font-size: 14.5px;
+    line-height: 1.75;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-rte p {
+    margin: 0 0 14px;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-rte p:last-child {
+    margin-bottom: 0;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-checks {
+    list-style: none;
+    padding: 0;
+    margin: 22px 0 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 18px;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-checks li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--da-ink);
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-checks li span {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    border-radius: 50%;
+    background: #f5ebe0;
+    border: 1px solid var(--da-border);
+    color: var(--da-maroon);
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  /* ===== SECTION HEADINGS ===== */
+  #DAAbout-{{ section.id }} .da-ab-head {
+    max-width: 720px;
+    margin: 0 auto 38px;
+    text-align: center;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-head .da-ab-lead {
+    margin-inline: auto;
+  }
+
+  /* ===== PILLARS GRID ===== */
+  #DAAbout-{{ section.id }} .da-ab-pillars {
+    padding: 56px 0;
+    border-top: 1px solid var(--da-border);
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-pillar {
+    background: var(--da-surface);
+    border: 1px solid var(--da-border);
+    border-radius: var(--da-radius);
+    padding: 26px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-pillar:hover {
+    transform: translateY(-3px);
+    border-color: var(--da-gold);
+    box-shadow: 0 14px 28px rgba(104, 27, 36, 0.06);
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-pillar-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #faf3ea;
+    border: 1px solid var(--da-border);
+    color: var(--da-maroon);
+    display: grid;
+    place-items: center;
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-pillar h3 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: 400;
+    color: var(--da-ink);
+    line-height: 1.25;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-pillar p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--da-muted);
+  }
+
+  /* ===== PROCESS STEPS ===== */
+  #DAAbout-{{ section.id }} .da-ab-process {
+    padding: 56px 0 68px;
+    border-top: 1px solid var(--da-border);
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-step {
+    background: var(--da-surface);
+    border: 1px solid var(--da-border);
+    border-radius: var(--da-radius);
+    padding: 26px 24px;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-step-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--da-maroon);
+    color: #f5dfce;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-step h3 {
+    margin: 0 0 8px;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--da-ink);
+    line-height: 1.25;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-step p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--da-muted);
+  }
+
+  /* ===== PROMISE / QUOTE BANNER ===== */
+  #DAAbout-{{ section.id }} .da-ab-quote-sec {
+    padding: 0 0 {{ s.padding_bottom }}px;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-quote-box {
+    background: var(--da-maroon);
+    color: #f5dfce;
+    border-radius: calc(var(--da-radius) + 4px);
+    padding: clamp(34px, 5vw, 62px) clamp(22px, 5vw, 72px);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-quote-box::before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(213, 179, 91, 0.25);
+    border-radius: var(--da-radius);
+    pointer-events: none;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-quote-box .da-ab-eyebrow {
+    color: #d5b35b;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-quote-text {
+    margin: 0 auto 18px;
+    max-width: 780px;
+    font-family: Georgia, serif;
+    font-size: clamp(22px, 3vw, 34px);
+    font-weight: 400;
+    line-height: 1.3;
+    color: #fffaf5;
+    letter-spacing: -0.02em;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-quote-author {
+    margin: 0 0 26px;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #e4c17a;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-quote-box .da-ab-actions {
+    justify-content: center;
+    margin-top: 0;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-btn--gold {
+    background: #e4c17a;
+    color: #2b1d19;
+    border: 1px solid #e4c17a;
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-btn--gold:hover {
+    background: #efd293;
+    border-color: #efd293;
+    transform: translateY(-1px);
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-btn--light-outline {
+    background: transparent;
+    color: #f5dfce;
+    border: 1px solid rgba(245, 223, 206, 0.4);
+  }
+
+  #DAAbout-{{ section.id }} .da-ab-btn--light-outline:hover {
+    border-color: #e4c17a;
+    color: #fff;
+    transform: translateY(-1px);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media screen and (max-width: 989px) {
+    #DAAbout-{{ section.id }} .da-ab-hero-grid,
+    #DAAbout-{{ section.id }} .da-ab-story-grid {
+      grid-template-columns: 1fr;
+    }
+    #DAAbout-{{ section.id }} .da-ab-stats-grid,
+    #DAAbout-{{ section.id }} .da-ab-pillars-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    #DAAbout-{{ section.id }} .da-ab-stat:nth-child(2n) {
+      border-right: 0;
+    }
+    #DAAbout-{{ section.id }} .da-ab-steps-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media screen and (max-width: 600px) {
+    #DAAbout-{{ section.id }} .da-ab-hero {
+      padding: 28px 0 32px;
+    }
+    #DAAbout-{{ section.id }} .da-ab-stats-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 18px 14px;
+      gap: 12px;
+    }
+    #DAAbout-{{ section.id }} .da-ab-pillars-grid,
+    #DAAbout-{{ section.id }} .da-ab-checks {
+      grid-template-columns: 1fr;
+    }
+    #DAAbout-{{ section.id }} .da-ab-media {
+      aspect-ratio: 4 / 3.4;
+    }
+  }
+{%- endstyle -%}
+
+<div id="DAAbout-{{ section.id }}">
+  {%- comment -%} 1. HERO {%- endcomment -%}
+  <section class="da-ab-hero">
+    <div class="da-ab-wrap">
+      <div class="da-ab-hero-grid">
+        <div class="da-ab-hero-copy">
+          {% if s.hero_eyebrow != blank %}
+            <p class="da-ab-eyebrow">{{ s.hero_eyebrow | escape }}</p>
+          {% endif %}
+          <h1 class="da-ab-h1">
+            {{ s.hero_heading_prefix | escape }}
+            {% if s.hero_heading_highlight != blank %}
+              <span class="da-ab-hl">{{ s.hero_heading_highlight | escape }}</span>
+            {% endif %}
+            {{ s.hero_heading_suffix | escape }}
+          </h1>
+          {% if s.hero_lead != blank %}
+            <p class="da-ab-lead">{{ s.hero_lead | escape }}</p>
+          {% endif %}
+          <div class="da-ab-actions">
+            {% if s.hero_cta1_label != blank %}
+              <a class="da-ab-btn da-ab-btn--primary" href="{{ s.hero_cta1_url | default: routes.all_products_collection_url }}">
+                {{ s.hero_cta1_label | escape }} →
+              </a>
+            {% endif %}
+            {% if s.hero_cta2_label != blank %}
+              <a class="da-ab-btn da-ab-btn--ghost" href="{{ s.hero_cta2_url | default: '/pages/consultation' }}">
+                {{ s.hero_cta2_label | escape }}
+              </a>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="da-ab-media">
+          {% if s.hero_image != blank %}
+            {{
+              s.hero_image
+              | image_url: width: 1200
+              | image_tag:
+                loading: 'eager',
+                widths: '480, 720, 960, 1200',
+                sizes: '(max-width: 989px) 100vw, 45vw',
+                alt: s.hero_image.alt | default: s.hero_heading_prefix
+            }}
+          {% else %}
+            <div class="da-ab-placeholder">
+              <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                <path d="M9 8h22l7 10-18 17L2 18Z M2 18h36 M15 8l-3 10 8 17 8-17-3-10"/>
+              </svg>
+              <span>Divine Aura Editorial Visual</span>
+              <small>Upload your brand hero image in Theme Editor</small>
+            </div>
+          {% endif %}
+          {% if s.hero_badge != blank %}
+            <span class="da-ab-badge"><i></i>{{ s.hero_badge | escape }}</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} 2. STATS STRIP {%- endcomment -%}
+  {% if stat_blocks.size > 0 %}
+    <section class="da-ab-stats">
+      <div class="da-ab-wrap">
+        <div class="da-ab-stats-grid">
+          {% for block in stat_blocks %}
+            <div class="da-ab-stat" {{ block.shopify_attributes }}>
+              <strong>{{ block.settings.value | escape }}</strong>
+              <span>{{ block.settings.label | escape }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  {% endif %}
+
+  {%- comment -%} 3. OUR STORY SPLIT {%- endcomment -%}
+  {% if s.show_story %}
+    <section class="da-ab-story">
+      <div class="da-ab-wrap">
+        <div class="da-ab-story-grid">
+          <div class="da-ab-media da-ab-story-media">
+            {% if s.story_image != blank %}
+              {{
+                s.story_image
+                | image_url: width: 1100
+                | image_tag:
+                  loading: 'lazy',
+                  widths: '480, 720, 960, 1100',
+                  sizes: '(max-width: 989px) 100vw, 45vw',
+                  alt: s.story_image.alt | default: s.story_heading_prefix
+              }}
+            {% else %}
+              <div class="da-ab-placeholder">
+                <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                  <circle cx="20" cy="20" r="14"/><path d="M20 6v28M6 20h28M10 10l20 20M30 10L10 30"/>
+                </svg>
+                <span>Our Craft &amp; Vedic Heritage</span>
+                <small>Upload your story image in Theme Editor</small>
+              </div>
+            {% endif %}
+          </div>
+
+          <div class="da-ab-story-copy">
+            {% if s.story_eyebrow != blank %}
+              <p class="da-ab-eyebrow">{{ s.story_eyebrow | escape }}</p>
+            {% endif %}
+            <h2 class="da-ab-h2">
+              {{ s.story_heading_prefix | escape }}
+              {% if s.story_heading_highlight != blank %}
+                <span class="da-ab-hl">{{ s.story_heading_highlight | escape }}</span>
+              {% endif %}
+              {{ s.story_heading_suffix | escape }}
+            </h2>
+            {% if s.story_body != blank %}
+              <div class="da-ab-rte">{{ s.story_body }}</div>
+            {% endif %}
+            {% if s.story_points != blank %}
+              <ul class="da-ab-checks" role="list">
+                {% assign story_lines = s.story_points | newline_to_br | split: '<br />' %}
+                {% for line in story_lines %}
+                  {% assign clean = line | strip %}
+                  {% if clean != blank %}
+                    <li><span aria-hidden="true">✓</span>{{ clean | escape }}</li>
+                  {% endif %}
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </section>
+  {% endif %}
+
+  {%- comment -%} 4. FOUR PILLARS {%- endcomment -%}
+  {% if pillar_blocks.size > 0 %}
+    <section class="da-ab-pillars">
+      <div class="da-ab-wrap">
+        <div class="da-ab-head">
+          {% if s.pillars_eyebrow != blank %}
+            <p class="da-ab-eyebrow">{{ s.pillars_eyebrow | escape }}</p>
+          {% endif %}
+          <h2 class="da-ab-h2">
+            {{ s.pillars_heading_prefix | escape }}
+            {% if s.pillars_heading_highlight != blank %}
+              <span class="da-ab-hl">{{ s.pillars_heading_highlight | escape }}</span>
+            {% endif %}
+          </h2>
+          {% if s.pillars_lead != blank %}
+            <p class="da-ab-lead">{{ s.pillars_lead | escape }}</p>
+          {% endif %}
+        </div>
+
+        <div class="da-ab-pillars-grid">
+          {% for block in pillar_blocks %}
+            <article class="da-ab-pillar" {{ block.shopify_attributes }}>
+              {% if block.settings.icon != blank %}
+                <div class="da-ab-pillar-icon" aria-hidden="true">{{ block.settings.icon | escape }}</div>
+              {% endif %}
+              <h3>{{ block.settings.title | escape }}</h3>
+              <p>{{ block.settings.text | escape }}</p>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  {% endif %}
+
+  {%- comment -%} 5. PROCESS STEPS {%- endcomment -%}
+  {% if step_blocks.size > 0 %}
+    <section class="da-ab-process">
+      <div class="da-ab-wrap">
+        <div class="da-ab-head">
+          {% if s.process_eyebrow != blank %}
+            <p class="da-ab-eyebrow">{{ s.process_eyebrow | escape }}</p>
+          {% endif %}
+          <h2 class="da-ab-h2">
+            {{ s.process_heading_prefix | escape }}
+            {% if s.process_heading_highlight != blank %}
+              <span class="da-ab-hl">{{ s.process_heading_highlight | escape }}</span>
+            {% endif %}
+          </h2>
+          {% if s.process_lead != blank %}
+            <p class="da-ab-lead">{{ s.process_lead | escape }}</p>
+          {% endif %}
+        </div>
+
+        <div class="da-ab-steps-grid">
+          {% for block in step_blocks %}
+            <div class="da-ab-step" {{ block.shopify_attributes }}>
+              <span class="da-ab-step-pill">{{ block.settings.step_label | default: 'Step' | escape }}</span>
+              <h3>{{ block.settings.title | escape }}</h3>
+              <p>{{ block.settings.text | escape }}</p>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  {% endif %}
+
+  {%- comment -%} 6. PROMISE / QUOTE BANNER {%- endcomment -%}
+  {% if s.show_quote %}
+    <section class="da-ab-quote-sec">
+      <div class="da-ab-wrap">
+        <div class="da-ab-quote-box">
+          {% if s.quote_eyebrow != blank %}
+            <p class="da-ab-eyebrow">{{ s.quote_eyebrow | escape }}</p>
+          {% endif %}
+          {% if s.quote_text != blank %}
+            <blockquote class="da-ab-quote-text">“{{ s.quote_text | escape }}”</blockquote>
+          {% endif %}
+          {% if s.quote_author != blank %}
+            <p class="da-ab-quote-author">{{ s.quote_author | escape }}</p>
+          {% endif %}
+          <div class="da-ab-actions">
+            {% if s.quote_cta1_label != blank %}
+              <a class="da-ab-btn da-ab-btn--gold" href="{{ s.quote_cta1_url | default: routes.all_products_collection_url }}">
+                {{ s.quote_cta1_label | escape }} →
+              </a>
+            {% endif %}
+            {% if s.quote_cta2_label != blank %}
+              <a class="da-ab-btn da-ab-btn--light-outline" href="{{ s.quote_cta2_url | default: '/pages/check-certificate' }}">
+                {{ s.quote_cta2_label | escape }}
+              </a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </section>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Divine Aura About Us",
+  "tag": "section",
+  "class": "section-divineaura-about",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero"
+    },
+    {
+      "type": "text",
+      "id": "hero_eyebrow",
+      "label": "Eyebrow",
+      "default": "OUR STORY · DIVINE AURA"
+    },
+    {
+      "type": "text",
+      "id": "hero_heading_prefix",
+      "label": "Heading (before highlight)",
+      "default": "Rooted in Vedic Wisdom, Crafted for "
+    },
+    {
+      "type": "text",
+      "id": "hero_heading_highlight",
+      "label": "Highlighted phrase",
+      "default": "Modern Alignment."
+    },
+    {
+      "type": "text",
+      "id": "hero_heading_suffix",
+      "label": "Heading (after highlight)"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_lead",
+      "label": "Intro description",
+      "default": "Divine Aura brings authentic, lab-certified natural crystals, gemstones, and sacred spiritual tools to everyday life — thoughtfully sourced, Vedic-energized, and guided by honest purpose."
+    },
+    {
+      "type": "text",
+      "id": "hero_cta1_label",
+      "label": "Primary button label",
+      "default": "Explore Collections"
+    },
+    {
+      "type": "url",
+      "id": "hero_cta1_url",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "hero_cta2_label",
+      "label": "Secondary button label",
+      "default": "Check Certificate"
+    },
+    {
+      "type": "url",
+      "id": "hero_cta2_url",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero editorial image"
+    },
+    {
+      "type": "text",
+      "id": "hero_badge",
+      "label": "Image floating badge",
+      "default": "100% Natural · Lab Certified"
+    },
+    {
+      "type": "header",
+      "content": "Our Story Split"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_story",
+      "label": "Show Our Story section",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "story_image",
+      "label": "Story image"
+    },
+    {
+      "type": "text",
+      "id": "story_eyebrow",
+      "label": "Eyebrow",
+      "default": "THE DIVINE AURA PHILOSOPHY"
+    },
+    {
+      "type": "text",
+      "id": "story_heading_prefix",
+      "label": "Heading (before highlight)",
+      "default": "Real energy begins with "
+    },
+    {
+      "type": "text",
+      "id": "story_heading_highlight",
+      "label": "Highlighted phrase",
+      "default": "uncompromised purity."
+    },
+    {
+      "type": "text",
+      "id": "story_heading_suffix",
+      "label": "Heading (after highlight)"
+    },
+    {
+      "type": "richtext",
+      "id": "story_body",
+      "label": "Story paragraphs",
+      "default": "<p>We started Divine Aura with a simple belief: spiritual wellness should never require guesswork. Too many crystals and gemstones in the market are heat-treated, dyed, or synthetic — stripping away the very authenticity people seek.</p><p>Every bracelet, Rudraksha, pyramid, and gemstone we curate is hand-selected for natural quality, verified with transparent certification, and energized through traditional Vedic rituals before it reaches your hands.</p>"
+    },
+    {
+      "type": "textarea",
+      "id": "story_points",
+      "label": "Highlight checkmarks (one per line)",
+      "default": "100% Natural Untreated Stones\nVedic Energized Before Dispatch\nTransparent Lab Certification\nEthically Sourced Origins"
+    },
+    {
+      "type": "header",
+      "content": "Pillars Heading"
+    },
+    {
+      "type": "text",
+      "id": "pillars_eyebrow",
+      "label": "Eyebrow",
+      "default": "WHY DIVINE AURA"
+    },
+    {
+      "type": "text",
+      "id": "pillars_heading_prefix",
+      "label": "Heading (before highlight)",
+      "default": "Built on trust, guided by "
+    },
+    {
+      "type": "text",
+      "id": "pillars_heading_highlight",
+      "label": "Highlighted phrase",
+      "default": "intention."
+    },
+    {
+      "type": "textarea",
+      "id": "pillars_lead",
+      "label": "Subheading",
+      "default": "Four standards we follow on every single piece that leaves our studio."
+    },
+    {
+      "type": "header",
+      "content": "Process Heading"
+    },
+    {
+      "type": "text",
+      "id": "process_eyebrow",
+      "label": "Eyebrow",
+      "default": "FROM EARTH TO YOUR AURA"
+    },
+    {
+      "type": "text",
+      "id": "process_heading_prefix",
+      "label": "Heading (before highlight)",
+      "default": "How every piece is "
+    },
+    {
+      "type": "text",
+      "id": "process_heading_highlight",
+      "label": "Highlighted phrase",
+      "default": "prepared."
+    },
+    {
+      "type": "textarea",
+      "id": "process_lead",
+      "label": "Subheading",
+      "default": "Careful selection, independent testing, and mindful energization at every step."
+    },
+    {
+      "type": "header",
+      "content": "Promise / Quote Banner"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quote",
+      "label": "Show promise banner",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "quote_eyebrow",
+      "label": "Eyebrow",
+      "default": "OUR SACRED PROMISE"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_text",
+      "label": "Quote text",
+      "default": "When you wear something natural, honest, and energized with intention, it becomes more than an accessory — it becomes a daily reminder of your own calm and strength."
+    },
+    {
+      "type": "text",
+      "id": "quote_author",
+      "label": "Attribution",
+      "default": "DIVINE AURA STUDIO · REAL · AUTHENTIC · TRUSTED"
+    },
+    {
+      "type": "text",
+      "id": "quote_cta1_label",
+      "label": "Primary button label",
+      "default": "Shop Bestsellers"
+    },
+    {
+      "type": "url",
+      "id": "quote_cta1_url",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "quote_cta2_label",
+      "label": "Secondary button label",
+      "default": "Verify Certificate"
+    },
+    {
+      "type": "url",
+      "id": "quote_cta2_url",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "header",
+      "content": "Colors & Layout (matches Homepage)"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Page background",
+      "default": "#fffaf5"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Card surface",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Primary ink",
+      "default": "#2b1d19"
+    },
+    {
+      "type": "color",
+      "id": "muted_color",
+      "label": "Muted text",
+      "default": "#6f5e53"
+    },
+    {
+      "type": "color",
+      "id": "maroon_color",
+      "label": "Brand maroon",
+      "default": "#681b24"
+    },
+    {
+      "type": "color",
+      "id": "gold_color",
+      "label": "Gold accent",
+      "default": "#b6955a"
+    },
+    {
+      "type": "color",
+      "id": "highlight_color",
+      "label": "Heading underline highlight",
+      "default": "#fbe3e3"
+    },
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "Card corner radius",
+      "min": 6,
+      "max": 24,
+      "step": 2,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_custom_width",
+      "label": "Use custom max width",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Custom max width",
+      "min": 1000,
+      "max": 1600,
+      "step": 20,
+      "default": 1392,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 20,
+      "max": 100,
+      "step": 4,
+      "default": 56,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 20,
+      "max": 100,
+      "step": 4,
+      "default": 68,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat item",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "50,000+"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Aligned Customers"
+        }
+      ]
+    },
+    {
+      "type": "pillar",
+      "name": "Brand pillar",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon symbol",
+          "default": "✦"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "100% Natural & Certified"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "Every crystal, gemstone, and Rudraksha is ethically sourced and verified for genuine natural origin."
+        }
+      ]
+    },
+    {
+      "type": "step",
+      "name": "Process step",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "step_label",
+          "label": "Step badge",
+          "default": "Step 01"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Ethical Sourcing"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "We partner directly with trusted mines and artisans to hand-pick natural, untreated stones."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Divine Aura About Us",
+      "blocks": [
+        {
+          "type": "stat",
+          "settings": { "value": "50,000+", "label": "Happy & Aligned Customers" }
+        },
+        {
+          "type": "stat",
+          "settings": { "value": "100%", "label": "Natural & Lab-Certified" }
+        },
+        {
+          "type": "stat",
+          "settings": { "value": "Vedic", "label": "Energized Before Dispatch" }
+        },
+        {
+          "type": "stat",
+          "settings": { "value": "Pan-India", "label": "Free & Insured Delivery" }
+        },
+        {
+          "type": "pillar",
+          "settings": {
+            "icon": "◇",
+            "title": "100% Natural & Certified",
+            "text": "Every crystal, gemstone, and Rudraksha is ethically sourced and backed by transparent authenticity certification."
+          }
+        },
+        {
+          "type": "pillar",
+          "settings": {
+            "icon": "✦",
+            "title": "Vedic Energization",
+            "text": "Each piece is purified and energized following traditional Vedic practices before it is packed for you."
+          }
+        },
+        {
+          "type": "pillar",
+          "settings": {
+            "icon": "☽",
+            "title": "Rashi & Intention Guided",
+            "text": "Curated around Vedic astrology, Rashi compatibility, and everyday intentions — from calm to prosperity."
+          }
+        },
+        {
+          "type": "pillar",
+          "settings": {
+            "icon": "♡",
+            "title": "Honest Care & Support",
+            "text": "Clear guidance, 7-day easy returns, 30-day exchanges, and a dedicated team whenever you need help."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "step_label": "Step 01",
+            "title": "Hand-Picked Sourcing",
+            "text": "We select natural, untreated crystals, beads, and gemstones directly from trusted origins for clarity and vibration."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "step_label": "Step 02",
+            "title": "Quality & Lab Verification",
+            "text": "Every batch undergoes strict visual inspection and lab authentication so you receive only genuine natural pieces."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "step_label": "Step 03",
+            "title": "Energization & Sacred Packing",
+            "text": "Before dispatch, your order is cleansed, energized, and placed in signature protective packaging ready to wear or gift."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
