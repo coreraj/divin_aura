@@ -1,0 +1,380 @@
+/* DivineAura Studio — Global Product Card UI (applied site-wide via snippets/card-product.liquid) */
+.da-global-card-wrap {
+  --da-ink: #582808;
+  --da-muted: #795c48;
+  --da-gold: #b87808;
+  --da-line: #ecd6ad;
+  --da-card: #fffdf9;
+  --da-button: #985808;
+  --da-green: #384808;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  color: var(--da-ink);
+  font: 14px/1.45 system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  text-align: left;
+}
+.da-global-card-wrap *,
+.da-global-card-wrap *::before,
+.da-global-card-wrap *::after {
+  box-sizing: border-box;
+}
+.da-global-card {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--da-card);
+  border: 1px solid var(--da-line);
+  border-radius: 15px;
+  padding: 6px;
+  box-shadow: 0 4px 12px #98580807;
+  transition: box-shadow 0.2s ease;
+}
+.da-global-card:hover {
+  box-shadow: 0 10px 25px #98580813;
+}
+.da-global-card .da-photo {
+  position: relative;
+  aspect-ratio: 1.07;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fae4d8;
+}
+.da-global-card .da-image-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+.da-global-card .da-photo img,
+.da-global-card .da-photo .da-placeholder {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.4s ease, opacity 0.3s ease;
+}
+.da-global-card .da-photo img.da-img-secondary {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.da-global-card:hover .da-photo img {
+  transform: scale(1.035);
+}
+.da-global-card:hover .da-photo img.da-img-secondary {
+  opacity: 1;
+}
+.da-global-card .da-badge {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  max-width: calc(100% - 44px);
+  padding: 5px 10px 6px;
+  border-radius: 0 0 10px 0;
+  font-size: 12px;
+  line-height: 1.15;
+  font-weight: 750;
+  white-space: nowrap;
+  box-shadow: 0 2px 5px #5828080d;
+  pointer-events: none;
+}
+.da-global-card .da-badge--best {
+  background: linear-gradient(110deg, #f8e8b8, #f8c868);
+  color: #783808;
+}
+.da-global-card .da-badge--off {
+  background: var(--da-green);
+  color: #fff;
+}
+.da-global-card button {
+  font-family: inherit;
+  cursor: pointer;
+}
+.da-global-card :is(button, a):focus-visible {
+  outline: 2px solid var(--da-gold);
+  outline-offset: 2px;
+}
+.da-global-card .da-heart {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #ffffffa0;
+  border-radius: 50%;
+  background: #fffffff0;
+  display: grid;
+  place-items: center;
+  color: var(--da-ink);
+  padding: 0;
+  z-index: 2;
+}
+.da-global-card .da-heart svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.da-global-card .da-heart[aria-pressed="true"] svg {
+  fill: var(--da-button);
+  stroke: var(--da-button);
+}
+.da-global-card .da-body {
+  padding: 10px 9px 3px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  container-type: inline-size;
+}
+.da-global-card .da-name {
+  font: 500 21px/1.25 Georgia, serif;
+  letter-spacing: -0.015em;
+  margin: 0 0 4px;
+  color: inherit;
+  min-width: 0;
+}
+.da-global-card .da-name a,
+.da-global-card .da-name span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: inherit;
+  text-decoration: none;
+}
+.da-global-card .da-name a:hover {
+  color: var(--da-button);
+}
+.da-global-card .da-description {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--da-muted);
+  margin: 0 0 8px;
+  min-width: 0;
+  min-height: 1.35em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.da-global-card .da-prices {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: nowrap;
+  gap: 6px;
+  margin: 0 0 9px;
+  min-width: 0;
+  white-space: nowrap;
+}
+.da-global-card .da-prices > * {
+  flex-shrink: 0;
+}
+.da-global-card .da-price {
+  font-size: clamp(19px, 2vw, 24px);
+  line-height: 1.2;
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  color: var(--da-ink);
+}
+.da-global-card .da-mrp {
+  color: #846b58;
+  font-size: 12px;
+}
+.da-global-card .da-save {
+  color: var(--da-green);
+  font-weight: 650;
+  font-size: 11px;
+  line-height: 1.2;
+  margin-left: auto;
+}
+.da-global-card .da-form {
+  margin: auto 0 0;
+  padding: 0;
+}
+.da-global-card .da-add {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  width: 100%;
+  min-height: 41px;
+  padding: 8px 4px;
+  border: 1px solid var(--da-button);
+  border-radius: 7px;
+  background: var(--da-button);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.2;
+  transition: filter 0.2s ease;
+}
+.da-global-card .da-add:hover {
+  filter: brightness(0.88);
+}
+.da-global-card .da-add:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.da-global-card .da-add svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+/* Horizontal compact mode (e.g. complementary products) */
+.da-global-card--horizontal {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding: 6px;
+}
+.da-global-card--horizontal .da-photo {
+  width: 84px;
+  flex: 0 0 84px;
+  aspect-ratio: 1;
+}
+.da-global-card--horizontal .da-heart,
+.da-global-card--horizontal .da-badge {
+  display: none;
+}
+.da-global-card--horizontal .da-body {
+  padding: 2px 4px;
+}
+.da-global-card--horizontal .da-name {
+  font-size: 15px;
+}
+.da-global-card--horizontal .da-add {
+  min-height: 34px;
+}
+
+.da-global-toast {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #582808;
+  color: #fff;
+  border-radius: 25px;
+  padding: 11px 17px;
+  font-size: 12px;
+  max-width: 90vw;
+  text-align: center;
+  z-index: 1000;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+.da-global-toast[hidden] {
+  display: none;
+}
+
+@media (max-width: 850px) {
+  .da-global-card .da-name {
+    font-size: 19px;
+  }
+  .da-global-card .da-body {
+    padding: 9px 7px 3px;
+  }
+}
+@media (max-width: 650px) {
+  .da-global-card {
+    padding: 4px;
+    border-radius: 11px;
+  }
+  .da-global-card .da-photo {
+    border-radius: 7px;
+    aspect-ratio: 1;
+  }
+  .da-global-card .da-heart {
+    width: 26px;
+    height: 26px;
+    top: 5px;
+    right: 5px;
+  }
+  .da-global-card .da-heart svg {
+    width: 14px;
+    height: 14px;
+  }
+  .da-global-card .da-badge {
+    font-size: 10px;
+    padding: 4px 7px 5px;
+    border-bottom-right-radius: 8px;
+    max-width: calc(100% - 35px);
+  }
+  .da-global-card .da-body {
+    padding: 8px 5px 3px;
+  }
+  .da-global-card .da-name {
+    font-size: 16px;
+    margin-bottom: 3px;
+  }
+  .da-global-card .da-description {
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+  .da-global-card .da-prices {
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  .da-global-card .da-price {
+    font-size: 19px;
+  }
+  .da-global-card .da-mrp,
+  .da-global-card .da-save {
+    font-size: 10px;
+  }
+  .da-global-card .da-add {
+    min-height: 36px;
+    font-size: 11px;
+    gap: 5px;
+  }
+}
+@media (max-width: 360px) {
+  .da-global-card .da-body {
+    padding-inline: 4px;
+  }
+  .da-global-card .da-name {
+    font-size: 15px;
+  }
+  .da-global-card .da-badge {
+    font-size: 9px;
+  }
+}
+@container (max-width: 230px) {
+  .da-global-card .da-prices {
+    gap: 3px;
+  }
+  .da-global-card .da-price {
+    font-size: clamp(13px, 9.8cqw, 19px);
+  }
+  .da-global-card .da-mrp {
+    font-size: clamp(8px, 6cqw, 11px);
+  }
+  .da-global-card .da-save {
+    font-size: clamp(8px, 5.9cqw, 10px);
+  }
+}
+@container (max-width: 150px) {
+  .da-global-card .da-price {
+    font-size: clamp(12px, 9.7cqw, 15px);
+  }
+  .da-global-card .da-mrp,
+  .da-global-card .da-save {
+    font-size: clamp(8px, 5.8cqw, 9px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .da-global-card * {
+    transition: none !important;
+  }
+}

@@ -320,6 +320,8 @@
         document.documentElement.classList.add('shopify-design-mode');
       }
     </script>
+    {{ 'da-product-card.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'da-product-card.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'reference-header.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'da-option-price.js' | asset_url }}" defer="defer"></script>
   </head>
