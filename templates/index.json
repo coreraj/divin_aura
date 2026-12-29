@@ -300,9 +300,9 @@
           "settings": {
             "title": "Capricorn",
             "image": "shopify://shop_images/Capricorn_Makara.png",
-            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_6_1.png?v=1772174244&width=234",
-            "symbol": "♑",
-            "collection": "",
+            "reference_image": "",
+            "symbol": "",
+            "collection": "makar-rashi-capricorn",
             "link": ""
           }
         },
