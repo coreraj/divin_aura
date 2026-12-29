@@ -1,0 +1,434 @@
+{%- liquid
+  assign has_utility_menu = false
+  if section.settings.utility_menu != blank and section.settings.utility_menu.links.size > 0
+    assign has_utility_menu = true
+  endif
+
+  assign has_service_menu = false
+  if section.settings.service_menu != blank and section.settings.service_menu.links.size > 0
+    assign has_service_menu = true
+  endif
+
+  assign utility_blocks = section.blocks | where: 'type', 'utility_link'
+  assign service_blocks = section.blocks | where: 'type', 'service_link'
+-%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    --da-ann-max: {% if section.settings.use_custom_width %}{{ section.settings.custom_width }}px{% else %}1392px{% endif %};
+    --da-ann-gutter: 24px;
+    --da-ann-width: calc(100% - var(--da-ann-gutter) - var(--da-ann-gutter));
+    --da-ann-bg: {{ section.settings.background_color }};
+    --da-ann-text: {{ section.settings.text_color }};
+    --da-ann-highlight: {{ section.settings.highlight_color }};
+    --da-ann-phone: {{ section.settings.phone_color }};
+    --da-ann-height: {{ section.settings.top_height }}px;
+  }
+
+  @media screen and (max-width: 850px) {
+    #shopify-section-{{ section.id }} {
+      --da-ann-gutter: 18px;
+    }
+  }
+  @media screen and (max-width: 767px) {
+    #shopify-section-{{ section.id }} {
+      --da-ann-gutter: 12px;
+    }
+  }
+  @media screen and (max-width: 360px) {
+    #shopify-section-{{ section.id }} {
+      --da-ann-gutter: 8px;
+    }
+  }
+
+  #shopify-section-{{ section.id }} .rh-ann {
+    background: var(--da-ann-bg);
+    color: var(--da-ann-text);
+    font-family: var(--font-body-family);
+    font-size: 12px;
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+
+  #shopify-section-{{ section.id }} .rh-ann * {
+    box-sizing: border-box;
+  }
+
+  #shopify-section-{{ section.id }} .rh-ann a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  #shopify-section-{{ section.id }} .rh-ann a:focus-visible {
+    outline: 2px solid var(--da-ann-highlight);
+    outline-offset: 3px;
+  }
+
+  #shopify-section-{{ section.id }} .rh-ann-inner {
+    width: var(--da-ann-width);
+    max-width: var(--da-ann-max);
+    min-width: 0;
+    min-height: var(--da-ann-height);
+    margin-inline: auto;
+    padding-inline: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  #shopify-section-{{ section.id }} .rh-ann-links,
+  #shopify-section-{{ section.id }} .rh-ann-tools {
+    display: flex;
+    align-items: center;
+  }
+
+  #shopify-section-{{ section.id }} .rh-ann-links {
+    flex: 1;
+    min-width: 0;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+  }
+
+  #shopify-section-{{ section.id }} .rh-ann-links a {
+    font-size: 11.5px;
+    line-height: 1.25;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-color: #ffffff38;
+  }
+
+  #shopify-section-{{ section.id }} .rh-ann-links a + a {
+    border-left: 1px solid #ffffff35;
+    padding-left: 22px;
+  }
+
+  #shopify-section-{{ section.id }} .rh-ann-links a:hover,
+  #shopify-section-{{ section.id }} .rh-ann-tools a:hover {
+    text-decoration: underline;
+  }
+
+  #shopify-section-{{ section.id }} .rh-ann-links a.rh-ann-link--highlight,
+  #shopify-section-{{ section.id }} .rh-ann-links--menu a:first-child {
+    color: var(--da-ann-highlight);
+    font-family: Georgia, serif;
+    font-weight: 600;
+  }
+
+  #shopify-section-{{ section.id }} .rh-ann-tools {
+    gap: 16px;
+    font-size: 11.5px;
+    white-space: nowrap;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  #shopify-section-{{ section.id }} .rh-ann-phone {
+    color: var(--da-ann-phone) !important;
+    font-weight: 600;
+  }
+
+  @media screen and (min-width: 990px) and (max-width: 1399px) {
+    #shopify-section-{{ section.id }} .rh-ann-links {
+      gap: 8px;
+    }
+    #shopify-section-{{ section.id }} .rh-ann-links a + a {
+      padding-left: 8px;
+    }
+    #shopify-section-{{ section.id }} .rh-ann-tools {
+      gap: 8px;
+    }
+    #shopify-section-{{ section.id }} .rh-ann-links a,
+    #shopify-section-{{ section.id }} .rh-ann-tools {
+      font-size: 10px;
+    }
+  }
+
+  @media screen and (max-width: 989px) {
+    {% unless section.settings.show_on_mobile %}
+      #shopify-section-{{ section.id }} .rh-ann {
+        display: none;
+      }
+    {% endunless %}
+    #shopify-section-{{ section.id }} .rh-ann-inner {
+      justify-content: center;
+      min-height: 30px;
+    }
+    #shopify-section-{{ section.id }} .rh-ann-links {
+      flex: 0 1 auto;
+      max-width: 100%;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      white-space: nowrap;
+      justify-content: flex-start;
+      scrollbar-width: none;
+      gap: 12px;
+    }
+    #shopify-section-{{ section.id }} .rh-ann-links::-webkit-scrollbar {
+      display: none;
+    }
+    #shopify-section-{{ section.id }} .rh-ann-links a + a {
+      padding-left: 12px;
+    }
+    #shopify-section-{{ section.id }} .rh-ann-tools {
+      display: none;
+    }
+    #shopify-section-{{ section.id }} .rh-ann:has(.rh-ann-links:empty) {
+      display: none;
+    }
+  }
+{%- endstyle -%}
+
+<div class="rh-ann" role="region" aria-label="{{ section.settings.aria_label | default: 'Announcement bar' | escape }}">
+  <div class="rh-ann-inner">
+    <div class="rh-ann-links{% if has_utility_menu %} rh-ann-links--menu{% endif %}">
+      {%- if has_utility_menu -%}
+        {%- for link in section.settings.utility_menu.links -%}
+          <a href="{{ link.url | escape }}">{{ link.title | escape }}</a>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for block in utility_blocks -%}
+          {%- if block.settings.title != blank -%}
+            <a
+              href="{{ block.settings.url | default: '#' | escape }}"
+              {% if block.settings.highlight %}class="rh-ann-link--highlight"{% endif %}
+              {{ block.shopify_attributes }}
+            >
+              {{- block.settings.title | escape -}}
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    {%- if has_service_menu or service_blocks.size > 0 or section.settings.phone != blank -%}
+      <div class="rh-ann-tools">
+        {%- if has_service_menu -%}
+          {%- for link in section.settings.service_menu.links -%}
+            <a href="{{ link.url | escape }}">{{ link.title | escape }}</a>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for block in service_blocks -%}
+            {%- if block.settings.title != blank -%}
+              <a href="{{ block.settings.url | default: '#' | escape }}" {{ block.shopify_attributes }}>
+                {{- block.settings.title | escape -}}
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+
+        {%- if section.settings.phone != blank -%}
+          <a class="rh-ann-phone" href="tel:{{ section.settings.phone | remove: ' ' | escape }}">
+            ☎ {{ section.settings.phone | escape }}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Top announcement bar",
+  "class": "section-reference-announcement-bar",
+  "limit": 1,
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Navigation menus (optional)"
+    },
+    {
+      "type": "link_list",
+      "id": "utility_menu",
+      "label": "Center links menu",
+      "info": "Optional. If selected, replaces the Announcement link blocks below."
+    },
+    {
+      "type": "link_list",
+      "id": "service_menu",
+      "label": "Right service links menu",
+      "info": "Optional. If selected, replaces the Service link blocks below."
+    },
+    {
+      "type": "header",
+      "content": "Phone"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Support phone",
+      "default": "+91 8**** ******"
+    },
+    {
+      "type": "header",
+      "content": "Colors & layout"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#681b24"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#f5dfce"
+    },
+    {
+      "type": "color",
+      "id": "highlight_color",
+      "label": "Highlighted link color",
+      "default": "#d5b35b"
+    },
+    {
+      "type": "color",
+      "id": "phone_color",
+      "label": "Phone color",
+      "default": "#e4c17a"
+    },
+    {
+      "type": "range",
+      "id": "top_height",
+      "label": "Minimum height",
+      "min": 24,
+      "max": 60,
+      "step": 1,
+      "default": 35,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_custom_width",
+      "label": "Use custom maximum width",
+      "default": false,
+      "info": "Off: match the 1392px theme width. On: use the custom maximum width below."
+    },
+    {
+      "type": "range",
+      "id": "custom_width",
+      "label": "Custom maximum width",
+      "min": 1000,
+      "max": 1900,
+      "step": 20,
+      "default": 1520,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_mobile",
+      "label": "Show on mobile",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "aria_label",
+      "label": "Accessibility label",
+      "default": "Announcement bar"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "utility_link",
+      "name": "Announcement link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Label",
+          "default": "Free Delivery Across India"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link"
+        },
+        {
+          "type": "checkbox",
+          "id": "highlight",
+          "label": "Highlight style (gold serif)",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "service_link",
+      "name": "Service link (right)",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Label",
+          "default": "Track Order"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Top announcement bar",
+      "blocks": [
+        {
+          "type": "utility_link",
+          "settings": {
+            "title": "By Astro Arun Pandit",
+            "url": "/pages/about-us",
+            "highlight": true
+          }
+        },
+        {
+          "type": "utility_link",
+          "settings": {
+            "title": "Check Certificate",
+            "url": "/pages/check-certificate"
+          }
+        },
+        {
+          "type": "utility_link",
+          "settings": {
+            "title": "Free Delivery Across India",
+            "url": "/pages/shipping-policy"
+          }
+        },
+        {
+          "type": "utility_link",
+          "settings": {
+            "title": "International Delivery Terms",
+            "url": "/pages/custom-duty-taxes"
+          }
+        },
+        {
+          "type": "utility_link",
+          "settings": {
+            "title": "Customer Reviews",
+            "url": "/pages/customer-reviews"
+          }
+        },
+        {
+          "type": "service_link",
+          "settings": {
+            "title": "Track Order",
+            "url": "/pages/track-order"
+          }
+        },
+        {
+          "type": "service_link",
+          "settings": {
+            "title": "Help",
+            "url": "/pages/faqs"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

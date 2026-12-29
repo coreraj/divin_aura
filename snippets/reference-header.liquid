@@ -14,15 +14,7 @@
   endif
 %}
 {{ 'reference-header.css' | asset_url | stylesheet_tag }}
-<div class="rh" data-reference-header style="--rh-width: {{ section.settings.reference_width }}px; --rh-mega-width: {{ section.settings.mega_width }}px; --rh-accent: {{ section.settings.reference_accent }}; --rh-gold: {{ section.settings.reference_gold }}; --rh-top-text: {{ section.settings.top_text_color }}; --rh-logo-width: {% if section.settings.use_global_logo_width %}{{ settings.logo_width }}{% else %}{{ section.settings.reference_logo_width }}{% endif %}px; --rh-nav-size: {{ section.settings.nav_size }}px; --rh-row-height: {{ section.settings.row_height }}px; --rh-top-height: {{ section.settings.top_height }}px; --rh-nav-height: {{ section.settings.nav_height }}px; --rh-pad-top: {{ section.settings.padding_top }}px; --rh-pad-bottom: {{ section.settings.padding_bottom }}px;">
-  {% if section.settings.show_utility %}
-  <div class="rh-top"><div class="rh-wrap rh-top-inner">
-    <div class="rh-top-links">
-      {% render 'reference-demo-nav', group: 'utility', menu: section.settings.utility_menu %}
-    </div>
-    <div class="rh-top-tools">{% render 'reference-demo-nav', group: 'service', menu: section.settings.service_menu %}{% if section.settings.phone != blank %}<a class="rh-top-phone" href="tel:{{ section.settings.phone | remove: ' ' | escape }}">☎ {{ section.settings.phone | escape }}</a>{% endif %}</div>
-  </div></div>
-  {% endif %}
+<div class="rh" data-reference-header style="--rh-width: {{ section.settings.reference_width }}px; --rh-mega-width: {{ section.settings.mega_width }}px; --rh-accent: {{ section.settings.reference_accent }}; --rh-gold: {{ section.settings.reference_gold }}; --rh-logo-width: {% if section.settings.use_global_logo_width %}{{ settings.logo_width }}{% else %}{{ section.settings.reference_logo_width }}{% endif %}px; --rh-nav-size: {{ section.settings.nav_size }}px; --rh-row-height: {{ section.settings.row_height }}px; --rh-nav-height: {{ section.settings.nav_height }}px; --rh-pad-top: {{ section.settings.padding_top }}px; --rh-pad-bottom: {{ section.settings.padding_bottom }}px;">
   <header class="header rh-header rh-position-{{ section.settings.logo_position }} rh-mobile-{{ section.settings.mobile_logo_position }}{% if section.settings.menu_type_desktop == 'drawer' %} rh-drawer-desktop drawer-menu{% endif %}{% if has_menu %} header--has-menu{% endif %}">
     <div class="rh-wrap rh-row">
       <div class="rh-left">

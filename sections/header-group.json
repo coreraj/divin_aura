@@ -2,6 +2,86 @@
   "type": "header",
   "name": "Header",
   "sections": {
+    "announcement_bar": {
+      "type": "reference-announcement-bar",
+      "blocks": {
+        "utility_0": {
+          "type": "utility_link",
+          "settings": {
+            "title": "By Astro Arun Pandit",
+            "url": "/pages/about-us",
+            "highlight": true
+          }
+        },
+        "utility_1": {
+          "type": "utility_link",
+          "settings": {
+            "title": "Check Certificate",
+            "url": "/pages/check-certificate",
+            "highlight": false
+          }
+        },
+        "utility_2": {
+          "type": "utility_link",
+          "settings": {
+            "title": "Free Delivery Across India",
+            "url": "/pages/shipping-policy",
+            "highlight": false
+          }
+        },
+        "utility_3": {
+          "type": "utility_link",
+          "settings": {
+            "title": "International Delivery Terms",
+            "url": "/pages/custom-duty-taxes",
+            "highlight": false
+          }
+        },
+        "utility_4": {
+          "type": "utility_link",
+          "settings": {
+            "title": "Customer Reviews",
+            "url": "/pages/customer-reviews",
+            "highlight": false
+          }
+        },
+        "service_0": {
+          "type": "service_link",
+          "settings": {
+            "title": "Track Order",
+            "url": "/pages/track-order"
+          }
+        },
+        "service_1": {
+          "type": "service_link",
+          "settings": {
+            "title": "Help",
+            "url": "/pages/faqs"
+          }
+        }
+      },
+      "block_order": [
+        "utility_0",
+        "utility_1",
+        "utility_2",
+        "utility_3",
+        "utility_4",
+        "service_0",
+        "service_1"
+      ],
+      "settings": {
+        "phone": "+91 8**** ******",
+        "background_color": "#681b24",
+        "text_color": "#f5dfce",
+        "highlight_color": "#d5b35b",
+        "phone_color": "#e4c17a",
+        "top_height": 35,
+        "use_custom_width": false,
+        "custom_width": 1520,
+        "show_on_mobile": true,
+        "aria_label": "Announcement bar"
+      }
+    },
     "header": {
       "type": "header",
       "blocks": {
@@ -668,20 +748,6 @@
         "toplinks": {
           "type": "rh_top_links",
           "settings": {
-            "utility0title": "By Astro Arun Pandit",
-            "utility0url": "/pages/about-us",
-            "utility1title": "Check Certificate",
-            "utility1url": "/pages/check-certificate",
-            "utility2title": "Free Delivery Across India",
-            "utility2url": "/pages/shipping-policy",
-            "utility3title": "International Delivery Terms",
-            "utility3url": "/pages/custom-duty-taxes",
-            "utility4title": "Customer Reviews",
-            "utility4url": "/pages/customer-reviews",
-            "service0title": "Track Order",
-            "service0url": "/pages/track-order",
-            "service1title": "Help",
-            "service1url": "/pages/faqs",
             "main0title": "Rudraksha",
             "main0url": "/collections/natural-rudraksha",
             "main1title": "Bracelets & Malas",
@@ -716,8 +782,6 @@
       "settings": {
         "reference_layout": true,
         "reference_brand": "GEMSMANTRA",
-        "show_utility": true,
-        "utility_fallback": "Real · Authentic · Trusted",
         "phone": "+91 8**** ******",
         "phone_caption": "Contact our team for product guidance",
         "consultation_label": "Gemstone Consultation",
@@ -730,12 +794,10 @@
         "reference_width": 1520,
         "mega_width": 1380,
         "row_height": 74,
-        "top_height": 35,
         "nav_height": 54,
         "nav_size": 13,
         "reference_accent": "#681b24",
         "reference_gold": "#a8753e",
-        "top_text_color": "#f5dfce",
         "hover_menu": true,
         "sale_label": "Sale",
         "search_placeholder": "Search “Yellow Sapphire”",
@@ -756,6 +818,7 @@
     }
   },
   "order": [
+    "announcement_bar",
     "header"
   ]
 }

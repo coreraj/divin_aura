@@ -142,7 +142,6 @@
   /* Constrain content, not the backgrounds or dropdown positioning. */
   #shopify-section-{{ section.id }} .header.page-width,
   #shopify-section-{{ section.id }} .rh .rh-wrap,
-  #shopify-section-{{ section.id }} .rh .rh-top-inner,
   #shopify-section-{{ section.id }} .rh .rh-nav > .header__inline-menu {
     box-sizing: border-box;
     width: var(--da-header-width);
@@ -172,11 +171,6 @@
   #shopify-section-{{ section.id }} .rh .rh-tab > [data-rh-pane] { width: 100%; }
   #shopify-section-{{ section.id }} .rh [data-rh-drawer-panel] .rh-panel-tabs { width: 100%; }
   @media screen and (min-width: 990px) {
-    #shopify-section-{{ section.id }} .rh .rh-top-links {
-      min-width: 0;
-      flex-wrap: wrap;
-    }
-    #shopify-section-{{ section.id }} .rh .rh-top-tools { flex-wrap: wrap; justify-content: flex-end; }
     #shopify-section-{{ section.id }} .rh .rh-left { flex-wrap: wrap; min-width: 0; }
     #shopify-section-{{ section.id }} .rh .rh-position-middle-center .rh-row {
       grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr) minmax(0, 1.15fr) auto;
@@ -189,7 +183,6 @@
     #shopify-section-{{ section.id }} .rh .rh-brand-name { white-space: normal; overflow-wrap: anywhere; }
   }
   @media screen and (max-width: 989px) {
-    #shopify-section-{{ section.id }} .rh .rh-top-links { min-width: 0; max-width: 100%; }
     #shopify-section-{{ section.id }} .rh .rh-brand .header__heading-logo-wrapper { max-width: 100%; }
     #shopify-section-{{ section.id }} .rh .rh-brand-name { white-space: normal; overflow-wrap: anywhere; }
     #shopify-section-{{ section.id }} .header.page-width > header-drawer,
@@ -588,32 +581,10 @@
       "default": true
     },
     {
-      "type": "link_list",
-      "id": "utility_menu",
-      "label": "Top bar navigation"
-    },
-    {
-      "type": "link_list",
-      "id": "service_menu",
-      "label": "Service links"
-    },
-    {
       "type": "text",
       "id": "reference_brand",
       "label": "Reference logo text",
       "default": "GEMSMANTRA"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_utility",
-      "label": "Show top utility bar",
-      "default": true
-    },
-    {
-      "type": "text",
-      "id": "utility_fallback",
-      "label": "Top bar fallback text",
-      "default": "Real · Authentic · Trusted"
     },
     {
       "type": "text",
@@ -704,16 +675,6 @@
     },
     {
       "type": "range",
-      "id": "top_height",
-      "label": "Top bar minimum height",
-      "min": 24,
-      "max": 60,
-      "step": 1,
-      "default": 35,
-      "unit": "px"
-    },
-    {
-      "type": "range",
       "id": "nav_height",
       "label": "Navigation minimum height",
       "min": 40,
@@ -735,7 +696,7 @@
     {
       "type": "color",
       "id": "reference_accent",
-      "label": "Accent / top bar",
+      "label": "Accent color",
       "default": "#681b24"
     },
     {
@@ -743,12 +704,6 @@
       "id": "reference_gold",
       "label": "Gold accent",
       "default": "#a8753e"
-    },
-    {
-      "type": "color",
-      "id": "top_text_color",
-      "label": "Top bar text",
-      "default": "#f5dfce"
     },
     {
       "type": "checkbox",
