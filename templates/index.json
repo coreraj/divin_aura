@@ -658,6 +658,9 @@
       "block_order": [
         "slide_QQJ8qp"
       ],
+      "custom_css": [
+        "divin-aura-hero#DAMidBanner-template--28097962213464__divin_aura_mid_banner_UHMAAJ {background-color: #fffaf5 !important;}"
+      ],
       "name": "Divin Aura Mid Banner",
       "settings": {
         "accessible_label": "Featured banners",
