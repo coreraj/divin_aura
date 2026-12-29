@@ -11,6 +11,17 @@
 
   assign utility_blocks = section.blocks | where: 'type', 'utility_link'
   assign service_blocks = section.blocks | where: 'type', 'service_link'
+
+  assign slide_count = 0
+  if has_utility_menu
+    assign slide_count = section.settings.utility_menu.links.size
+  else
+    for block in utility_blocks
+      if block.settings.title != blank
+        assign slide_count = slide_count | plus: 1
+      endif
+    endfor
+  endif
 -%}
 
 {%- style -%}
@@ -59,9 +70,10 @@
     text-decoration: none;
   }
 
-  #shopify-section-{{ section.id }} .rh-ann a:focus-visible {
+  #shopify-section-{{ section.id }} .rh-ann a:focus-visible,
+  #shopify-section-{{ section.id }} .rh-ann button:focus-visible {
     outline: 2px solid var(--da-ann-highlight);
-    outline-offset: 3px;
+    outline-offset: 2px;
   }
 
   #shopify-section-{{ section.id }} .rh-ann-inner {
@@ -74,54 +86,102 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
+    gap: 20px;
   }
 
-  #shopify-section-{{ section.id }} .rh-ann-links,
-  #shopify-section-{{ section.id }} .rh-ann-tools {
-    display: flex;
-    align-items: center;
-  }
-
-  #shopify-section-{{ section.id }} .rh-ann-links {
+  /* Left-aligned text slider */
+  #shopify-section-{{ section.id }} .rh-ann-slider {
     flex: 1;
     min-width: 0;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
   }
 
-  #shopify-section-{{ section.id }} .rh-ann-links a {
-    font-size: 11.5px;
-    line-height: 1.25;
+  #shopify-section-{{ section.id }} .rh-ann-viewport {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    min-height: 22px;
+    display: grid;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  #shopify-section-{{ section.id }} .rh-ann-slide {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #shopify-section-{{ section.id }} .rh-ann-slide.is-active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  #shopify-section-{{ section.id }} .rh-ann-slide a,
+  #shopify-section-{{ section.id }} .rh-ann-slide span {
+    font-size: 12px;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: inline-block;
+    max-width: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .rh-ann-slide a:hover {
     text-decoration: underline;
-    text-underline-offset: 5px;
-    text-decoration-color: #ffffff38;
+    text-underline-offset: 4px;
   }
 
-  #shopify-section-{{ section.id }} .rh-ann-links a + a {
-    border-left: 1px solid #ffffff35;
-    padding-left: 22px;
-  }
-
-  #shopify-section-{{ section.id }} .rh-ann-links a:hover,
-  #shopify-section-{{ section.id }} .rh-ann-tools a:hover {
-    text-decoration: underline;
-  }
-
-  #shopify-section-{{ section.id }} .rh-ann-links a.rh-ann-link--highlight,
-  #shopify-section-{{ section.id }} .rh-ann-links--menu a:first-child {
+  #shopify-section-{{ section.id }} .rh-ann-slide .rh-ann-link--highlight {
     color: var(--da-ann-highlight);
     font-family: Georgia, serif;
     font-weight: 600;
   }
 
+  #shopify-section-{{ section.id }} .rh-ann-arrow {
+    background: none;
+    border: 0;
+    color: var(--da-ann-text);
+    opacity: 0.72;
+    cursor: pointer;
+    padding: 2px 5px;
+    font-size: 14px;
+    line-height: 1;
+    flex: none;
+    transition: opacity 0.18s ease;
+  }
+
+  #shopify-section-{{ section.id }} .rh-ann-arrow:hover {
+    opacity: 1;
+  }
+
   #shopify-section-{{ section.id }} .rh-ann-tools {
+    display: flex;
+    align-items: center;
     gap: 16px;
     font-size: 11.5px;
     white-space: nowrap;
     flex-wrap: wrap;
     justify-content: flex-end;
+    flex: none;
+  }
+
+  #shopify-section-{{ section.id }} .rh-ann-tools a:hover {
+    text-decoration: underline;
   }
 
   #shopify-section-{{ section.id }} .rh-ann-phone {
@@ -130,18 +190,9 @@
   }
 
   @media screen and (min-width: 990px) and (max-width: 1399px) {
-    #shopify-section-{{ section.id }} .rh-ann-links {
-      gap: 8px;
-    }
-    #shopify-section-{{ section.id }} .rh-ann-links a + a {
-      padding-left: 8px;
-    }
     #shopify-section-{{ section.id }} .rh-ann-tools {
-      gap: 8px;
-    }
-    #shopify-section-{{ section.id }} .rh-ann-links a,
-    #shopify-section-{{ section.id }} .rh-ann-tools {
-      font-size: 10px;
+      gap: 10px;
+      font-size: 10.5px;
     }
   }
 
@@ -152,55 +203,82 @@
       }
     {% endunless %}
     #shopify-section-{{ section.id }} .rh-ann-inner {
-      justify-content: center;
-      min-height: 30px;
+      min-height: 32px;
     }
-    #shopify-section-{{ section.id }} .rh-ann-links {
-      flex: 0 1 auto;
-      max-width: 100%;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      white-space: nowrap;
-      justify-content: flex-start;
-      scrollbar-width: none;
-      gap: 12px;
-    }
-    #shopify-section-{{ section.id }} .rh-ann-links::-webkit-scrollbar {
-      display: none;
-    }
-    #shopify-section-{{ section.id }} .rh-ann-links a + a {
-      padding-left: 12px;
+    #shopify-section-{{ section.id }} .rh-ann-slide a,
+    #shopify-section-{{ section.id }} .rh-ann-slide span {
+      font-size: 11.5px;
     }
     #shopify-section-{{ section.id }} .rh-ann-tools {
       display: none;
     }
-    #shopify-section-{{ section.id }} .rh-ann:has(.rh-ann-links:empty) {
-      display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #shopify-section-{{ section.id }} .rh-ann-slide {
+      transition: none;
+      transform: none;
     }
   }
 {%- endstyle -%}
 
-<div class="rh-ann" role="region" aria-label="{{ section.settings.aria_label | default: 'Announcement bar' | escape }}">
+<div
+  class="rh-ann"
+  role="region"
+  aria-label="{{ section.settings.aria_label | default: 'Announcement bar' | escape }}"
+  data-ann-slider
+  data-autoplay="{{ section.settings.auto_rotate }}"
+  data-speed="{{ section.settings.rotate_speed | times: 1000 }}"
+>
   <div class="rh-ann-inner">
-    <div class="rh-ann-links{% if has_utility_menu %} rh-ann-links--menu{% endif %}">
-      {%- if has_utility_menu -%}
-        {%- for link in section.settings.utility_menu.links -%}
-          <a href="{{ link.url | escape }}">{{ link.title | escape }}</a>
-        {%- endfor -%}
-      {%- else -%}
-        {%- for block in utility_blocks -%}
-          {%- if block.settings.title != blank -%}
-            <a
-              href="{{ block.settings.url | default: '#' | escape }}"
-              {% if block.settings.highlight %}class="rh-ann-link--highlight"{% endif %}
-              {{ block.shopify_attributes }}
-            >
-              {{- block.settings.title | escape -}}
-            </a>
+    {%- if slide_count > 0 -%}
+      <div class="rh-ann-slider">
+        {%- if section.settings.show_arrows and slide_count > 1 -%}
+          <button type="button" class="rh-ann-arrow" data-ann-prev aria-label="Previous announcement">‹</button>
+        {%- endif -%}
+
+        <div class="rh-ann-viewport" aria-live="polite">
+          {%- if has_utility_menu -%}
+            {%- for link in section.settings.utility_menu.links -%}
+              <div class="rh-ann-slide{% if forloop.first %} is-active{% endif %}" data-ann-slide>
+                <a href="{{ link.url | escape }}"{% if forloop.first %} class="rh-ann-link--highlight"{% endif %}>
+                  {{- link.title | escape -}}
+                </a>
+              </div>
+            {%- endfor -%}
+          {%- else -%}
+            {%- assign slide_idx = 0 -%}
+            {%- for block in utility_blocks -%}
+              {%- if block.settings.title != blank -%}
+                <div
+                  class="rh-ann-slide{% if slide_idx == 0 %} is-active{% endif %}"
+                  data-ann-slide
+                  {{ block.shopify_attributes }}
+                >
+                  {%- if block.settings.url != blank -%}
+                    <a
+                      href="{{ block.settings.url | escape }}"
+                      {% if block.settings.highlight %}class="rh-ann-link--highlight"{% endif %}
+                    >
+                      {{- block.settings.title | escape -}}
+                    </a>
+                  {%- else -%}
+                    <span{% if block.settings.highlight %} class="rh-ann-link--highlight"{% endif %}>
+                      {{- block.settings.title | escape -}}
+                    </span>
+                  {%- endif -%}
+                </div>
+                {%- assign slide_idx = slide_idx | plus: 1 -%}
+              {%- endif -%}
+            {%- endfor -%}
           {%- endif -%}
-        {%- endfor -%}
-      {%- endif -%}
-    </div>
+        </div>
+
+        {%- if section.settings.show_arrows and slide_count > 1 -%}
+          <button type="button" class="rh-ann-arrow" data-ann-next aria-label="Next announcement">›</button>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
 
     {%- if has_service_menu or service_blocks.size > 0 or section.settings.phone != blank -%}
       <div class="rh-ann-tools">
@@ -228,6 +306,70 @@
   </div>
 </div>
 
+<script>
+  (() => {
+    const initSlider = (root) => {
+      if (!root || root.dataset.annReady) return;
+      root.dataset.annReady = '1';
+      const slides = [...root.querySelectorAll('[data-ann-slide]')];
+      if (slides.length <= 1) return;
+
+      let index = 0;
+      let timer = null;
+      const autoplay = root.dataset.autoplay === 'true';
+      const speed = Math.max(2000, parseInt(root.dataset.speed, 10) || 4000);
+
+      const show = (next) => {
+        index = (next + slides.length) % slides.length;
+        slides.forEach((el, i) => el.classList.toggle('is-active', i === index));
+      };
+
+      const stop = () => {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+      };
+
+      const start = () => {
+        stop();
+        if (!autoplay || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        timer = setInterval(() => show(index + 1), speed);
+      };
+
+      root.querySelector('[data-ann-prev]')?.addEventListener('click', () => {
+        show(index - 1);
+        start();
+      });
+      root.querySelector('[data-ann-next]')?.addEventListener('click', () => {
+        show(index + 1);
+        start();
+      });
+
+      root.addEventListener('mouseenter', stop);
+      root.addEventListener('mouseleave', start);
+      root.addEventListener('focusin', stop);
+      root.addEventListener('focusout', start);
+
+      root.addEventListener('shopify:block:select', (event) => {
+        const idx = slides.indexOf(event.target.closest('[data-ann-slide]'));
+        if (idx >= 0) {
+          stop();
+          show(idx);
+        }
+      });
+      root.addEventListener('shopify:block:deselect', start);
+
+      start();
+    };
+
+    const scan = (scope = document) => scope.querySelectorAll('[data-ann-slider]').forEach(initSlider);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => scan());
+    else scan();
+    document.addEventListener('shopify:section:load', (e) => scan(e.target));
+  })();
+</script>
+
 {% schema %}
 {
   "name": "Top announcement bar",
@@ -239,12 +381,38 @@
   "settings": [
     {
       "type": "header",
+      "content": "Text slider"
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_rotate",
+      "label": "Auto-rotate announcements",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "rotate_speed",
+      "label": "Change slide every",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 4,
+      "unit": "s"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Show previous / next arrows",
+      "default": false
+    },
+    {
+      "type": "header",
       "content": "Navigation menus (optional)"
     },
     {
       "type": "link_list",
       "id": "utility_menu",
-      "label": "Center links menu",
+      "label": "Slider links menu",
       "info": "Optional. If selected, replaces the Announcement link blocks below."
     },
     {
@@ -334,18 +502,18 @@
   "blocks": [
     {
       "type": "utility_link",
-      "name": "Announcement link",
+      "name": "Announcement slide",
       "settings": [
         {
           "type": "text",
           "id": "title",
-          "label": "Label",
+          "label": "Announcement text",
           "default": "Free Delivery Across India"
         },
         {
           "type": "url",
           "id": "url",
-          "label": "Link"
+          "label": "Link (optional)"
         },
         {
           "type": "checkbox",
@@ -380,16 +548,9 @@
         {
           "type": "utility_link",
           "settings": {
-            "title": "By Astro Arun Pandit",
-            "url": "/pages/about-us",
+            "title": "100% Natural & Lab-Certified Crystals",
+            "url": "/pages/check-certificate",
             "highlight": true
-          }
-        },
-        {
-          "type": "utility_link",
-          "settings": {
-            "title": "Check Certificate",
-            "url": "/pages/check-certificate"
           }
         },
         {
@@ -402,15 +563,8 @@
         {
           "type": "utility_link",
           "settings": {
-            "title": "International Delivery Terms",
-            "url": "/pages/custom-duty-taxes"
-          }
-        },
-        {
-          "type": "utility_link",
-          "settings": {
-            "title": "Customer Reviews",
-            "url": "/pages/customer-reviews"
+            "title": "Vedic Energized Before Dispatch",
+            "url": "/pages/about-us"
           }
         },
         {
