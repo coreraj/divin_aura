@@ -245,9 +245,9 @@
           "settings": {
             "title": "Leo",
             "image": "shopify://shop_images/Leo_Simha.png",
-            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_8.png?v=1772173600&width=234",
-            "symbol": "♌",
-            "collection": "",
+            "reference_image": "",
+            "symbol": "",
+            "collection": "simha-rashi-leo",
             "link": ""
           }
         },
