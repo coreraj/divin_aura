@@ -184,6 +184,7 @@
         },
         "da_builder": {
           "type": "builder",
+          "disabled": true,
           "settings": {
             "builder_badge": "NEW",
             "builder_title": "Build your own set",
