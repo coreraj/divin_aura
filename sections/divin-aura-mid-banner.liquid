@@ -38,8 +38,8 @@
     --da-mobile-height: {% if s.mobile_height > 0 %}{{ s.mobile_height }}px{% else %}auto{% endif %};
     --da-desktop-radius: {{ s.radius }}px;
     --da-mobile-radius: {{ s.mobile_radius }}px;
-    --da-mobile-band: {{ s.mobile_band }}px;
-    --da-desktop-band: {{ s.band }}px;
+    --da-mobile-band: 0px;
+    --da-desktop-band: 0px;
     --da-rim: {{ s.rim_color }};
     --da-rim-width: {{ s.rim_width }}px;
     --da-glow: {{ s.glow | divided_by: 100.0 }};
@@ -80,6 +80,13 @@
     right: auto;
     min-width: 0;
     margin-inline: auto;
+  }
+  #DAMidBanner-{{ section.id }} .da-hero__frame {
+    padding-bottom: 0 !important;
+    background: transparent;
+  }
+  #DAMidBanner-{{ section.id }} .da-hero__slide {
+    background: transparent;
   }
   {% unless s.use_custom_width %}
     #DAMidBanner-{{ section.id }} {
@@ -392,7 +399,7 @@
       "min": 0,
       "max": 36,
       "step": 1,
-      "default": 16,
+      "default": 0,
       "unit": "px"
     },
     { "type": "header", "content": "Banner styling" },
@@ -413,7 +420,7 @@
       "min": 0,
       "max": 60,
       "step": 1,
-      "default": 24,
+      "default": 0,
       "unit": "px"
     },
     { "type": "color", "id": "rim_color", "label": "Banner border color", "default": "#b38151" },
