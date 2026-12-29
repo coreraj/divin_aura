@@ -13,6 +13,7 @@
       for candidate in section.blocks
         if candidate.type == 'rh_menu' and candidate.settings.enabled
           assign target_clean = candidate.settings.target_link | strip | downcase
+          assign cand_pos = candidate.settings.position | plus: 0
           assign target_exists = false
           if target_clean != blank
             for ml in links
@@ -28,7 +29,7 @@
               assign matched = candidate
               break
             endif
-          elsif candidate.settings.position == position
+          elsif cand_pos == position
             assign matched = candidate
             break
           endif
@@ -42,7 +43,7 @@
     {% render 'reference-mobile-menu', link: link, title: title, url: url, matched: matched, position: position %}
   {% else %}
     {% assign key = title | handleize %}
-    <li{% if key == sale_key %} class="rh-sale"{% endif %}>
+    <li{% if key == sale_key %} class="rh-sale"{% endif %} data-rh-nav-pos="{{ position }}" data-rh-nav-title="{{ title_clean | escape }}">
       {% if matched %}
         <a class="header__menu-item list-menu__item link focus-inset" href="{{ url | escape }}" data-rh-trigger="{{ matched.id }}" aria-controls="RhPanel-{{ matched.id }}" aria-expanded="false">{{ title | escape }}</a>
       {% elsif link.links != blank %}

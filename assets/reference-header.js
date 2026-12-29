@@ -5,8 +5,23 @@
     const nav = root.querySelector('.rh-menu');
     const drawer = root.querySelector('header-drawer');
     const sticky = root.closest('sticky-header');
-    const triggers = [...root.querySelectorAll('[data-rh-trigger]')];
     const panels = [...root.querySelectorAll('.rh-panel[id]')];
+    // Auto-wire any mega menu panel to its matching nav item if not already linked in Liquid.
+    panels.forEach(panel => {
+      if (root.querySelector(`[data-rh-trigger][aria-controls="${panel.id}"]`)) return;
+      const target = (panel.dataset.rhTarget || '').trim().toLowerCase();
+      const pos = panel.dataset.rhPosition || '';
+      const navItems = [...root.querySelectorAll('.rh-menu li[data-rh-nav-pos]')];
+      let li = target ? navItems.find(el => (el.dataset.rhNavTitle || '').trim().toLowerCase() === target) : null;
+      if (!li && pos && pos !== '0') li = navItems.find(el => el.dataset.rhNavPos === pos);
+      const link = li?.querySelector(':scope > a.header__menu-item, :scope > header-menu > details > summary.header__menu-item');
+      if (link) {
+        link.setAttribute('data-rh-trigger', panel.id.replace(/^RhPanel-/, ''));
+        link.setAttribute('aria-controls', panel.id);
+        link.setAttribute('aria-expanded', 'false');
+      }
+    });
+    const triggers = [...root.querySelectorAll('[data-rh-trigger]')];
     const basic = [...root.querySelectorAll('.rh-menu header-menu > details')];
     let active;
     let opener;

@@ -1,67 +1,10 @@
 {% liquid
   assign b = block.settings
   assign target_clean = b.target_link | strip | downcase
-  assign position = b.position | default: 0
-  assign active = false
-  if b.enabled and section.settings.menu.links != blank
-    assign target_found_in_menu = false
-    if target_clean != blank
-      for l in section.settings.menu.links
-        assign l_clean = l.title | strip | downcase
-        if l_clean == target_clean
-          assign target_found_in_menu = true
-          break
-        endif
-      endfor
-    endif
-    for link in section.settings.menu.links
-      assign link_clean = link.title | strip | downcase
-      assign link_pos = forloop.index
-      assign link_matches = false
-      if target_found_in_menu
-        if link_clean == target_clean
-          assign link_matches = true
-        endif
-      elsif position > 0 and link_pos == position
-        assign link_matches = true
-      endif
-      if link_matches
-        for item in section.blocks
-          if item.type == 'rh_menu' and item.settings.enabled
-            assign item_target = item.settings.target_link | strip | downcase
-            assign item_target_exists = false
-            if item_target != blank
-              for ml in section.settings.menu.links
-                assign ml_clean = ml.title | strip | downcase
-                if ml_clean == item_target
-                  assign item_target_exists = true
-                  break
-                endif
-              endfor
-            endif
-            assign item_matches = false
-            if item_target_exists
-              if link_clean == item_target
-                assign item_matches = true
-              endif
-            elsif item.settings.position == link_pos
-              assign item_matches = true
-            endif
-            if item_matches
-              if item.id == block.id
-                assign active = true
-              endif
-              break
-            endif
-          endif
-        endfor
-        break
-      endif
-    endfor
-  endif
+  assign position_num = b.position | plus: 0
 %}
-{% if active and section.settings.reference_layout %}
-  <div id="RhPanel-{{ block.id }}" class="rh-panel mega-menu__content gradient color-{{ section.settings.menu_color_scheme }}" hidden tabindex="-1" {{ block.shopify_attributes }}>
+{% if b.enabled and section.settings.reference_layout %}
+  <div id="RhPanel-{{ block.id }}" class="rh-panel mega-menu__content gradient color-{{ section.settings.menu_color_scheme }}" data-rh-target="{{ target_clean | escape }}" data-rh-position="{{ position_num }}" hidden tabindex="-1" {{ block.shopify_attributes }}>
     <button type="button" class="rh-back menu-drawer__close-button link link--text focus-inset" data-rh-back>
       <span class="svg-wrapper">{{ 'icon-arrow.svg' | inline_asset_content }}</span>
       {{ b.target_link | default: b.title | escape }}
