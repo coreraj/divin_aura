@@ -675,6 +675,7 @@
           "type": "category",
           "settings": {
             "collection": "gift-hampers-intention-kits",
+            "image": "shopify://shop_images/hamper.png",
             "title": "{{ block.settings.collection.title }}",
             "price_text": "",
             "auto_price": false,
@@ -694,9 +695,9 @@
         },
         "category_ME4fQm": {
           "type": "category",
-          "disabled": true,
           "settings": {
             "collection": "premium-lifestyle-products",
+            "image": "shopify://shop_images/Premium_Lifestyle.png",
             "title": "{{ block.settings.collection.title }}",
             "price_text": "",
             "auto_price": false,
@@ -705,9 +706,9 @@
         },
         "category_8UYDiW": {
           "type": "category",
-          "disabled": true,
           "settings": {
             "collection": "pyramids-towers",
+            "image": "shopify://shop_images/Praymid.png",
             "title": "{{ block.settings.collection.title }}",
             "price_text": "",
             "auto_price": false,
@@ -716,9 +717,9 @@
         },
         "category_QQTX9p": {
           "type": "category",
-          "disabled": true,
           "settings": {
             "collection": "raw-crystals-clusters-geodes",
+            "image": "shopify://shop_images/Stones.png",
             "title": "{{ block.settings.collection.title }}",
             "price_text": "",
             "auto_price": false,
@@ -727,9 +728,9 @@
         },
         "category_cpgewy": {
           "type": "category",
-          "disabled": true,
           "settings": {
             "collection": "spiritual-idols-figurines",
+            "image": "shopify://shop_images/idol.png",
             "title": "{{ block.settings.collection.title }}",
             "price_text": "",
             "auto_price": false,
