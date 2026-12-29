@@ -223,9 +223,9 @@
           "settings": {
             "title": "Gemini",
             "image": "shopify://shop_images/Gemini_Mithuna.png",
-            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_6_eced72bc-0e6c-4ee4-a60b-4870534b099d.png?v=1772173514&width=234",
-            "symbol": "♊",
-            "collection": "",
+            "reference_image": "",
+            "symbol": "",
+            "collection": "mithun-rashi-gemini",
             "link": ""
           }
         },
