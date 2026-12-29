@@ -256,9 +256,9 @@
           "settings": {
             "title": "Virgo",
             "image": "shopify://shop_images/Virgo_Kanya.png",
-            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_9.png?v=1772174044&width=234",
-            "symbol": "♍",
-            "collection": "",
+            "reference_image": "",
+            "symbol": "",
+            "collection": "kanya-rashi-virgo",
             "link": ""
           }
         },
