@@ -1,14 +1,40 @@
 {% liquid
   assign b = block.settings
+  assign target_clean = b.target_link | strip | downcase
   assign position = b.position | default: 0
-  assign count = section.settings.menu.links.size
   assign active = false
-  if b.enabled and position > 0 and position <= count
-    for item in section.blocks
-      if item.type == 'rh_menu' and item.settings.enabled and item.settings.position == position
-        if item.id == block.id
-          assign active = true
+  if b.enabled and section.settings.menu.links != blank
+    for link in section.settings.menu.links
+      assign link_clean = link.title | strip | downcase
+      assign link_pos = forloop.index
+      assign link_matches = false
+      if target_clean != blank
+        if link_clean == target_clean
+          assign link_matches = true
         endif
+      elsif position > 0 and link_pos == position
+        assign link_matches = true
+      endif
+      if link_matches
+        for item in section.blocks
+          if item.type == 'rh_menu' and item.settings.enabled
+            assign item_target = item.settings.target_link | strip | downcase
+            assign item_matches = false
+            if item_target != blank
+              if link_clean == item_target
+                assign item_matches = true
+              endif
+            elsif item.settings.position == link_pos
+              assign item_matches = true
+            endif
+            if item_matches
+              if item.id == block.id
+                assign active = true
+              endif
+              break
+            endif
+          endif
+        endfor
         break
       endif
     endfor
@@ -18,41 +44,35 @@
   <div id="RhPanel-{{ block.id }}" class="rh-panel mega-menu__content gradient color-{{ section.settings.menu_color_scheme }}" hidden tabindex="-1" {{ block.shopify_attributes }}>
     <button type="button" class="rh-back menu-drawer__close-button link link--text focus-inset" data-rh-back>
       <span class="svg-wrapper">{{ 'icon-arrow.svg' | inline_asset_content }}</span>
-      {{ b.title | escape }}
+      {{ b.target_link | default: b.title | escape }}
     </button>
     <div class="rh-panel-tabs">
       <div class="rh-tab">
         <button type="button" data-rh-tab="{{ block.id }}" aria-pressed="true" aria-controls="RhTab-{{ block.id }}">
-          {{ b.title | escape }}
+          {{ b.target_link | default: b.title | escape }}
         </button>
         <div class="rh-panel-inner rh-mega-grid" data-rh-pane="{{ block.id }}" id="RhTab-{{ block.id }}">
           {% if b.show_gems %}
             <section class="rh-mega-col rh-gems">
               <h3>{{ b.gems_title | escape }}</h3>
               <div class="rh-gem-grid" style="--rh-cols:{{ b.columns | default: 2 }}">
-                {% if b.gems_menu.links != blank %}
-                  {% for item in b.gems_menu.links %}
-                    {% render 'reference-text-links', item: item, title: item.title, url: item.url %}
-                  {% endfor %}
-                {% else %}
-                  {% for index in (1..10) %}
-                    {% liquid
-                      assign title_id = 'item' | append: index | append: '_title'
-                      assign sub_id = 'item' | append: index | append: '_subtitle'
-                      assign url_id = 'item' | append: index | append: '_url'
-                      assign img_id = 'item' | append: index | append: '_image'
-                      assign src_id = 'item' | append: index | append: '_source'
-                      assign item_title = b[title_id]
-                      assign item_sub = b[sub_id]
-                      assign item_url = b[url_id]
-                      assign item_img = b[img_id]
-                      assign item_src = b[src_id]
-                    %}
-                    {% if item_title != blank and item_url != blank %}
-                      {% render 'reference-text-links', title: item_title, subtitle: item_sub, url: item_url, picture: item_img, source: item_src %}
-                    {% endif %}
-                  {% endfor %}
-                {% endif %}
+                {% for index in (1..10) %}
+                  {% liquid
+                    assign title_id = 'item' | append: index | append: '_title'
+                    assign sub_id = 'item' | append: index | append: '_subtitle'
+                    assign url_id = 'item' | append: index | append: '_url'
+                    assign img_id = 'item' | append: index | append: '_image'
+                    assign src_id = 'item' | append: index | append: '_source'
+                    assign item_title = b[title_id]
+                    assign item_sub = b[sub_id]
+                    assign item_url = b[url_id]
+                    assign item_img = b[img_id]
+                    assign item_src = b[src_id]
+                  %}
+                  {% if item_title != blank and item_url != blank %}
+                    {% render 'reference-text-links', title: item_title, subtitle: item_sub, url: item_url, picture: item_img, source: item_src %}
+                  {% endif %}
+                {% endfor %}
               </div>
             </section>
           {% endif %}
@@ -61,23 +81,17 @@
             <section class="rh-mega-col rh-style">
               <h3>{{ b.design_title | escape }}</h3>
               <div class="rh-style-list">
-                {% if b.design_menu.links != blank %}
-                  {% for item in b.design_menu.links %}
-                    <a href="{{ item.url | escape }}"><span aria-hidden="true">◇</span>{{ item.title | escape }}<small aria-hidden="true">→</small></a>
-                  {% endfor %}
-                {% else %}
-                  {% for index in (1..4) %}
-                    {% liquid
-                      assign d_title_id = 'design' | append: index | append: '_title'
-                      assign d_url_id = 'design' | append: index | append: '_url'
-                      assign d_title = b[d_title_id]
-                      assign d_url = b[d_url_id]
-                    %}
-                    {% if d_title != blank and d_url != blank %}
-                      <a href="{{ d_url | escape }}"><span aria-hidden="true">◇</span>{{ d_title | escape }}<small aria-hidden="true">→</small></a>
-                    {% endif %}
-                  {% endfor %}
-                {% endif %}
+                {% for index in (1..4) %}
+                  {% liquid
+                    assign d_title_id = 'design' | append: index | append: '_title'
+                    assign d_url_id = 'design' | append: index | append: '_url'
+                    assign d_title = b[d_title_id]
+                    assign d_url = b[d_url_id]
+                  %}
+                  {% if d_title != blank and d_url != blank %}
+                    <a href="{{ d_url | escape }}"><span aria-hidden="true">◇</span>{{ d_title | escape }}<small aria-hidden="true">→</small></a>
+                  {% endif %}
+                {% endfor %}
               </div>
             </section>
           {% endif %}
@@ -87,23 +101,17 @@
               {% if b.price_badge != blank %}<small>{{ b.price_badge | escape }}</small>{% endif %}
               <h3>{{ b.price_title | escape }}</h3>
               <div class="rh-price-grid">
-                {% if b.price_menu.links != blank %}
-                  {% for item in b.price_menu.links %}
-                    <a href="{{ item.url | escape }}">{{ item.title | escape }}</a>
-                  {% endfor %}
-                {% else %}
-                  {% for index in (1..6) %}
-                    {% liquid
-                      assign p_title_id = 'price' | append: index | append: '_title'
-                      assign p_url_id = 'price' | append: index | append: '_url'
-                      assign p_title = b[p_title_id]
-                      assign p_url = b[p_url_id]
-                    %}
-                    {% if p_title != blank and p_url != blank %}
-                      <a href="{{ p_url | escape }}">{{ p_title | escape }}</a>
-                    {% endif %}
-                  {% endfor %}
-                {% endif %}
+                {% for index in (1..6) %}
+                  {% liquid
+                    assign p_title_id = 'price' | append: index | append: '_title'
+                    assign p_url_id = 'price' | append: index | append: '_url'
+                    assign p_title = b[p_title_id]
+                    assign p_url = b[p_url_id]
+                  %}
+                  {% if p_title != blank and p_url != blank %}
+                    <a href="{{ p_url | escape }}">{{ p_title | escape }}</a>
+                  {% endif %}
+                {% endfor %}
               </div>
             </section>
           {% endif %}
@@ -178,15 +186,16 @@
     },
     {
       "type": "text",
-      "id": "title",
-      "label": "Menu name (in editor)",
-      "default": "Mega menu"
+      "id": "target_link",
+      "label": "Menu link name",
+      "info": "Enter the exact name of the link from your selected Header menu (e.g. Gemstones). Leave blank to match by position below.",
+      "default": "Gemstones"
     },
     {
       "type": "number",
       "id": "position",
-      "label": "Navigation link position",
-      "info": "Matches the 1st, 2nd, 3rd... link in your selected Header menu.",
+      "label": "Menu link position (fallback)",
+      "info": "Used only if Menu link name is left blank (1 = 1st link, 2 = 2nd link, etc.).",
       "default": 1
     },
     {
@@ -204,12 +213,6 @@
       "id": "gems_title",
       "label": "Grid heading",
       "default": "Shop by Natural Gemstone"
-    },
-    {
-      "type": "link_list",
-      "id": "gems_menu",
-      "label": "Select items menu (optional)",
-      "info": "If selected, replaces the demo items below and uses collection/product images automatically."
     },
     {
       "type": "range",
@@ -537,11 +540,6 @@
       "default": "By Design & Metal"
     },
     {
-      "type": "link_list",
-      "id": "design_menu",
-      "label": "Select design links menu (optional)"
-    },
-    {
       "type": "text",
       "id": "design1_title",
       "label": "Design link 1 title"
@@ -602,11 +600,6 @@
       "id": "price_title",
       "label": "Heading",
       "default": "Shop by Price"
-    },
-    {
-      "type": "link_list",
-      "id": "price_menu",
-      "label": "Select price links menu (optional)"
     },
     {
       "type": "text",

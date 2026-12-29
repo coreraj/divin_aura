@@ -6,13 +6,22 @@
   {% liquid
     assign title = link.title
     assign url = link.url
+    assign title_clean = title | strip | downcase
     assign position = forloop.index
     assign matched = nil
     if group == 'main'
       for candidate in section.blocks
-        if candidate.type == 'rh_menu' and candidate.settings.enabled and candidate.settings.position == position
-          assign matched = candidate
-          break
+        if candidate.type == 'rh_menu' and candidate.settings.enabled
+          assign target_clean = candidate.settings.target_link | strip | downcase
+          if target_clean != blank
+            if title_clean == target_clean
+              assign matched = candidate
+              break
+            endif
+          elsif candidate.settings.position == position
+            assign matched = candidate
+            break
+          endif
         endif
       endfor
     endif
