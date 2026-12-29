@@ -1,18 +1,9 @@
 {% liquid
-  assign position = block.settings.position | default: 0
+  assign b = block.settings
+  assign position = b.position | default: 0
   assign count = section.settings.menu.links.size
-  if section.settings.menu.links == blank
-    assign count = 0
-    assign fallback = section.blocks | where: 'type', 'rh_top_links' | first
-    for index in (0..9)
-      assign title_id = 'main' | append: index | append: 'title'
-      if fallback.settings[title_id] != blank
-        assign count = count | plus: 1
-      endif
-    endfor
-  endif
   assign active = false
-  if block.settings.enabled and position > 0 and position <= count
+  if b.enabled and position > 0 and position <= count
     for item in section.blocks
       if item.type == 'rh_menu' and item.settings.enabled and item.settings.position == position
         if item.id == block.id
@@ -27,16 +18,149 @@
   <div id="RhPanel-{{ block.id }}" class="rh-panel mega-menu__content gradient color-{{ section.settings.menu_color_scheme }}" hidden tabindex="-1" {{ block.shopify_attributes }}>
     <button type="button" class="rh-back menu-drawer__close-button link link--text focus-inset" data-rh-back>
       <span class="svg-wrapper">{{ 'icon-arrow.svg' | inline_asset_content }}</span>
-      {{ block.settings.title | escape }}
+      {{ b.title | escape }}
     </button>
     <div class="rh-panel-tabs">
-      {% content_for 'blocks' %}
-    </div>
-    {% if block.settings.menu.links != blank %}
-      <div class="rh-panel-inner rh-basic-panel">
-        {% render 'reference-mega-panel', links: block.settings.menu.links %}
+      <div class="rh-tab">
+        <button type="button" data-rh-tab="{{ block.id }}" aria-pressed="true" aria-controls="RhTab-{{ block.id }}">
+          {{ b.title | escape }}
+        </button>
+        <div class="rh-panel-inner rh-mega-grid" data-rh-pane="{{ block.id }}" id="RhTab-{{ block.id }}">
+          {% if b.show_gems %}
+            <section class="rh-mega-col rh-gems">
+              <h3>{{ b.gems_title | escape }}</h3>
+              <div class="rh-gem-grid" style="--rh-cols:{{ b.columns | default: 2 }}">
+                {% if b.gems_menu.links != blank %}
+                  {% for item in b.gems_menu.links %}
+                    {% render 'reference-text-links', item: item, title: item.title, url: item.url %}
+                  {% endfor %}
+                {% else %}
+                  {% for index in (1..10) %}
+                    {% liquid
+                      assign title_id = 'item' | append: index | append: '_title'
+                      assign sub_id = 'item' | append: index | append: '_subtitle'
+                      assign url_id = 'item' | append: index | append: '_url'
+                      assign img_id = 'item' | append: index | append: '_image'
+                      assign src_id = 'item' | append: index | append: '_source'
+                      assign item_title = b[title_id]
+                      assign item_sub = b[sub_id]
+                      assign item_url = b[url_id]
+                      assign item_img = b[img_id]
+                      assign item_src = b[src_id]
+                    %}
+                    {% if item_title != blank and item_url != blank %}
+                      {% render 'reference-text-links', title: item_title, subtitle: item_sub, url: item_url, picture: item_img, source: item_src %}
+                    {% endif %}
+                  {% endfor %}
+                {% endif %}
+              </div>
+            </section>
+          {% endif %}
+
+          {% if b.show_design %}
+            <section class="rh-mega-col rh-style">
+              <h3>{{ b.design_title | escape }}</h3>
+              <div class="rh-style-list">
+                {% if b.design_menu.links != blank %}
+                  {% for item in b.design_menu.links %}
+                    <a href="{{ item.url | escape }}"><span aria-hidden="true">◇</span>{{ item.title | escape }}<small aria-hidden="true">→</small></a>
+                  {% endfor %}
+                {% else %}
+                  {% for index in (1..4) %}
+                    {% liquid
+                      assign d_title_id = 'design' | append: index | append: '_title'
+                      assign d_url_id = 'design' | append: index | append: '_url'
+                      assign d_title = b[d_title_id]
+                      assign d_url = b[d_url_id]
+                    %}
+                    {% if d_title != blank and d_url != blank %}
+                      <a href="{{ d_url | escape }}"><span aria-hidden="true">◇</span>{{ d_title | escape }}<small aria-hidden="true">→</small></a>
+                    {% endif %}
+                  {% endfor %}
+                {% endif %}
+              </div>
+            </section>
+          {% endif %}
+
+          {% if b.show_prices %}
+            <section class="rh-mega-col rh-budget">
+              {% if b.price_badge != blank %}<small>{{ b.price_badge | escape }}</small>{% endif %}
+              <h3>{{ b.price_title | escape }}</h3>
+              <div class="rh-price-grid">
+                {% if b.price_menu.links != blank %}
+                  {% for item in b.price_menu.links %}
+                    <a href="{{ item.url | escape }}">{{ item.title | escape }}</a>
+                  {% endfor %}
+                {% else %}
+                  {% for index in (1..6) %}
+                    {% liquid
+                      assign p_title_id = 'price' | append: index | append: '_title'
+                      assign p_url_id = 'price' | append: index | append: '_url'
+                      assign p_title = b[p_title_id]
+                      assign p_url = b[p_url_id]
+                    %}
+                    {% if p_title != blank and p_url != blank %}
+                      <a href="{{ p_url | escape }}">{{ p_title | escape }}</a>
+                    {% endif %}
+                  {% endfor %}
+                {% endif %}
+              </div>
+            </section>
+          {% endif %}
+
+          {% if b.show_feature and b.feature_url != blank %}
+            <a class="rh-feature" href="{{ b.feature_url | escape }}">
+              <div class="rh-feature-media">
+                {% if b.feature_image != blank %}
+                  {{ b.feature_image | image_url: width: 500 | image_tag: loading: 'lazy' }}
+                {% elsif b.sample_feature != blank %}
+                  <img src="{{ b.sample_feature | escape }}" width="500" height="500" alt="" loading="lazy">
+                {% endif %}
+                {% if b.feature_badge != blank %}<span>{{ b.feature_badge | escape }}</span>{% endif %}
+              </div>
+              <div class="rh-feature-copy">
+                <small>{{ b.feature_tag | escape }}</small>
+                <h4>{{ b.feature_title | escape }}</h4>
+                <p>{{ b.feature_desc | escape }}</p>
+                <strong>{{ b.feature_cta | escape }}</strong>
+              </div>
+            </a>
+          {% endif %}
+
+          {% if b.show_promo and b.promo_url != blank %}
+            <a class="rh-promo" href="{{ b.promo_url | escape }}">
+              {% if b.promo_image != blank %}
+                {{ b.promo_image | image_url: width: 700 | image_tag: loading: 'lazy', class: 'rh-promo-bg' }}
+              {% elsif b.sample_promo != blank %}
+                <img class="rh-promo-bg" src="{{ b.sample_promo | escape }}" width="500" height="500" alt="" loading="lazy">
+              {% endif %}
+              <div class="rh-promo-copy">
+                <span class="rh-live"><i></i>{{ b.promo_badge | escape }}</span>
+                <h4>{{ b.promo_title | escape }}</h4>
+                <p>{{ b.promo_desc | escape }}</p>
+                <strong>▣ {{ b.promo_cta | escape }} →</strong>
+              </div>
+            </a>
+          {% endif %}
+
+          {% if b.show_trust %}
+            <div class="rh-trust">
+              <small>{{ b.trust_tag | escape }}</small>
+              <h4>{{ b.trust_title | escape }}</h4>
+              <ul role="list">
+                {% assign trust_lines = b.trust_items | newline_to_br | split: '<br />' %}
+                {% for line in trust_lines %}
+                  {% assign clean = line | strip %}
+                  {% if clean != blank %}
+                    <li><span aria-hidden="true">✓</span>{{ clean | escape }}</li>
+                  {% endif %}
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+        </div>
       </div>
-    {% endif %}
+    </div>
   </div>
 {% elsif request.design_mode %}
   <span hidden {{ block.shopify_attributes }}></span>
@@ -49,61 +173,578 @@
     {
       "type": "checkbox",
       "id": "enabled",
-      "label": "Show block",
+      "label": "Show mega menu",
       "default": true
     },
     {
       "type": "text",
       "id": "title",
-      "label": "Editor name",
+      "label": "Menu name (in editor)",
       "default": "Mega menu"
     },
     {
       "type": "number",
       "id": "position",
       "label": "Navigation link position",
-      "info": "Count from 1. If two enabled menus use the same position, the first in the editor wins.",
+      "info": "Matches the 1st, 2nd, 3rd... link in your selected Header menu.",
       "default": 1
     },
     {
-      "type": "link_list",
-      "id": "menu",
-      "label": "Additional navigation"
-    }
-  ],
-  "blocks": [
+      "type": "header",
+      "content": "Column 1 — Items grid"
+    },
     {
-      "type": "rh_tab"
+      "type": "checkbox",
+      "id": "show_gems",
+      "label": "Show items grid",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "gems_title",
+      "label": "Grid heading",
+      "default": "Shop by Natural Gemstone"
+    },
+    {
+      "type": "link_list",
+      "id": "gems_menu",
+      "label": "Select items menu (optional)",
+      "info": "If selected, replaces the demo items below and uses collection/product images automatically."
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Grid columns",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "text",
+      "id": "item1_title",
+      "label": "Item 1 title"
+    },
+    {
+      "type": "text",
+      "id": "item1_subtitle",
+      "label": "Item 1 subtitle"
+    },
+    {
+      "type": "url",
+      "id": "item1_url",
+      "label": "Item 1 link"
+    },
+    {
+      "type": "image_picker",
+      "id": "item1_image",
+      "label": "Item 1 image"
+    },
+    {
+      "type": "text",
+      "id": "item1_source",
+      "label": "Item 1 demo image URL/asset"
+    },
+    {
+      "type": "text",
+      "id": "item2_title",
+      "label": "Item 2 title"
+    },
+    {
+      "type": "text",
+      "id": "item2_subtitle",
+      "label": "Item 2 subtitle"
+    },
+    {
+      "type": "url",
+      "id": "item2_url",
+      "label": "Item 2 link"
+    },
+    {
+      "type": "image_picker",
+      "id": "item2_image",
+      "label": "Item 2 image"
+    },
+    {
+      "type": "text",
+      "id": "item2_source",
+      "label": "Item 2 demo image URL/asset"
+    },
+    {
+      "type": "text",
+      "id": "item3_title",
+      "label": "Item 3 title"
+    },
+    {
+      "type": "text",
+      "id": "item3_subtitle",
+      "label": "Item 3 subtitle"
+    },
+    {
+      "type": "url",
+      "id": "item3_url",
+      "label": "Item 3 link"
+    },
+    {
+      "type": "image_picker",
+      "id": "item3_image",
+      "label": "Item 3 image"
+    },
+    {
+      "type": "text",
+      "id": "item3_source",
+      "label": "Item 3 demo image URL/asset"
+    },
+    {
+      "type": "text",
+      "id": "item4_title",
+      "label": "Item 4 title"
+    },
+    {
+      "type": "text",
+      "id": "item4_subtitle",
+      "label": "Item 4 subtitle"
+    },
+    {
+      "type": "url",
+      "id": "item4_url",
+      "label": "Item 4 link"
+    },
+    {
+      "type": "image_picker",
+      "id": "item4_image",
+      "label": "Item 4 image"
+    },
+    {
+      "type": "text",
+      "id": "item4_source",
+      "label": "Item 4 demo image URL/asset"
+    },
+    {
+      "type": "text",
+      "id": "item5_title",
+      "label": "Item 5 title"
+    },
+    {
+      "type": "text",
+      "id": "item5_subtitle",
+      "label": "Item 5 subtitle"
+    },
+    {
+      "type": "url",
+      "id": "item5_url",
+      "label": "Item 5 link"
+    },
+    {
+      "type": "image_picker",
+      "id": "item5_image",
+      "label": "Item 5 image"
+    },
+    {
+      "type": "text",
+      "id": "item5_source",
+      "label": "Item 5 demo image URL/asset"
+    },
+    {
+      "type": "text",
+      "id": "item6_title",
+      "label": "Item 6 title"
+    },
+    {
+      "type": "text",
+      "id": "item6_subtitle",
+      "label": "Item 6 subtitle"
+    },
+    {
+      "type": "url",
+      "id": "item6_url",
+      "label": "Item 6 link"
+    },
+    {
+      "type": "image_picker",
+      "id": "item6_image",
+      "label": "Item 6 image"
+    },
+    {
+      "type": "text",
+      "id": "item6_source",
+      "label": "Item 6 demo image URL/asset"
+    },
+    {
+      "type": "text",
+      "id": "item7_title",
+      "label": "Item 7 title"
+    },
+    {
+      "type": "text",
+      "id": "item7_subtitle",
+      "label": "Item 7 subtitle"
+    },
+    {
+      "type": "url",
+      "id": "item7_url",
+      "label": "Item 7 link"
+    },
+    {
+      "type": "image_picker",
+      "id": "item7_image",
+      "label": "Item 7 image"
+    },
+    {
+      "type": "text",
+      "id": "item7_source",
+      "label": "Item 7 demo image URL/asset"
+    },
+    {
+      "type": "text",
+      "id": "item8_title",
+      "label": "Item 8 title"
+    },
+    {
+      "type": "text",
+      "id": "item8_subtitle",
+      "label": "Item 8 subtitle"
+    },
+    {
+      "type": "url",
+      "id": "item8_url",
+      "label": "Item 8 link"
+    },
+    {
+      "type": "image_picker",
+      "id": "item8_image",
+      "label": "Item 8 image"
+    },
+    {
+      "type": "text",
+      "id": "item8_source",
+      "label": "Item 8 demo image URL/asset"
+    },
+    {
+      "type": "text",
+      "id": "item9_title",
+      "label": "Item 9 title"
+    },
+    {
+      "type": "text",
+      "id": "item9_subtitle",
+      "label": "Item 9 subtitle"
+    },
+    {
+      "type": "url",
+      "id": "item9_url",
+      "label": "Item 9 link"
+    },
+    {
+      "type": "image_picker",
+      "id": "item9_image",
+      "label": "Item 9 image"
+    },
+    {
+      "type": "text",
+      "id": "item9_source",
+      "label": "Item 9 demo image URL/asset"
+    },
+    {
+      "type": "text",
+      "id": "item10_title",
+      "label": "Item 10 title"
+    },
+    {
+      "type": "text",
+      "id": "item10_subtitle",
+      "label": "Item 10 subtitle"
+    },
+    {
+      "type": "url",
+      "id": "item10_url",
+      "label": "Item 10 link"
+    },
+    {
+      "type": "image_picker",
+      "id": "item10_image",
+      "label": "Item 10 image"
+    },
+    {
+      "type": "text",
+      "id": "item10_source",
+      "label": "Item 10 demo image URL/asset"
+    },
+    {
+      "type": "header",
+      "content": "Column 1 — Featured card"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_feature",
+      "label": "Show featured card",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "feature_badge",
+      "label": "Featured badge"
+    },
+    {
+      "type": "text",
+      "id": "feature_tag",
+      "label": "Featured eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "feature_title",
+      "label": "Featured title"
+    },
+    {
+      "type": "textarea",
+      "id": "feature_desc",
+      "label": "Featured description"
+    },
+    {
+      "type": "text",
+      "id": "feature_cta",
+      "label": "Featured CTA text"
+    },
+    {
+      "type": "url",
+      "id": "feature_url",
+      "label": "Featured CTA link"
+    },
+    {
+      "type": "image_picker",
+      "id": "feature_image",
+      "label": "Featured image"
+    },
+    {
+      "type": "text",
+      "id": "sample_feature",
+      "label": "Featured demo image URL"
+    },
+    {
+      "type": "header",
+      "content": "Column 2 — Design & style links"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_design",
+      "label": "Show design & style links",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "design_title",
+      "label": "Heading",
+      "default": "By Design & Metal"
+    },
+    {
+      "type": "link_list",
+      "id": "design_menu",
+      "label": "Select design links menu (optional)"
+    },
+    {
+      "type": "text",
+      "id": "design1_title",
+      "label": "Design link 1 title"
+    },
+    {
+      "type": "url",
+      "id": "design1_url",
+      "label": "Design link 1 URL"
+    },
+    {
+      "type": "text",
+      "id": "design2_title",
+      "label": "Design link 2 title"
+    },
+    {
+      "type": "url",
+      "id": "design2_url",
+      "label": "Design link 2 URL"
+    },
+    {
+      "type": "text",
+      "id": "design3_title",
+      "label": "Design link 3 title"
+    },
+    {
+      "type": "url",
+      "id": "design3_url",
+      "label": "Design link 3 URL"
+    },
+    {
+      "type": "text",
+      "id": "design4_title",
+      "label": "Design link 4 title"
+    },
+    {
+      "type": "url",
+      "id": "design4_url",
+      "label": "Design link 4 URL"
+    },
+    {
+      "type": "header",
+      "content": "Column 2 — Shop by price"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_prices",
+      "label": "Show price links",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "price_badge",
+      "label": "Badge",
+      "default": "Budget Selection"
+    },
+    {
+      "type": "text",
+      "id": "price_title",
+      "label": "Heading",
+      "default": "Shop by Price"
+    },
+    {
+      "type": "link_list",
+      "id": "price_menu",
+      "label": "Select price links menu (optional)"
+    },
+    {
+      "type": "text",
+      "id": "price1_title",
+      "label": "Price 1 title"
+    },
+    {
+      "type": "url",
+      "id": "price1_url",
+      "label": "Price 1 URL"
+    },
+    {
+      "type": "text",
+      "id": "price2_title",
+      "label": "Price 2 title"
+    },
+    {
+      "type": "url",
+      "id": "price2_url",
+      "label": "Price 2 URL"
+    },
+    {
+      "type": "text",
+      "id": "price3_title",
+      "label": "Price 3 title"
+    },
+    {
+      "type": "url",
+      "id": "price3_url",
+      "label": "Price 3 URL"
+    },
+    {
+      "type": "text",
+      "id": "price4_title",
+      "label": "Price 4 title"
+    },
+    {
+      "type": "url",
+      "id": "price4_url",
+      "label": "Price 4 URL"
+    },
+    {
+      "type": "text",
+      "id": "price5_title",
+      "label": "Price 5 title"
+    },
+    {
+      "type": "url",
+      "id": "price5_url",
+      "label": "Price 5 URL"
+    },
+    {
+      "type": "text",
+      "id": "price6_title",
+      "label": "Price 6 title"
+    },
+    {
+      "type": "url",
+      "id": "price6_url",
+      "label": "Price 6 URL"
+    },
+    {
+      "type": "header",
+      "content": "Column 3 — Consultation / promo card"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_promo",
+      "label": "Show promo card",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "promo_badge",
+      "label": "Promo badge"
+    },
+    {
+      "type": "text",
+      "id": "promo_title",
+      "label": "Promo title"
+    },
+    {
+      "type": "textarea",
+      "id": "promo_desc",
+      "label": "Promo description"
+    },
+    {
+      "type": "text",
+      "id": "promo_cta",
+      "label": "Promo CTA text"
+    },
+    {
+      "type": "url",
+      "id": "promo_url",
+      "label": "Promo CTA link"
+    },
+    {
+      "type": "image_picker",
+      "id": "promo_image",
+      "label": "Promo image"
+    },
+    {
+      "type": "text",
+      "id": "sample_promo",
+      "label": "Promo demo image URL"
+    },
+    {
+      "type": "header",
+      "content": "Column 3 — Trust card"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_trust",
+      "label": "Show trust card",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "trust_tag",
+      "label": "Trust eyebrow",
+      "default": "Our Promise"
+    },
+    {
+      "type": "text",
+      "id": "trust_title",
+      "label": "Trust title",
+      "default": "100% Certified Natural"
+    },
+    {
+      "type": "textarea",
+      "id": "trust_items",
+      "label": "Trust points (one per line)",
+      "default": "Brand Certified\nFree Resizing\n7-Day Easy Return\n30-Day Exchange"
     }
   ],
   "presets": [
     {
-      "name": "Mega menu",
-      "blocks": [
-        {
-          "type": "rh_tab",
-          "blocks": [
-            {
-              "type": "rh_gems"
-            },
-            {
-              "type": "rh_design"
-            },
-            {
-              "type": "rh_prices"
-            },
-            {
-              "type": "rh_feature"
-            },
-            {
-              "type": "rh_promo"
-            },
-            {
-              "type": "rh_trust"
-            }
-          ]
-        }
-      ]
+      "name": "Mega menu"
     }
   ]
 }

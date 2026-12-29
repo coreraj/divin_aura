@@ -2,15 +2,6 @@
   assign has_menu = false
   if section.settings.menu.links != blank
     assign has_menu = true
-  else
-    assign fallback = section.blocks | where: 'type', 'rh_top_links' | first
-    for index in (0..9)
-      assign title_id = 'main' | append: index | append: 'title'
-      if fallback.settings[title_id] != blank
-        assign has_menu = true
-        break
-      endif
-    endfor
   endif
 %}
 {{ 'reference-header.css' | asset_url | stylesheet_tag }}
@@ -31,11 +22,6 @@
     </div>
     {% if has_menu and section.settings.menu_type_desktop != 'drawer' %}
       <div class="rh-nav">{% render 'reference-mega-menu' %}</div>
-    {% elsif has_menu == false %}
-      <nav class="rh-nav rh-fallback-nav" aria-label="Main navigation">
-        <a href="{{ routes.root_url }}">Home</a>
-        <a href="{{ routes.all_products_collection_url }}">Shop all</a>
-      </nav>
     {% endif %}
   </header>
 </div>

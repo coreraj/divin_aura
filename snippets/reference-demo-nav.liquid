@@ -1,30 +1,12 @@
 {% liquid
   assign links = menu.links
-  assign fallback = section.blocks | where: 'type', 'rh_top_links' | first
-  assign count = links.size
-  if links == blank
-    assign count = 10
-  endif
-  assign position = 0
   assign sale_key = section.settings.sale_label | handleize
 %}
-{% for index in (1..count) %}
+{% for link in links %}
   {% liquid
-    assign offset = index | minus: 1
-    assign link = links[offset]
     assign title = link.title
     assign url = link.url
-    if links == blank
-      assign prefix = group | append: offset
-      assign title_id = prefix | append: 'title'
-      assign url_id = prefix | append: 'url'
-      assign title = fallback.settings[title_id]
-      assign url = fallback.settings[url_id]
-    endif
-    if title == blank
-      continue
-    endif
-    assign position = position | plus: 1
+    assign position = forloop.index
     assign matched = nil
     if group == 'main'
       for candidate in section.blocks
