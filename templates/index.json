@@ -278,9 +278,9 @@
           "settings": {
             "title": "Scorpio",
             "image": "shopify://shop_images/Scorpio_Vrishchika.png",
-            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_4_1.png?v=1772174086&width=234",
-            "symbol": "♏",
-            "collection": "",
+            "reference_image": "",
+            "symbol": "",
+            "collection": "vrishchik-rashi-scorpio",
             "link": ""
           }
         },
