@@ -7,33 +7,37 @@
   <div id="RhPanel-{{ block.id }}" class="rh-panel mega-menu__content gradient color-{{ section.settings.menu_color_scheme }}" data-rh-target="{{ target_clean | escape }}" data-rh-position="{{ position_num }}" hidden tabindex="-1" {{ block.shopify_attributes }}>
     <button type="button" class="rh-back menu-drawer__close-button link link--text focus-inset" data-rh-back>
       <span class="svg-wrapper">{{ 'icon-arrow.svg' | inline_asset_content }}</span>
-      {{ b.target_link | default: b.title | escape }}
+      {{ b.target_link | default: b.gems_title | escape }}
     </button>
     <div class="rh-panel-tabs">
       <div class="rh-tab">
         <button type="button" data-rh-tab="{{ block.id }}" aria-pressed="true" aria-controls="RhTab-{{ block.id }}">
-          {{ b.target_link | default: b.title | escape }}
+          {{ b.target_link | default: b.gems_title | escape }}
         </button>
         <div class="rh-panel-inner rh-mega-grid" data-rh-pane="{{ block.id }}" id="RhTab-{{ block.id }}">
           {% if b.show_gems %}
             <section class="rh-mega-col rh-gems">
               <h3>{{ b.gems_title | escape }}</h3>
               <div class="rh-gem-grid" style="--rh-cols:{{ b.columns | default: 2 }}">
-                {% for index in (1..10) %}
+                {% for coll in b.gems_collections %}
                   {% liquid
-                    assign title_id = 'item' | append: index | append: '_title'
-                    assign sub_id = 'item' | append: index | append: '_subtitle'
-                    assign url_id = 'item' | append: index | append: '_url'
-                    assign img_id = 'item' | append: index | append: '_image'
-                    assign src_id = 'item' | append: index | append: '_source'
-                    assign item_title = b[title_id]
-                    assign item_sub = b[sub_id]
-                    assign item_url = b[url_id]
-                    assign item_img = b[img_id]
-                    assign item_src = b[src_id]
+                    assign img_id = 'item' | append: forloop.index | append: '_image'
+                    assign custom_img = b[img_id]
+                    assign coll_subtitle = ''
+                    if b.show_collection_desc
+                      assign coll_subtitle = coll.metafields.custom.subtitle.value | default: coll.description | strip_html | strip | truncate: 38
+                    endif
                   %}
-                  {% if item_title != blank and item_url != blank %}
-                    {% render 'reference-text-links', title: item_title, subtitle: item_sub, url: item_url, picture: item_img, source: item_src %}
+                  {% render 'reference-text-links',
+                    resource: coll,
+                    title: coll.title,
+                    subtitle: coll_subtitle,
+                    url: coll.url,
+                    picture: custom_img
+                  %}
+                {% else %}
+                  {% if request.design_mode %}
+                    <p style="grid-column:1/-1;margin:8px 0;color:var(--rh-muted);font-size:13px;">Select collections in this Mega menu block to display them here.</p>
                   {% endif %}
                 {% endfor %}
               </div>
@@ -162,12 +166,12 @@
     },
     {
       "type": "header",
-      "content": "Column 1 — Items grid"
+      "content": "Column 1 — Collections grid"
     },
     {
       "type": "checkbox",
       "id": "show_gems",
-      "label": "Show items grid",
+      "label": "Show collections grid",
       "default": true
     },
     {
@@ -177,6 +181,19 @@
       "default": "Shop by Natural Gemstone"
     },
     {
+      "type": "collection_list",
+      "id": "gems_collections",
+      "label": "Select collections",
+      "limit": 12,
+      "info": "Automatically pulls each collection's title, link, image, and 1-line description."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_desc",
+      "label": "Show 1-line collection description",
+      "default": true
+    },
+    {
       "type": "range",
       "id": "columns",
       "label": "Grid columns",
@@ -184,256 +201,6 @@
       "max": 4,
       "step": 1,
       "default": 2
-    },
-    {
-      "type": "text",
-      "id": "item1_title",
-      "label": "Item 1 title"
-    },
-    {
-      "type": "text",
-      "id": "item1_subtitle",
-      "label": "Item 1 subtitle"
-    },
-    {
-      "type": "url",
-      "id": "item1_url",
-      "label": "Item 1 link"
-    },
-    {
-      "type": "image_picker",
-      "id": "item1_image",
-      "label": "Item 1 image"
-    },
-    {
-      "type": "text",
-      "id": "item1_source",
-      "label": "Item 1 demo image URL/asset"
-    },
-    {
-      "type": "text",
-      "id": "item2_title",
-      "label": "Item 2 title"
-    },
-    {
-      "type": "text",
-      "id": "item2_subtitle",
-      "label": "Item 2 subtitle"
-    },
-    {
-      "type": "url",
-      "id": "item2_url",
-      "label": "Item 2 link"
-    },
-    {
-      "type": "image_picker",
-      "id": "item2_image",
-      "label": "Item 2 image"
-    },
-    {
-      "type": "text",
-      "id": "item2_source",
-      "label": "Item 2 demo image URL/asset"
-    },
-    {
-      "type": "text",
-      "id": "item3_title",
-      "label": "Item 3 title"
-    },
-    {
-      "type": "text",
-      "id": "item3_subtitle",
-      "label": "Item 3 subtitle"
-    },
-    {
-      "type": "url",
-      "id": "item3_url",
-      "label": "Item 3 link"
-    },
-    {
-      "type": "image_picker",
-      "id": "item3_image",
-      "label": "Item 3 image"
-    },
-    {
-      "type": "text",
-      "id": "item3_source",
-      "label": "Item 3 demo image URL/asset"
-    },
-    {
-      "type": "text",
-      "id": "item4_title",
-      "label": "Item 4 title"
-    },
-    {
-      "type": "text",
-      "id": "item4_subtitle",
-      "label": "Item 4 subtitle"
-    },
-    {
-      "type": "url",
-      "id": "item4_url",
-      "label": "Item 4 link"
-    },
-    {
-      "type": "image_picker",
-      "id": "item4_image",
-      "label": "Item 4 image"
-    },
-    {
-      "type": "text",
-      "id": "item4_source",
-      "label": "Item 4 demo image URL/asset"
-    },
-    {
-      "type": "text",
-      "id": "item5_title",
-      "label": "Item 5 title"
-    },
-    {
-      "type": "text",
-      "id": "item5_subtitle",
-      "label": "Item 5 subtitle"
-    },
-    {
-      "type": "url",
-      "id": "item5_url",
-      "label": "Item 5 link"
-    },
-    {
-      "type": "image_picker",
-      "id": "item5_image",
-      "label": "Item 5 image"
-    },
-    {
-      "type": "text",
-      "id": "item5_source",
-      "label": "Item 5 demo image URL/asset"
-    },
-    {
-      "type": "text",
-      "id": "item6_title",
-      "label": "Item 6 title"
-    },
-    {
-      "type": "text",
-      "id": "item6_subtitle",
-      "label": "Item 6 subtitle"
-    },
-    {
-      "type": "url",
-      "id": "item6_url",
-      "label": "Item 6 link"
-    },
-    {
-      "type": "image_picker",
-      "id": "item6_image",
-      "label": "Item 6 image"
-    },
-    {
-      "type": "text",
-      "id": "item6_source",
-      "label": "Item 6 demo image URL/asset"
-    },
-    {
-      "type": "text",
-      "id": "item7_title",
-      "label": "Item 7 title"
-    },
-    {
-      "type": "text",
-      "id": "item7_subtitle",
-      "label": "Item 7 subtitle"
-    },
-    {
-      "type": "url",
-      "id": "item7_url",
-      "label": "Item 7 link"
-    },
-    {
-      "type": "image_picker",
-      "id": "item7_image",
-      "label": "Item 7 image"
-    },
-    {
-      "type": "text",
-      "id": "item7_source",
-      "label": "Item 7 demo image URL/asset"
-    },
-    {
-      "type": "text",
-      "id": "item8_title",
-      "label": "Item 8 title"
-    },
-    {
-      "type": "text",
-      "id": "item8_subtitle",
-      "label": "Item 8 subtitle"
-    },
-    {
-      "type": "url",
-      "id": "item8_url",
-      "label": "Item 8 link"
-    },
-    {
-      "type": "image_picker",
-      "id": "item8_image",
-      "label": "Item 8 image"
-    },
-    {
-      "type": "text",
-      "id": "item8_source",
-      "label": "Item 8 demo image URL/asset"
-    },
-    {
-      "type": "text",
-      "id": "item9_title",
-      "label": "Item 9 title"
-    },
-    {
-      "type": "text",
-      "id": "item9_subtitle",
-      "label": "Item 9 subtitle"
-    },
-    {
-      "type": "url",
-      "id": "item9_url",
-      "label": "Item 9 link"
-    },
-    {
-      "type": "image_picker",
-      "id": "item9_image",
-      "label": "Item 9 image"
-    },
-    {
-      "type": "text",
-      "id": "item9_source",
-      "label": "Item 9 demo image URL/asset"
-    },
-    {
-      "type": "text",
-      "id": "item10_title",
-      "label": "Item 10 title"
-    },
-    {
-      "type": "text",
-      "id": "item10_subtitle",
-      "label": "Item 10 subtitle"
-    },
-    {
-      "type": "url",
-      "id": "item10_url",
-      "label": "Item 10 link"
-    },
-    {
-      "type": "image_picker",
-      "id": "item10_image",
-      "label": "Item 10 image"
-    },
-    {
-      "type": "text",
-      "id": "item10_source",
-      "label": "Item 10 demo image URL/asset"
     },
     {
       "type": "header",
@@ -695,6 +462,70 @@
       "id": "trust_items",
       "label": "Trust points (one per line)",
       "default": "Brand Certified\nFree Resizing\n7-Day Easy Return\n30-Day Exchange"
+    },
+    {
+      "type": "header",
+      "content": "Optional custom collection images (only if you want to override)"
+    },
+    {
+      "type": "image_picker",
+      "id": "item1_image",
+      "label": "Collection 1 custom image"
+    },
+    {
+      "type": "image_picker",
+      "id": "item2_image",
+      "label": "Collection 2 custom image"
+    },
+    {
+      "type": "image_picker",
+      "id": "item3_image",
+      "label": "Collection 3 custom image"
+    },
+    {
+      "type": "image_picker",
+      "id": "item4_image",
+      "label": "Collection 4 custom image"
+    },
+    {
+      "type": "image_picker",
+      "id": "item5_image",
+      "label": "Collection 5 custom image"
+    },
+    {
+      "type": "image_picker",
+      "id": "item6_image",
+      "label": "Collection 6 custom image"
+    },
+    {
+      "type": "image_picker",
+      "id": "item7_image",
+      "label": "Collection 7 custom image"
+    },
+    {
+      "type": "image_picker",
+      "id": "item8_image",
+      "label": "Collection 8 custom image"
+    },
+    {
+      "type": "image_picker",
+      "id": "item9_image",
+      "label": "Collection 9 custom image"
+    },
+    {
+      "type": "image_picker",
+      "id": "item10_image",
+      "label": "Collection 10 custom image"
+    },
+    {
+      "type": "image_picker",
+      "id": "item11_image",
+      "label": "Collection 11 custom image"
+    },
+    {
+      "type": "image_picker",
+      "id": "item12_image",
+      "label": "Collection 12 custom image"
     }
   ],
   "presets": [
