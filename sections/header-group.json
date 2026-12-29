@@ -14,14 +14,6 @@
     "announcement_bar": {
       "type": "reference-announcement-bar",
       "blocks": {
-        "utility_0": {
-          "type": "utility_link",
-          "settings": {
-            "title": "By Astro Arun Pandit",
-            "url": "/pages/about-us",
-            "highlight": true
-          }
-        },
         "utility_1": {
           "type": "utility_link",
           "settings": {
@@ -70,7 +62,6 @@
         }
       },
       "block_order": [
-        "utility_0",
         "utility_1",
         "utility_2",
         "utility_3",
