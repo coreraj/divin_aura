@@ -92,9 +92,24 @@
       }
       if (drawer?.contains(trigger)) {
         panel.setAttribute('data-rh-drawer-panel', '');
+        panel.removeAttribute('data-rh-positioned');
+        panel.style.left = '';
         trapFocus(panel, panel.querySelector('[data-rh-back]'));
-      } else if (focus) {
-        panel.focus();
+      } else {
+        if (panel.classList.contains('rh-panel--compact')) {
+          const header = root.querySelector('.rh-header');
+          if (header) {
+            const hRect = header.getBoundingClientRect();
+            const tRect = trigger.getBoundingClientRect();
+            const pWidth = panel.offsetWidth || 760;
+            const idealLeft = (tRect.left - hRect.left) + (tRect.width / 2) - (pWidth / 2);
+            const maxLeft = Math.max(16, hRect.width - pWidth - 16);
+            const clampedLeft = Math.max(16, Math.min(idealLeft, maxLeft));
+            panel.style.left = `${Math.round(clampedLeft)}px`;
+            panel.setAttribute('data-rh-positioned', 'true');
+          }
+        }
+        if (focus) panel.focus();
       }
     }
 

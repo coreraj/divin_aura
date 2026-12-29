@@ -287,3 +287,217 @@
   border: 0 !important;
   width: 100% !important;
 }
+
+/* Compact 3-column mega menu (non-full-width floating dropdown) */
+.rh .rh-panel.rh-panel--compact[id] {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  width: min(var(--rh-compact-width, 760px), calc(100vw - 32px));
+  padding: 24px 28px 26px;
+  border: 1px solid var(--rh-border);
+  border-top: 2px solid var(--rh-accent);
+  border-radius: 0 0 14px 14px;
+  box-shadow: 0 18px 42px rgba(43, 29, 25, 0.12);
+  background: rgb(var(--color-background));
+}
+.rh .rh-panel.rh-panel--compact[id][data-rh-positioned="true"] {
+  transform: none;
+}
+.rh .rh-compact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  align-items: start;
+}
+.rh .rh-compact-col {
+  min-width: 0;
+  padding: 0 22px;
+  border-right: 1px solid var(--rh-border);
+}
+.rh .rh-compact-col:first-child {
+  padding-left: 0;
+}
+.rh .rh-compact-col:last-child {
+  padding-right: 0;
+  border-right: 0;
+}
+.rh .rh-compact-col h3 {
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rh-border);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--rh-accent);
+  line-height: 1.25;
+}
+.rh .rh-compact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.rh .rh-compact-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  margin-inline: -9px;
+  border-radius: 6px;
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: rgb(var(--color-foreground));
+  transition: background-color 0.16s ease, color 0.16s ease, padding-left 0.16s ease;
+}
+.rh .rh-compact-list a small {
+  color: var(--rh-gold);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  font-size: 12px;
+}
+.rh .rh-compact-list a:hover {
+  background: rgba(168, 117, 62, 0.1);
+  color: var(--rh-accent);
+  padding-left: 12px;
+}
+.rh .rh-compact-list a:hover small {
+  opacity: 1;
+  transform: translateX(0);
+}
+.rh .rh-panel.rh-panel--compact[data-rh-drawer-panel] {
+  left: 0 !important;
+  right: auto !important;
+  transform: none !important;
+  width: min(100%, 40rem);
+  border-radius: 0;
+  border-top: 1px solid var(--rh-border);
+  padding: 0 0 24px;
+}
+.rh [data-rh-drawer-panel] .rh-compact-grid {
+  grid-template-columns: 1fr;
+  gap: 18px;
+  padding: 12px 24px 0;
+}
+.rh [data-rh-drawer-panel] .rh-compact-col {
+  padding: 0;
+  border-right: 0;
+}
+.rh [data-rh-drawer-panel] .rh-compact-col h3 {
+  color: var(--rh-gold);
+  font-family: inherit;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.rh [data-rh-drawer-panel] .rh-compact-list a {
+  padding: 9px 0;
+  margin-inline: 0;
+}
+
+/* 3rd mega menu: Compact 4x3 Shop by Rashi Zodiac Grid */
+.rh .rh-rashi-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rh-border);
+}
+.rh .rh-rashi-head small {
+  display: block;
+  color: var(--rh-gold);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+.rh .rh-rashi-head h3 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--rh-accent);
+  line-height: 1.2;
+}
+.rh .rh-rashi-all {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--rh-gold);
+  white-space: nowrap;
+}
+.rh .rh-rashi-all:hover {
+  color: var(--rh-accent);
+  text-decoration: underline;
+}
+.rh .rh-rashi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.rh .rh-rashi-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 13px 8px;
+  border-radius: 10px;
+  background: #faf6f0;
+  border: 1px solid var(--rh-border);
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+.rh .rh-rashi-card:hover {
+  transform: translateY(-2px);
+  background: #fff;
+  border-color: var(--rh-gold);
+  box-shadow: 0 8px 18px rgba(104, 27, 36, 0.08);
+}
+.rh .rh-rashi-glyph {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #f3e8db;
+  border: 1px solid rgba(168, 117, 62, 0.28);
+  color: var(--rh-accent);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  line-height: 1;
+  margin-bottom: 7px;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.rh .rh-rashi-card:hover .rh-rashi-glyph {
+  background: var(--rh-accent);
+  color: #f5dfce;
+}
+.rh .rh-rashi-card strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: rgb(var(--color-foreground));
+  line-height: 1.2;
+}
+.rh .rh-rashi-card small {
+  display: block;
+  font-size: 11.5px;
+  color: var(--rh-muted);
+  margin-top: 2px;
+  line-height: 1.2;
+}
+.rh [data-rh-drawer-panel] .rh-rashi-head {
+  padding: 12px 24px 10px;
+  margin-bottom: 12px;
+}
+.rh [data-rh-drawer-panel] .rh-rashi-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 0 24px;
+  gap: 8px;
+}

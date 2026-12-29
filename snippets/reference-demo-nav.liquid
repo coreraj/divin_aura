@@ -11,27 +11,29 @@
     assign matched = nil
     if group == 'main'
       for candidate in section.blocks
-        if candidate.type == 'rh_menu' and candidate.settings.enabled
-          assign target_clean = candidate.settings.target_link | strip | downcase
-          assign cand_pos = candidate.settings.position | plus: 0
-          assign target_exists = false
-          if target_clean != blank
-            for ml in links
-              assign ml_clean = ml.title | strip | downcase
-              if ml_clean == target_clean
-                assign target_exists = true
+        if candidate.type == 'rh_menu' or candidate.type == 'rh_compact_menu' or candidate.type == 'rh_rashi_menu'
+          if candidate.settings.enabled
+            assign target_clean = candidate.settings.target_link | strip | downcase
+            assign cand_pos = candidate.settings.position | plus: 0
+            assign target_exists = false
+            if target_clean != blank
+              for ml in links
+                assign ml_clean = ml.title | strip | downcase
+                if ml_clean == target_clean
+                  assign target_exists = true
+                  break
+                endif
+              endfor
+            endif
+            if target_exists
+              if title_clean == target_clean
+                assign matched = candidate
                 break
               endif
-            endfor
-          endif
-          if target_exists
-            if title_clean == target_clean
+            elsif cand_pos == position
               assign matched = candidate
               break
             endif
-          elsif cand_pos == position
-            assign matched = candidate
-            break
           endif
         endif
       endfor

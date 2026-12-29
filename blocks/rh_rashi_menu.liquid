@@ -1,0 +1,175 @@
+{% liquid
+  assign b = block.settings
+  assign target_clean = b.target_link | strip | downcase
+  assign position_num = b.position | plus: 0
+  assign signs = 'Aries|Mesh|♈︎,Taurus|Vrishabh|♉︎,Gemini|Mithun|♊︎,Cancer|Kark|♋︎,Leo|Simha|♌︎,Virgo|Kanya|♍︎,Libra|Tula|♎︎,Scorpio|Vrishchik|♏︎,Sagittarius|Dhanu|♐︎,Capricorn|Makar|♑︎,Aquarius|Kumbh|♒︎,Pisces|Meen|♓︎' | split: ','
+  assign use_colls = false
+  if b.rashi_collections != blank and b.rashi_collections.count > 0
+    assign use_colls = true
+  endif
+%}
+{% if b.enabled and section.settings.reference_layout %}
+  <div
+    id="RhPanel-{{ block.id }}"
+    class="rh-panel rh-panel--compact rh-panel--rashi mega-menu__content gradient color-{{ section.settings.menu_color_scheme }}"
+    data-rh-target="{{ target_clean | escape }}"
+    data-rh-position="{{ position_num }}"
+    style="--rh-compact-width: {{ b.panel_width | default: 720 }}px;"
+    hidden
+    tabindex="-1"
+    {{ block.shopify_attributes }}
+  >
+    <button type="button" class="rh-back menu-drawer__close-button link link--text focus-inset" data-rh-back>
+      <span class="svg-wrapper">{{ 'icon-arrow.svg' | inline_asset_content }}</span>
+      {{ b.heading | default: 'Shop by Rashi' | escape }}
+    </button>
+
+    <div class="rh-rashi-head">
+      <div>
+        {% if b.eyebrow != blank %}
+          <small>{{ b.eyebrow | escape }}</small>
+        {% endif %}
+        {% if b.heading != blank %}
+          <h3>{{ b.heading | escape }}</h3>
+        {% endif %}
+      </div>
+      {% if b.view_all_label != blank %}
+        <a class="rh-rashi-all" href="{{ b.view_all_url | default: '/collections/all' | escape }}">
+          {{ b.view_all_label | escape }} →
+        </a>
+      {% endif %}
+    </div>
+
+    <div class="rh-rashi-grid">
+      {% if use_colls %}
+        {% for coll in b.rashi_collections %}
+          {% assign sign_parts = signs[forloop.index0] | split: '|' %}
+          {% assign glyph = sign_parts[2] | default: '✦' %}
+          {% assign sub_text = coll.metafields.custom.subtitle.value | default: sign_parts[1] %}
+          <a class="rh-rashi-card" href="{{ coll.url | escape }}">
+            <span class="rh-rashi-glyph" aria-hidden="true">{{ glyph }}</span>
+            <strong>{{ coll.title | escape }}</strong>
+            {% if sub_text != blank %}
+              <small>{{ sub_text | escape }}</small>
+            {% endif %}
+          </a>
+        {% endfor %}
+      {% else %}
+        {% for entry in signs %}
+          {% liquid
+            assign parts = entry | split: '|'
+            assign en_name = parts[0]
+            assign vedic_name = parts[1]
+            assign glyph = parts[2]
+            assign url_key = 'rashi' | append: forloop.index | append: '_url'
+            assign r_url = b[url_key] | default: '/collections/all'
+          %}
+          <a class="rh-rashi-card" href="{{ r_url | escape }}">
+            <span class="rh-rashi-glyph" aria-hidden="true">{{ glyph }}</span>
+            <strong>{{ en_name }}</strong>
+            <small>{{ vedic_name }}</small>
+          </a>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+{% elsif request.design_mode %}
+  <span hidden {{ block.shopify_attributes }}></span>
+{% endif %}
+{% schema %}
+{
+  "name": "Rashi mega menu",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Show mega menu",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "target_link",
+      "label": "Menu link name (optional)",
+      "info": "Enter the exact name of a link from your selected Header menu (e.g. Shop by Rashi). If blank or not found, uses the Menu link position below.",
+      "default": "Shop by Rashi"
+    },
+    {
+      "type": "number",
+      "id": "position",
+      "label": "Menu link position",
+      "info": "Used if Menu link name is blank or not found (1 = 1st link, 2 = 2nd link, etc.).",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "panel_width",
+      "label": "Menu width",
+      "min": 540,
+      "max": 960,
+      "step": 20,
+      "default": 720,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Header"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Vedic Zodiac Alignment"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop by Rashi"
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "View all link label",
+      "default": "Explore All"
+    },
+    {
+      "type": "url",
+      "id": "view_all_url",
+      "label": "View all link URL"
+    },
+    {
+      "type": "header",
+      "content": "Rashi collections (quick select)"
+    },
+    {
+      "type": "collection_list",
+      "id": "rashi_collections",
+      "label": "Select Rashi collections (optional)",
+      "limit": 12,
+      "info": "If selected, displays those collections in order with zodiac symbols. Leave empty to use the 12 built-in Zodiac signs and links below."
+    },
+    {
+      "type": "header",
+      "content": "Individual Rashi links (used when collection list is empty)"
+    },
+    { "type": "url", "id": "rashi1_url", "label": "1. Aries (Mesh) link" },
+    { "type": "url", "id": "rashi2_url", "label": "2. Taurus (Vrishabh) link" },
+    { "type": "url", "id": "rashi3_url", "label": "3. Gemini (Mithun) link" },
+    { "type": "url", "id": "rashi4_url", "label": "4. Cancer (Kark) link" },
+    { "type": "url", "id": "rashi5_url", "label": "5. Leo (Simha) link" },
+    { "type": "url", "id": "rashi6_url", "label": "6. Virgo (Kanya) link" },
+    { "type": "url", "id": "rashi7_url", "label": "7. Libra (Tula) link" },
+    { "type": "url", "id": "rashi8_url", "label": "8. Scorpio (Vrishchik) link" },
+    { "type": "url", "id": "rashi9_url", "label": "9. Sagittarius (Dhanu) link" },
+    { "type": "url", "id": "rashi10_url", "label": "10. Capricorn (Makar) link" },
+    { "type": "url", "id": "rashi11_url", "label": "11. Aquarius (Kumbh) link" },
+    { "type": "url", "id": "rashi12_url", "label": "12. Pisces (Meen) link" }
+  ],
+  "presets": [
+    {
+      "name": "Rashi mega menu"
+    }
+  ]
+}
+{% endschema %}
