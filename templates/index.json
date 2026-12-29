@@ -817,8 +817,8 @@
       ],
       "name": "Shop by intention",
       "settings": {
-        "kicker": "SHOP BY",
-        "heading": "Bracelets",
+        "kicker": "Best Selling",
+        "heading": "Category",
         "show_chip": false,
         "chip_text": "Free delivery across India",
         "chip_link": "",
