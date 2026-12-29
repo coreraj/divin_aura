@@ -201,9 +201,9 @@
           "settings": {
             "title": "Aries",
             "image": "shopify://shop_images/Aries_Mesha.png",
-            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_4.png?v=1772173089&width=234",
-            "symbol": "♈",
-            "collection": "",
+            "reference_image": "",
+            "symbol": "",
+            "collection": "mesh-rashi-aries",
             "link": ""
           }
         },
