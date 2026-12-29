@@ -234,9 +234,9 @@
           "settings": {
             "title": "Cancer",
             "image": "shopify://shop_images/Cancer_Karka.png",
-            "reference_image": "https://cdn.shopify.com/s/files/1/0790/4988/3955/files/Asset_7.png?v=1772173559&width=234",
-            "symbol": "♋",
-            "collection": "",
+            "reference_image": "",
+            "symbol": "",
+            "collection": "kark-rashi-cancer",
             "link": ""
           }
         },
