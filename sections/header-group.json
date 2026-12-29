@@ -96,6 +96,59 @@
     "header": {
       "type": "header",
       "blocks": {
+        "rh_compact_menu_ijzDqy": {
+          "type": "rh_compact_menu",
+          "name": "Compact mega menu",
+          "settings": {
+            "enabled": true,
+            "target_link": "",
+            "position": 3,
+            "panel_width": 760,
+            "col1_title": "Bracelets",
+            "col1_collections": [],
+            "col1_link1_title": "Crystal Bracelets",
+            "col1_link1_url": "",
+            "col1_link2_title": "Oval Faceted Bracelets",
+            "col1_link2_url": "",
+            "col1_link3_title": "Zodiac & Rashi Bracelets",
+            "col1_link3_url": "",
+            "col1_link4_title": "Intention Bracelets",
+            "col1_link4_url": "",
+            "col1_link5_title": "Crystal Anklets",
+            "col1_link5_url": "",
+            "col1_link6_title": "",
+            "col1_link6_url": "",
+            "col2_title": "Crystals & Stones",
+            "col2_collections": [],
+            "col2_link1_title": "Tumbles & Palm Stones",
+            "col2_link1_url": "",
+            "col2_link2_title": "Raw Crystals & Geodes",
+            "col2_link2_url": "",
+            "col2_link3_title": "Pyramids & Towers",
+            "col2_link3_url": "",
+            "col2_link4_title": "Charging Plates & Bowls",
+            "col2_link4_url": "",
+            "col2_link5_title": "",
+            "col2_link5_url": "",
+            "col2_link6_title": "",
+            "col2_link6_url": "",
+            "col3_title": "Spiritual & Lifestyle",
+            "col3_collections": [],
+            "col3_link1_title": "Crystal Trees",
+            "col3_link1_url": "",
+            "col3_link2_title": "Spiritual Idols & Figurines",
+            "col3_link2_url": "",
+            "col3_link3_title": "Crystal Pendants",
+            "col3_link3_url": "",
+            "col3_link4_title": "Crystal Water Bottles",
+            "col3_link4_url": "",
+            "col3_link5_title": "Crystal Gift Boxes",
+            "col3_link5_url": "",
+            "col3_link6_title": "",
+            "col3_link6_url": ""
+          },
+          "blocks": {}
+        },
         "gemstones": {
           "type": "rh_menu",
           "settings": {
@@ -148,69 +201,11 @@
             "rashi_columns": 2
           },
           "blocks": {}
-        },
-        "shop_by_category": {
-          "type": "rh_compact_menu",
-          "settings": {
-            "enabled": true,
-            "target_link": "",
-            "position": 3,
-            "panel_width": 760,
-            "col1_title": "Bracelets",
-            "col1_collections": [],
-            "col1_link1_title": "Crystal Bracelets",
-            "col1_link1_url": "/collections/crystal-bracelets",
-            "col1_link2_title": "Oval Faceted Bracelets",
-            "col1_link2_url": "/collections/oval-faceted-bracelets",
-            "col1_link3_title": "Zodiac & Rashi Bracelets",
-            "col1_link3_url": "/collections/zodiac-rashi-bracelets",
-            "col1_link4_title": "Intention Bracelets",
-            "col1_link4_url": "/collections/intention-bracelets",
-            "col1_link5_title": "Crystal Anklets",
-            "col1_link5_url": "/collections/pendants-anklets",
-            "col2_title": "Crystals & Stones",
-            "col2_collections": [],
-            "col2_link1_title": "Tumbles & Palm Stones",
-            "col2_link1_url": "/collections/all",
-            "col2_link2_title": "Raw Crystals & Geodes",
-            "col2_link2_url": "/collections/raw-crystals-clusters-geodes",
-            "col2_link3_title": "Pyramids & Towers",
-            "col2_link3_url": "/collections/pyramids-towers",
-            "col2_link4_title": "Charging Plates & Bowls",
-            "col2_link4_url": "/collections/charging-spiritual-tools",
-            "col3_title": "Spiritual & Lifestyle",
-            "col3_collections": [],
-            "col3_link1_title": "Crystal Trees",
-            "col3_link1_url": "/collections/crystal-trees",
-            "col3_link2_title": "Spiritual Idols & Figurines",
-            "col3_link2_url": "/collections/spiritual-idols-figurines",
-            "col3_link3_title": "Crystal Pendants",
-            "col3_link3_url": "/collections/pendants-anklets",
-            "col3_link4_title": "Crystal Water Bottles",
-            "col3_link4_url": "/collections/premium-lifestyle-products",
-            "col3_link5_title": "Crystal Gift Boxes",
-            "col3_link5_url": "/collections/gift-hampers-intention-kits"
-          }
-        },
-        "shop_by_rashi": {
-          "type": "rh_rashi_menu",
-          "settings": {
-            "enabled": true,
-            "target_link": "Shop by Rashi",
-            "position": 4,
-            "panel_width": 720,
-            "eyebrow": "Vedic Zodiac Alignment",
-            "heading": "Shop by Rashi",
-            "view_all_label": "Explore All",
-            "view_all_url": "/collections/all",
-            "rashi_collections": []
-          }
         }
       },
       "block_order": [
-        "gemstones",
-        "shop_by_category",
-        "shop_by_rashi"
+        "rh_compact_menu_ijzDqy",
+        "gemstones"
       ],
       "custom_css": [
         "a.rh-consult {display: none;}"
