@@ -23,6 +23,7 @@
         },
         "menu_m4bGKr": {
           "type": "menu",
+          "disabled": true,
           "settings": {
             "heading": "Customer Care",
             "menu": "footer"
