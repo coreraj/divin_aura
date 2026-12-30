@@ -1380,11 +1380,22 @@
     "divineaura_scroll_steps_wy83rY": {
       "type": "divineaura-scroll-steps",
       "blocks": {
+        "step_JqBCrP": {
+          "type": "step",
+          "settings": {
+            "title": "Designed For You",
+            "description": "<p>Find a style that suits your personal preferences.</p>",
+            "image": "shopify://shop_images/Personal_Guidance.png",
+            "card_title": "Your jewellery. Your style.",
+            "card_description": "Choose a piece that fits naturally into your daily life."
+          }
+        },
         "step_n4P9Pk": {
           "type": "step",
           "settings": {
             "title": "Personal Guidance",
             "description": "<p>Start with your intention before choosing a piece.</p>",
+            "image": "shopify://shop_images/1.jpg",
             "card_title": "Find what speaks to you",
             "card_description": "Explore jewellery that feels personal and meaningful."
           }
@@ -1394,6 +1405,7 @@
           "settings": {
             "title": "Explore the Collection",
             "description": "<p>Discover gemstones, malas and bracelets.</p>",
+            "image": "shopify://shop_images/2.jpg",
             "card_title": "Choose your own connection",
             "card_description": "Find a design that complements your everyday rituals."
           }
@@ -1403,17 +1415,9 @@
           "settings": {
             "title": "Discover the Details",
             "description": "<p>Explore the materials, finishes and details of each piece.</p>",
+            "image": "shopify://shop_images/3.jpg",
             "card_title": "Beauty in every detail",
             "card_description": "Take a closer look at the stones and craftsmanship."
-          }
-        },
-        "step_JqBCrP": {
-          "type": "step",
-          "settings": {
-            "title": "Designed For You",
-            "description": "<p>Find a style that suits your personal preferences.</p>",
-            "card_title": "Your jewellery. Your style.",
-            "card_description": "Choose a piece that fits naturally into your daily life."
           }
         },
         "step_TzYcfY": {
@@ -1421,6 +1425,7 @@
           "settings": {
             "title": "Wear with Intention",
             "description": "<p>Make your jewellery part of a mindful daily routine.</p>",
+            "image": "shopify://shop_images/Collection.png",
             "card_title": "A moment of meaning",
             "card_description": "Set a personal intention as you begin your day."
           }
@@ -1430,6 +1435,7 @@
           "settings": {
             "title": "Prepared for Delivery",
             "description": "<p>Discover the next steps in your order journey.</p>",
+            "image": "shopify://shop_images/Wear_with_Intention.png",
             "card_title": "From us to you",
             "card_description": "A meaningful piece for yourself or someone special."
           }
@@ -1439,16 +1445,17 @@
           "settings": {
             "title": "Care & Guidance",
             "description": "<p>Learn how to care for your jewellery over time.</p>",
+            "image": "shopify://shop_images/5.png",
             "card_title": "Keep your piece close",
             "card_description": "Follow the care guidance for your chosen materials."
           }
         }
       },
       "block_order": [
+        "step_JqBCrP",
         "step_n4P9Pk",
         "step_kqYjTR",
         "step_gLBwUD",
-        "step_JqBCrP",
         "step_TzYcfY",
         "step_k9ppiY",
         "step_KmqxAr"
