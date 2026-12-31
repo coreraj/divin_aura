@@ -1406,8 +1406,8 @@
             "title": "Explore the Collection",
             "description": "<p>Discover gemstones, malas and bracelets.</p>",
             "image": "shopify://shop_images/2.jpg",
-            "card_title": "Choose your own connection",
-            "card_description": "Find a design that complements your everyday rituals."
+            "card_title": "",
+            "card_description": ""
           }
         },
         "step_gLBwUD": {
