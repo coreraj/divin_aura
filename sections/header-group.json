@@ -247,7 +247,19 @@
               "vrishchik-rashi-scorpio"
             ],
             "show_rashi_desc": true,
-            "rashi_columns": 2
+            "rashi_columns": 2,
+            "item1_image": "shopify://shop_images/Charging_Tool.jpg",
+            "item2_image": "shopify://shop_images/Crystal_Bracelets.jpg",
+            "item3_image": "shopify://shop_images/Crystal_Tree.jpg",
+            "item4_image": "shopify://shop_images/Dhanu_Rashi_Sagittarius.jpg",
+            "item5_image": "shopify://shop_images/Gift_Hamper.jpg",
+            "item6_image": "shopify://shop_images/Intention_Bracelets.jpg",
+            "item7_image": "shopify://shop_images/Oval_Shapes_Bracelets.jpg",
+            "item8_image": "shopify://shop_images/Pendant_Anklet.jpg",
+            "item9_image": "shopify://shop_images/Premium_Lifestyle_Products.jpg",
+            "item10_image": "shopify://shop_images/Prymid_and_Tower.jpg",
+            "item11_image": "shopify://shop_images/Raw_Crystals_Clusters_Geodes.jpg",
+            "item12_image": "shopify://shop_images/Spiritual_Idols_Figurines.jpg"
           },
           "blocks": {}
         },
