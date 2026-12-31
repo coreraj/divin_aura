@@ -435,109 +435,13 @@
             "auto_price": false,
             "link": ""
           }
-        },
-        "category_XmxKrT": {
-          "type": "category",
-          "disabled": true,
-          "settings": {
-            "collection": "charging-spiritual-tools",
-            "title": "{{ block.settings.collection.title }}",
-            "price_text": "",
-            "auto_price": false,
-            "link": ""
-          }
-        },
-        "category_DWfNgk": {
-          "type": "category",
-          "disabled": true,
-          "settings": {
-            "collection": "crystal-trees",
-            "title": "{{ block.settings.collection.title }}",
-            "price_text": "",
-            "auto_price": false,
-            "link": ""
-          }
-        },
-        "category_FdmJBM": {
-          "type": "category",
-          "disabled": true,
-          "settings": {
-            "collection": "gift-hampers-intention-kits",
-            "title": "{{ block.settings.collection.title }}",
-            "price_text": "",
-            "auto_price": false,
-            "link": ""
-          }
-        },
-        "category_cxiXaY": {
-          "type": "category",
-          "disabled": true,
-          "settings": {
-            "collection": "pendants-anklets",
-            "title": "{{ block.settings.collection.title }}",
-            "price_text": "",
-            "auto_price": false,
-            "link": ""
-          }
-        },
-        "category_jKkEMM": {
-          "type": "category",
-          "disabled": true,
-          "settings": {
-            "collection": "premium-lifestyle-products",
-            "title": "{{ block.settings.collection.title }}",
-            "price_text": "",
-            "auto_price": false,
-            "link": ""
-          }
-        },
-        "category_ADrnEw": {
-          "type": "category",
-          "disabled": true,
-          "settings": {
-            "collection": "pyramids-towers",
-            "title": "{{ block.settings.collection.title }}",
-            "price_text": "",
-            "auto_price": false,
-            "link": ""
-          }
-        },
-        "category_CztgGQ": {
-          "type": "category",
-          "disabled": true,
-          "settings": {
-            "collection": "raw-crystals-clusters-geodes",
-            "title": "{{ block.settings.collection.title }}",
-            "price_text": "",
-            "auto_price": false,
-            "link": ""
-          }
-        },
-        "category_AqQUji": {
-          "type": "category",
-          "disabled": true,
-          "settings": {
-            "collection": "spiritual-idols-figurines",
-            "title": "{{ block.settings.collection.title }}",
-            "price_text": "",
-            "auto_price": false,
-            "link": ""
-          }
         }
       },
       "block_order": [
         "category_3PBbYk",
         "category_TGNpgK",
         "category_83FdJd",
-        "category_icr9mA",
-        "category_XmxKrT",
-        "category_DWfNgk",
-        "category_FdmJBM",
-        "category_cxiXaY",
-        "category_jKkEMM",
-        "category_ADrnEw",
-        "category_CztgGQ",
-        "category_AqQUji"
+        "category_icr9mA"
       ],
       "name": "Shop by intention",
       "settings": {
