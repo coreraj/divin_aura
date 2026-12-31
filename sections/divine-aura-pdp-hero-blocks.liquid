@@ -955,17 +955,78 @@
       <h2>{{ offer_settings.offer_title | escape }}</h2>
       <div class="da-rich">{{ offer_settings.offer_details }}</div>
     </dialog>
-    <dialog class="da-dialog" data-dialog="size">
-      <button type="button" data-close aria-label="Close">×</button>
-      <h2>Size guide</h2>
-      {% if size_settings.size_guide_image != blank -%}
-        {{-
-          size_settings.size_guide_image
-          | image_url: width: 1000
-          | image_tag: loading: 'lazy', alt: 'Size guide'
-        -}}
-      {%- endif %}
-      <div class="da-rich">{{ size_settings.size_guide_text }}</div>
+    <dialog class="da-sf" data-dialog="size" aria-labelledby="da-sf-h-{{ section.id }}">
+  <div class="da-sf__box">
+    <button type="button" class="da-sf__x" data-close aria-label="Close">×</button>
+    <h3 id="da-sf-h-{{ section.id }}">Find your wrist size</h3>
+    <p>Takes 10 seconds. No tape needed.</p>
+    <div class="da-sf__tabs" role="group" aria-label="Sizing method">
+      <button type="button" class="da-sf__tab" aria-pressed="true" data-sf-tab="quick">Quick check</button>
+      <button type="button" class="da-sf__tab" aria-pressed="false" data-sf-tab="thread">Measure exactly</button>
+    </div>
+
+    <div data-sf-pane="quick">
+      <p class="da-sf__q">1. Who is it for?</p>
+      <div class="da-sf__opts" data-sf-who="">
+        <button type="button" class="da-sf__opt" data-v="w" aria-pressed="false">Woman</button>
+        <button type="button" class="da-sf__opt" data-v="m" aria-pressed="true">Man</button>
+      </div>
+      <p class="da-sf__q">2. Wrap your thumb and middle finger around your wrist, just below the wrist bone.</p>
+      <div class="da-sf__opts da-sf__opts--3" data-sf-wrap="">
+        <button type="button" class="da-sf__opt" data-v="0" aria-pressed="false">Fingers overlap</button>
+        <button type="button" class="da-sf__opt" data-v="1" aria-pressed="true">Just touch</button>
+        <button type="button" class="da-sf__opt" data-v="2" aria-pressed="false">Don’t meet</button>
+      </div>
+    </div>
+
+    <div data-sf-pane="thread" hidden="">
+      <ol class="da-sf__steps">
+        <li>Wrap a thread or paper strip snugly around your wrist, just below the wrist bone.</li>
+        <li>Mark where it meets, then measure the length on a ruler.</li>
+      </ol>
+      <div class="da-sf__in">
+        <input type="number" inputmode="decimal" step="any" min="8.89" max="30" placeholder="e.g. 15.5" data-sf-len="" aria-label="Wrist measurement">
+        <div class="da-sf__unit" role="group" aria-label="Unit">
+          <button type="button" aria-pressed="true" data-sf-unit="cm">cm</button>
+          <button type="button" aria-pressed="false" data-sf-unit="in">inch</button>
+        </div>
+      </div>
+      <button type="button" class="da-sf__btn" data-sf-calc="">Show my size</button>
+    </div>
+
+    <div role="alert" data-sf-error hidden></div>
+    <p class="da-sf__note" style="margin-top:4px">Want the full chart? <a href="#" data-sf-guide="" style="color:#8A6A3A;text-decoration:underline">See the size guide</a></p>
+    <div class="da-sf__res" data-sf-res="" aria-live="polite" hidden="">
+      <div data-sf-res-text=""></div>
+      <button type="button" class="da-sf__btn" data-sf-apply="">Select size</button>
+      <p class="da-sf__note">This is a close estimate. If you're between two sizes, the bigger one feels more comfortable.</p>
+    </div>
+  </div>
+    </dialog>
+    <dialog class="da-chart" data-dialog="chart" aria-label="Product information">
+      <div class="da-chart-body">
+        <header>Product information<button type="button" data-close aria-label="Close size guide">×</button></header>
+        <strong>Not sure of your size? Size guide</strong>
+        <table aria-label="Bracelet size guide">
+          <thead><tr><th scope="col">Size</th><th scope="col">Fit Description</th></tr></thead>
+          <tbody>
+            <tr><td>6 inches</td><td>Extra small, snug fit for petite wrists</td></tr>
+            <tr><td>6.5 inches</td><td>Standard size for women</td></tr>
+            <tr><td>7 inches</td><td>Large fit for women/small men’s size</td></tr>
+            <tr><td>7.5 inches</td><td>Standard size for men</td></tr>
+            <tr><td>8 inches</td><td>Large fit for men</td></tr>
+          </tbody>
+        </table>
+        <p><b>Measuring Tip:</b> Use a measuring tape to wrap around your wrist for an accurate size measurement.</p>
+        {% if size_settings.size_guide_image != blank %}
+          {{ size_settings.size_guide_image | image_url: width: 1000 | image_tag: loading: 'lazy', alt: 'How to measure your wrist' }}
+        {% else %}
+          <img loading="lazy" src="https://cdn.shopify.com/s/files/1/0720/7813/1509/files/size-guide-pulseiras_1024x1024_11df265b-cd59-49cf-9f54-c60500721499.png?v=1739975897" alt="Wrap a strip around your wrist and measure the marked length with a ruler.">
+        {% endif %}
+        {% unless size_settings.size_guide_text == '<p>Measure around your wrist with a flexible measuring tape and choose the size that matches your wrist measurement.</p>' %}
+          <div class="da-rich">{{ size_settings.size_guide_text }}</div>
+        {% endunless %}
+      </div>
     </dialog>
     <dialog class="da-dialog da-zoom-dialog" data-dialog="zoom">
       <button type="button" data-close aria-label="Close">×</button><img alt="Enlarged product image" data-zoom-image>
@@ -1009,6 +1070,55 @@
   #da-pdp-{{ section.id }} .da-price.price{letter-spacing:normal;line-height:1.45}#da-pdp-{{ section.id }} .da-price .price-item{margin:0}
   #da-pdp-{{ section.id }} .da-spacer{display:block;height:var(--da-space-desktop,16px);width:100%;margin:0;padding:0;border:0}
   @media(max-width:749px){#da-pdp-{{ section.id }} .da-spacer{height:var(--da-space-mobile,12px)}}
+</style>
+<style>
+#da-pdp-{{ section.id }} .da-sf__x{all:unset;position:absolute;top:10px;right:12px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:24px;color:#6b665e;cursor:pointer}
+#da-pdp-{{ section.id }} .da-sf h3{font-family:"IBM Plex Serif",serif;font-weight:500;font-size:21px;margin:0 0 4px;color:#1d2620}
+#da-pdp-{{ section.id }} .da-sf p{margin:0 0 12px;font-size:14px;line-height:1.5;color:#4a524c}
+#da-pdp-{{ section.id }} .da-sf__tabs{display:flex;gap:6px;margin:12px 0 14px}
+#da-pdp-{{ section.id }} .da-sf__tab{all:unset;cursor:pointer;flex:1;text-align:center;padding:9px 6px;border:1px solid #D4D1C9;border-radius:8px;font-size:14px;font-weight:600;color:#1F3A2E}
+#da-pdp-{{ section.id }} .da-sf__tab[aria-pressed="true"]{background:#1F3A2E;border-color:#1F3A2E;color:#fff}
+#da-pdp-{{ section.id }} .da-sf__q{font-size:14.5px!important;font-weight:700;color:#1F3A2E!important;margin:4px 0 8px!important}
+#da-pdp-{{ section.id }} .da-sf__opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+#da-pdp-{{ section.id }} .da-sf__opts--3{grid-template-columns:1fr 1fr 1fr}
+#da-pdp-{{ section.id }} .da-sf__opt{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:11px 6px;border:1px solid #D4D1C9;border-radius:8px;font-size:14px;font-weight:600;color:#1F3A2E;line-height:1.25}
+#da-pdp-{{ section.id }} .da-sf__opt[aria-pressed="true"]{background:#1F3A2E;border-color:#1F3A2E;color:#fff}
+#da-pdp-{{ section.id }} .da-sf__steps{margin:0 0 12px;padding-left:20px;font-size:14px;line-height:1.55;color:#4a524c}
+#da-pdp-{{ section.id }} .da-sf__btn{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;text-align:center;background:#1F3A2E;color:#fff;font-weight:700;font-size:15px;padding:13px;border-radius:10px;margin-top:6px}
+#da-pdp-{{ section.id }} .da-sf__in{display:flex;gap:8px;align-items:center;margin:4px 0 8px}
+#da-pdp-{{ section.id }} .da-sf__in input{flex:1;min-width:0;font-size:18px;padding:11px 12px;border:1px solid #D4D1C9;border-radius:8px}
+#da-pdp-{{ section.id }} .da-sf__unit{display:flex;border:1px solid #D4D1C9;border-radius:8px;overflow:hidden}
+#da-pdp-{{ section.id }} .da-sf__unit button{all:unset;cursor:pointer;padding:11px 12px;font-size:14px;font-weight:600}
+#da-pdp-{{ section.id }} .da-sf__unit button[aria-pressed="true"]{background:#1F3A2E;color:#fff}
+#da-pdp-{{ section.id }} .da-sf__res{background:#f3f8f3;border:1px solid #d8e8da;border-radius:10px;padding:14px;margin:10px 0 4px}
+#da-pdp-{{ section.id }} .da-sf__res b{font-size:22px;font-family:"IBM Plex Serif",serif;font-weight:500}
+#da-pdp-{{ section.id }} .da-sf__note{font-size:12.5px;color:#6b665e;margin-top:8px}
+html:has(dialog.da-sf[open],dialog.da-chart[open]){overflow:hidden}
+#da-pdp-{{ section.id }} dialog:is(.da-sf,.da-chart){position:fixed;inset:0;width:100%;max-width:460px;max-height:92vh;max-height:92dvh;margin:auto auto 0;border:0;padding:0;background:white;color:#1f3a2e;font:14px/1.55 "Nunito Sans",Arial,sans-serif;letter-spacing:normal;text-align:left;border-radius:16px 16px 0 0;overflow:auto;overscroll-behavior:contain}
+#da-pdp-{{ section.id }} dialog:is(.da-sf,.da-chart):not([open]){display:none}
+#da-pdp-{{ section.id }} dialog:is(.da-sf,.da-chart)::backdrop{background:rgba(29,38,32,.55)}
+#da-pdp-{{ section.id }} .da-sf__box{position:relative;padding:20px 18px 22px}
+#da-pdp-{{ section.id }} .da-sf h3{line-height:1.8;text-transform:none;letter-spacing:normal}
+#da-pdp-{{ section.id }} .da-sf button::after,#da-pdp-{{ section.id }} .da-sf button::before,#da-pdp-{{ section.id }} .da-chart button::after,#da-pdp-{{ section.id }} .da-chart button::before{display:none}
+#da-pdp-{{ section.id }} .da-sf__in input{background:white;color:#222;height:50px;width:100%;appearance:textfield}
+#da-pdp-{{ section.id }} .da-sf__in input::-webkit-inner-spin-button{appearance:none}
+#da-pdp-{{ section.id }} .da-sf .da-sf__res p{font-size:12.5px;color:#6b665e;margin-bottom:10px}
+#da-pdp-{{ section.id }} .da-sf [role=alert]{color:#962d1b;font-size:13px}
+#da-pdp-{{ section.id }} dialog.da-chart{max-width:408px;margin:0 0 0 auto;height:100%;max-height:100%;border-radius:0;color:#222;font-size:11px}
+#da-pdp-{{ section.id }} .da-chart-body{padding:0 24px 28px;min-height:100%}
+#da-pdp-{{ section.id }} .da-chart header{background:white;position:static;display:flex;align-items:center;justify-content:space-between;height:49px;border-bottom:1px solid #e3e3e3;font:15px Georgia,serif}
+#da-pdp-{{ section.id }} .da-chart header button{all:unset;cursor:pointer;font:22px Arial;padding:8px;margin-right:-8px}
+#da-pdp-{{ section.id }} .da-chart strong{display:inline-block;margin:18px 0 36px;border-bottom:2px solid;font-size:12px;font-weight:600}
+#da-pdp-{{ section.id }} .da-chart table{width:100%;border-collapse:collapse;margin:0 0 39px;box-shadow:none;font:inherit}
+#da-pdp-{{ section.id }} .da-chart :is(td,th){border:1px solid #e2e2df;text-align:left;padding:12px clamp(6px,4vw,19px);line-height:16px;color:inherit;background:white;font-weight:400;font-size:11px}
+#da-pdp-{{ section.id }} .da-chart th{font-size:10px;padding:10px 0}
+#da-pdp-{{ section.id }} .da-chart td:first-child{white-space:nowrap;width:29%}
+#da-pdp-{{ section.id }} .da-chart img{display:block;width:100%;height:auto;margin:20px 0}
+@media(min-width:768px){#da-pdp-{{ section.id }} dialog.da-sf{margin:auto;border-radius:14px}}
+@media(prefers-reduced-motion:no-preference){
+  #da-pdp-{{ section.id }} dialog.da-chart[open]{animation:da-wrist-slide .24s ease-out}
+  @keyframes da-wrist-slide{from{transform:translateX(100%)}to{transform:none}}
+}
 </style>
 <script>
   (() => {
@@ -1225,6 +1335,116 @@
       },
       { passive: true }
     );
+    // Wrist finder uses the size field that opened it, preserving all other options.
+    const finder = $('[data-dialog="size"]');
+    const chart = $('[data-dialog="chart"]');
+    const wrist = $('[data-sf-len]');
+    const result = $('[data-sf-res]');
+    const error = $('[data-sf-error]');
+    const applySize = $('[data-sf-apply]');
+    let sizeField, suggestion, unit = 'cm', previous = '';
+    const clearSize = () => {
+      suggestion = null;
+      result.hidden = true;
+      error.hidden = true;
+    };
+    $$('[data-open="size"]').forEach(button => button.addEventListener('click', () => {
+      sizeField = button.closest('fieldset');
+      clearSize();
+      finder.scrollTop = 0;
+    }));
+    $('[data-sf-guide]').addEventListener('click', event => {
+      event.preventDefault();
+      finder.close();
+      chart.showModal();
+      chart.scrollTop = 0;
+    });
+    const press = button => {
+      $$('button', button.parentElement).forEach(other => other.setAttribute('aria-pressed', String(button === other)));
+      clearSize();
+    };
+    $$('[data-sf-tab]').forEach(button => button.addEventListener('click', () => {
+      press(button);
+      $$('[data-sf-pane]').forEach(pane => pane.hidden = pane.dataset.sfPane !== button.dataset.sfTab);
+    }));
+    function recommend(target, inches) {
+      clearSize();
+      let distance = Infinity;
+      for (const input of $$('input[type=radio]', sizeField)) {
+        const match = input.value.match(/(\d+(?:[.,]\d+)?)\s*(?:inch(?:es)?|in\b|["″]|cm\b)/i)
+          || input.value.match(/^\s*(\d+(?:[.,]\d+)?)\s*$/);
+        if (!match || input.disabled) continue;
+        const value = Number(match[1].replace(',', '.')) / (/cm/i.test(match[0]) ? 2.54 : 1);
+        const diff = Math.abs(value - target);
+        if (diff < distance - 0.001 || (inches != null && Math.abs(diff-distance)<0.001 && value > suggestion.value)) {
+          suggestion = {input, value};
+          distance = diff;
+        }
+      }
+      if (!suggestion) {
+        error.textContent = 'Please use the full size chart to choose your size.';
+        error.hidden = false;
+        return;
+      }
+      const label = +suggestion.value.toFixed(2) + ' inch';
+      const text = $('[data-sf-res-text]');
+      text.replaceChildren();
+      if (inches != null) text.append('Your wrist: about ' + inches.toFixed(1) + ' inch (' + (inches*2.54).toFixed(1) + ' cm)', document.createElement('br'));
+      const bold = document.createElement('b');
+      bold.textContent = label;
+      text.append('Your size: ', bold);
+      if (inches == null) {
+        const note = document.createElement('span');
+        note.className = 'da-sf__note';
+        note.textContent = 'Based on a typical ' + (who() === 'w' ? 'woman' : 'man') + '’s wrist of your build.';
+        text.append(document.createElement('br'), note);
+      }
+      applySize.textContent = 'Select ' + label;
+      result.hidden = false;
+      result.scrollIntoView({block:'nearest'});
+    }
+    const who = () => $('[data-sf-who] [aria-pressed=true]').dataset.v;
+    $$('[data-sf-who] button, [data-sf-wrap] button').forEach(button => button.addEventListener('click', () => {
+      press(button);
+      const wrap = $('[data-sf-wrap] [aria-pressed=true]').dataset.v;
+      recommend(({w:[6,6.5,7], m:[7,7.5,8]})[who()][wrap]);
+    }));
+    applySize.addEventListener('click', () => {
+      if (!suggestion) return;
+      suggestion.input.click();
+      finder.close();
+    });
+    const limit = () => unit === 'cm' ? 30 : 30/2.54;
+    function warn(message) {
+      error.textContent = message;
+      error.hidden = false;
+      wrist.focus();
+    }
+    wrist.addEventListener('input', () => {
+      clearSize();
+      if (Number(wrist.value) > limit() || Number(wrist.value) < 0) {
+        wrist.value = previous;
+        warn('Maximum measurement is ' + (unit === 'cm' ? '30 cm.' : '11.81 inches.'));
+      } else previous = wrist.value;
+    });
+    wrist.addEventListener('keydown', event => {
+      if (event.key === 'Enter') {event.preventDefault(); $('[data-sf-calc]').click();}
+      if (['e','E','+','-'].includes(event.key)) event.preventDefault();
+    });
+    $$('[data-sf-unit]').forEach(button => button.addEventListener('click', () => {
+      press(button);
+      unit = button.dataset.sfUnit;
+      wrist.max = String(limit());
+      wrist.min = unit === 'cm' ? '8.89' : '3.5';
+      wrist.placeholder = unit === 'cm' ? 'e.g. 15.5' : 'e.g. 6.1';
+      if (+wrist.value > limit()) previous = wrist.value = '';
+    }));
+    $('[data-sf-calc]').addEventListener('click', () => {
+      clearSize();
+      const inches = Number(wrist.value) / (unit === 'cm' ? 2.54 : 1);
+      if (!inches || inches < 3.5 || inches > 11) return warn('Please measure again (a typical wrist is 14–20 cm).');
+      recommend(inches + 0.5, inches);
+    });
     $$('[data-open]').forEach((b) =>
       b.addEventListener('click', () => $(`[data-dialog="${b.dataset.open}"]`)?.showModal())
     );
