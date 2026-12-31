@@ -1369,23 +1369,29 @@ html:has(dialog.da-sf[open],dialog.da-chart[open]){overflow:hidden}
     }));
     function recommend(target, inches) {
       clearSize();
-      let distance = Infinity;
-      for (const input of $$('input[type=radio]', sizeField)) {
-        const match = input.value.match(/(\d+(?:[.,]\d+)?)\s*(?:inch(?:es)?|in\b|["″]|cm\b)/i)
-          || input.value.match(/^\s*(\d+(?:[.,]\d+)?)\s*$/);
-        if (!match || input.disabled) continue;
-        const value = Number(match[1].replace(',', '.')) / (/cm/i.test(match[0]) ? 2.54 : 1);
-        const diff = Math.abs(value - target);
-        if (diff < distance - 0.001 || (inches != null && Math.abs(diff-distance)<0.001 && value > suggestion.value)) {
-          suggestion = {input, value};
-          distance = diff;
+      // Wrist circumference and bead diameter are independent product attributes.
+      const chartSizes = [6, 6.5, 7, 7.5, 8];
+      const value = chartSizes.reduce((best, next) =>
+        Math.abs(next - target) <= Math.abs(best - target) + 0.001 ? next : best
+      );
+      const candidates = [];
+      for (const field of fields) {
+        const name = field.querySelector('legend')?.textContent || '';
+        if (/bead|diameter|\bmm\b/i.test(name) && !/wrist/i.test(name)) continue;
+        for (const input of $$('input[type=radio]', field)) {
+          if (input.disabled) continue;
+          const raw = input.value.toLowerCase().replace(/(\d)\s*½/g, '$1.5').replace(/(\d),(\d)/g, '$1.$2');
+          const explicit = raw.match(/(?:^|[^\d.])(\d+(?:\.\d+)?)\s*[- ]?\s*(inch(?:es)?\b|in\b|["″”]|cm\b)/);
+          const bare = (/wrist|bracelet|bangle/i.test(name) || (field === sizeField && /size/i.test(name) && $$('input[type=radio]', field).some(option => /^(6|7)[.,]5$/.test(option.value.trim())))) && raw.match(/^\s*(\d+(?:\.\d+)?)\s*$/);
+          const match = explicit || bare;
+          if (!match) continue;
+          const size = Number(match[1]) / (match[2] === 'cm' ? 2.54 : 1);
+          if (Math.abs(size - value) < 0.01) candidates.push({field, input});
         }
       }
-      if (!suggestion) {
-        error.textContent = 'Please use the full size chart to choose your size.';
-        error.hidden = false;
-        return;
-      }
+      const local = candidates.filter(item => item.field === sizeField);
+      const matches = local.length ? local : candidates;
+      suggestion = {value, input: matches.length === 1 ? matches[0].input : null};
       const label = +suggestion.value.toFixed(2) + ' inch';
       const text = $('[data-sf-res-text]');
       text.replaceChildren();
@@ -1399,7 +1405,7 @@ html:has(dialog.da-sf[open],dialog.da-chart[open]){overflow:hidden}
         note.textContent = 'Based on a typical ' + (who() === 'w' ? 'woman' : 'man') + '’s wrist of your build.';
         text.append(document.createElement('br'), note);
       }
-      applySize.textContent = 'Select ' + label;
+      applySize.textContent = suggestion.input ? 'Select ' + label : 'Done';
       result.hidden = false;
       result.scrollIntoView({block:'nearest'});
     }
@@ -1411,7 +1417,7 @@ html:has(dialog.da-sf[open],dialog.da-chart[open]){overflow:hidden}
     }));
     applySize.addEventListener('click', () => {
       if (!suggestion) return;
-      suggestion.input.click();
+      suggestion.input?.click();
       finder.close();
     });
     const limit = () => unit === 'cm' ? 30 : 30/2.54;
