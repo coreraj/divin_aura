@@ -146,6 +146,7 @@
         "rh_compact_menu_keW4qq": {
           "type": "rh_compact_menu",
           "name": "Compact mega menu",
+          "disabled": true,
           "settings": {
             "enabled": true,
             "target_link": "",
