@@ -625,7 +625,7 @@
           "type": "category",
           "settings": {
             "collection": "charging-spiritual-tools",
-            "image": "shopify://shop_images/charging_tool.png",
+            "image": "shopify://shop_images/5.jpg",
             "title": "{{ block.settings.collection.title }}",
             "price_text": "",
             "auto_price": false,
@@ -636,7 +636,7 @@
           "type": "category",
           "settings": {
             "collection": "crystal-trees",
-            "image": "shopify://shop_images/Tree.png",
+            "image": "shopify://shop_images/6.jpg",
             "title": "{{ block.settings.collection.title }}",
             "price_text": "",
             "auto_price": false,
@@ -658,7 +658,7 @@
           "type": "category",
           "settings": {
             "collection": "pendants-anklets",
-            "image": "shopify://shop_images/Pendant.png",
+            "image": "shopify://shop_images/8.jpg",
             "title": "{{ block.settings.collection.title }}",
             "price_text": "",
             "auto_price": false,
@@ -669,7 +669,7 @@
           "type": "category",
           "settings": {
             "collection": "premium-lifestyle-products",
-            "image": "shopify://shop_images/Premium_Lifestyle.png",
+            "image": "shopify://shop_images/12.jpg",
             "title": "{{ block.settings.collection.title }}",
             "price_text": "",
             "auto_price": false,
@@ -680,7 +680,7 @@
           "type": "category",
           "settings": {
             "collection": "pyramids-towers",
-            "image": "shopify://shop_images/Praymid.png",
+            "image": "shopify://shop_images/9.jpg",
             "title": "{{ block.settings.collection.title }}",
             "price_text": "",
             "auto_price": false,
@@ -691,7 +691,7 @@
           "type": "category",
           "settings": {
             "collection": "raw-crystals-clusters-geodes",
-            "image": "shopify://shop_images/Stones.png",
+            "image": "shopify://shop_images/10.jpg",
             "title": "{{ block.settings.collection.title }}",
             "price_text": "",
             "auto_price": false,
@@ -702,7 +702,7 @@
           "type": "category",
           "settings": {
             "collection": "spiritual-idols-figurines",
-            "image": "shopify://shop_images/idol.png",
+            "image": "shopify://shop_images/11.jpg",
             "title": "{{ block.settings.collection.title }}",
             "price_text": "",
             "auto_price": false,
