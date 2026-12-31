@@ -396,7 +396,7 @@
           "type": "category",
           "settings": {
             "collection": "zodiac-rashi-bracelets",
-            "image": "shopify://shop_images/zodiac_Rashi.png",
+            "image": "shopify://shop_images/2_8448f21f-a88b-44d2-8b6f-31c78871c370.jpg",
             "title": "{{ block.settings.collection.title }}",
             "price_text": "",
             "auto_price": false,
@@ -407,7 +407,7 @@
           "type": "category",
           "settings": {
             "collection": "intention-bracelets",
-            "image": "shopify://shop_images/Intention.png",
+            "image": "shopify://shop_images/1_c1693551-904b-43f0-9dbb-8abca77a3d09.jpg",
             "title": "{{ block.settings.collection.title }}",
             "price_text": "",
             "auto_price": false,
@@ -418,7 +418,7 @@
           "type": "category",
           "settings": {
             "collection": "oval-faceted-bracelets",
-            "image": "shopify://shop_images/Oval.png",
+            "image": "shopify://shop_images/3_ae7b1c11-d90e-44b0-889e-31e289d913bb.jpg",
             "title": "{{ block.settings.collection.title }}",
             "price_text": "",
             "auto_price": false,
@@ -429,7 +429,7 @@
           "type": "category",
           "settings": {
             "collection": "crystal-bracelets",
-            "image": "shopify://shop_images/Crystal.png",
+            "image": "shopify://shop_images/4.jpg",
             "title": "{{ block.settings.collection.title }}",
             "price_text": "",
             "auto_price": false,
